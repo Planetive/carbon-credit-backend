@@ -142,7 +142,9 @@ def normalize_finance_input_aliases(inputs: Dict[str, Any]) -> Dict[str, Any]:
         ),
         "production_emission_factor": (
             "production_emission_factor",
+            "productionEmissionFactor",
             "emission_factor",
+            "emissionFactor",
         ),
         "verified_emissions": ("verified_emissions", "verifiedEmissions"),
         "unverified_emissions": ("unverified_emissions", "unverifiedEmissions"),

@@ -172,20 +172,22 @@ def seed_identity(engine) -> dict:
     }
 
 
-def write_frontend_env(api_port: int, seed: dict) -> Path:
+def write_frontend_env(api_port: int, seed: dict, *, enable_ssp_reportable: bool = False) -> Path:
     path = SPA_ROOT / ".env.ssp-e2e"
-    contents = "\n".join(
-        [
-            f"VITE_BACKEND_URL=http://127.0.0.1:{api_port}",
-            "VITE_USE_JWT_AUTH=true",
-            f"SSP_E2E_EMAIL={seed['email_a']}",
-            f"SSP_E2E_PASSWORD={seed['password']}",
-            f"SSP_E2E_EMAIL_B={seed['email_b']}",
-            f"SSP_E2E_COUNTERPARTY_ID={seed['counterparty_id']}",
-            f"SSP_E2E_BASE_URL=http://127.0.0.1:8080",
-            "",
-        ]
-    )
+    lines = [
+        f"VITE_BACKEND_URL=http://127.0.0.1:{api_port}",
+        "VITE_USE_JWT_AUTH=true",
+        f"SSP_E2E_EMAIL={seed['email_a']}",
+        f"SSP_E2E_PASSWORD={seed['password']}",
+        f"SSP_E2E_EMAIL_B={seed['email_b']}",
+        f"SSP_E2E_COUNTERPARTY_ID={seed['counterparty_id']}",
+        f"SSP_E2E_BASE_URL=http://127.0.0.1:8080",
+    ]
+    if enable_ssp_reportable:
+        # Isolated UAT only — production builds must omit this key.
+        lines.append("VITE_SSP_REPORTABLE_SAVE_AVAILABLE=true")
+    lines.append("")
+    contents = "\n".join(lines)
     path.write_text(contents, encoding="utf-8")
     # Credentials file for Playwright (gitignored pattern via name)
     creds = SPA_ROOT / "e2e" / ".ssp-e2e-credentials.json"
@@ -224,7 +226,10 @@ def smoke_login(api_port: int, seed: dict) -> None:
     )
     with urlopen(drafts, timeout=10) as resp:
         assert resp.status == 200
-        assert json.loads(resp.read().decode()) == []
+        # Fresh isolated DB should be empty; tolerate leftover rows only if they are a list
+        # (do not fail the stack when re-binding a port after a prior Playwright run).
+        draft_payload = json.loads(resp.read().decode())
+        assert isinstance(draft_payload, list)
     # Cross-org: user B token must not see org A drafts (empty list ok)
     drafts_b = Request(
         f"http://127.0.0.1:{api_port}/api/v1/ssp/drafts",
@@ -244,6 +249,14 @@ def main() -> int:
         action="store_true",
         help="Keep API alive for Playwright (Ctrl+C to tear down)",
     )
+    parser.add_argument(
+        "--enable-ssp-reportable",
+        action="store_true",
+        help=(
+            "Isolated UAT only: set SSP_REPORTABLE_SAVE_ENABLED=true and apply "
+            "financed_emissions year-aware identity (0017). Never production."
+        ),
+    )
     args = parser.parse_args()
 
     _refuse_inherited_production()
@@ -256,7 +269,16 @@ def main() -> int:
             return 2
         print(f"Isolated DATABASE_URL={url}")
         engine = make_engine(url)
-        bootstrap_ssp_fullstack_schema(engine)
+        if args.enable_ssp_reportable:
+            from tests.pg_isolated import bootstrap_ssp_reportable_schema
+
+            bootstrap_ssp_reportable_schema(engine)
+            # Fullstack JWT tables still required for browser login.
+            from tests.pg_isolated import bootstrap_ssp_fullstack_schema
+
+            bootstrap_ssp_fullstack_schema(engine)
+        else:
+            bootstrap_ssp_fullstack_schema(engine)
         seed = seed_identity(engine)
         engine.dispose()
 
@@ -271,6 +293,9 @@ def main() -> int:
         )
         env["PGGSSENCMODE"] = "disable"
         env["PGSSLMODE"] = "disable"
+        if args.enable_ssp_reportable:
+            env["SSP_REPORTABLE_SAVE_ENABLED"] = "true"
+            print("NOTE: SSP_REPORTABLE_SAVE_ENABLED=true (isolated UAT only)")
 
         # Log to a file — never PIPE without a reader (Windows pipe buffer fills and
         # deadlocks uvicorn after a few dozen requests / log lines).
@@ -316,7 +341,11 @@ def main() -> int:
         print("API smoke: login + ssp drafts list OK", flush=True)
 
         if args.write_env:
-            path = write_frontend_env(args.api_port, seed)
+            path = write_frontend_env(
+                args.api_port,
+                seed,
+                enable_ssp_reportable=bool(args.enable_ssp_reportable),
+            )
             print(f"Wrote {path}", flush=True)
             print(f"Wrote {SPA_ROOT / 'e2e' / '.ssp-e2e-credentials.json'}", flush=True)
 

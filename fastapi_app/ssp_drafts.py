@@ -211,9 +211,10 @@ def is_ssp_formula_id(formula_id: Optional[str]) -> bool:
 
 def ssp_reportable_blocked_detail() -> str:
     return (
-        "Securitisations & Structured Products (SSP) cannot be calculated or "
-        "saved as reportable financed emissions yet. Persist drafts via "
-        "/api/v1/ssp/drafts."
+        "Securitisations & Structured Products (SSP) cannot be created through "
+        "the generic financed-emissions calculator. Persist drafts via "
+        "/api/v1/ssp/drafts and use POST /api/v1/ssp/calculate with "
+        "persist_reportable when the Phase 6D feature flag is enabled."
     )
 
 

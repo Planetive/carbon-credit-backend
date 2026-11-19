@@ -149,7 +149,7 @@ def start_isolated_postgres() -> Tuple[str, Callable[[], None]]:
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        timeout=60,
+        timeout=180,
     )
     # Windows libpq otherwise tries GSS/SSPI and can hang past connect_timeout.
     os.environ["PGGSSENCMODE"] = "disable"
@@ -453,6 +453,42 @@ def bootstrap_ssp_schema(engine: Engine) -> None:
     """
     _bootstrap_ssp_prerequisites(engine)
     apply_sql_file(engine, MIGRATION_0020)
+
+
+def bootstrap_ssp_reportable_schema(engine: Engine) -> None:
+    """
+    Isolated SSP schema + full app.financed_emissions identity (0014/0017).
+    Used by Phase 6D reportable Save UAT. Never production.
+    """
+    bootstrap_ssp_schema(engine)
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                """
+                ALTER TABLE app.financed_emissions
+                  ADD COLUMN IF NOT EXISTS legacy_source text,
+                  ADD COLUMN IF NOT EXISTS legacy_id uuid,
+                  ADD COLUMN IF NOT EXISTS reporting_year text
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE UNIQUE INDEX IF NOT EXISTS uq_financed_emissions_financing_instance
+                ON app.financed_emissions (
+                  organization_id,
+                  COALESCE(counterparty_id, CAST('00000000-0000-0000-0000-000000000000' AS uuid)),
+                  calc_kind,
+                  (btrim(inputs->>'financing_instance_id'))
+                )
+                WHERE
+                  NULLIF(btrim(inputs->>'financing_instance_id'), '') IS NOT NULL
+                  AND lower(COALESCE(formula_id, '')) <> 'aggregate'
+                """
+            )
+        )
+    apply_sql_file(engine, MIGRATION_0017)
 
 
 def bootstrap_ssp_fullstack_schema(engine: Engine) -> None:

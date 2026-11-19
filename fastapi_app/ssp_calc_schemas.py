@@ -1,4 +1,4 @@
-"""Request/response for POST /api/v1/ssp/calculate — preview only."""
+"""Request/response for POST /api/v1/ssp/calculate — preview + gated reportable Save."""
 
 from __future__ import annotations
 
@@ -21,8 +21,19 @@ class SspCalculateRequest(BaseModel):
         default=False,
         description=(
             "If true, store preview provenance on ssp_calculations. "
-            "Never sets is_reportable or include_in_portfolio."
+            "Never sets is_reportable or include_in_portfolio on draft tables."
         ),
+    )
+    persist_reportable: bool = Field(
+        default=False,
+        description=(
+            "If true and SSP_REPORTABLE_SAVE_ENABLED, upsert one holding parent "
+            "into app.financed_emissions. Draft ssp_* rows stay non-reportable."
+        ),
+    )
+    expected_fingerprint: Optional[str] = Field(
+        default=None,
+        description="Must match calculation_fingerprint from the last Calculate.",
     )
     expected_deal_updated_at: Optional[datetime] = None
     expected_holding_updated_at: Optional[datetime] = None
@@ -61,13 +72,19 @@ class SspCalculateResponse(BaseModel):
     pools: List[Dict[str, Any]] = Field(default_factory=list)
     tranches: List[Dict[str, Any]] = Field(default_factory=list)
     holdings: List[Dict[str, Any]] = Field(default_factory=list)
+    pool_of_pools: Optional[Dict[str, Any]] = None
     notes: List[str] = Field(default_factory=list)
     warnings: List[str] = Field(default_factory=list)
     provenance: Dict[str, Any] = Field(default_factory=dict)
     error_details: Optional[Dict[str, Any]] = None
     persisted_preview: bool = False
+    persisted_reportable: bool = False
+    reportable_record_id: Optional[str] = None
+    calculation_fingerprint: Optional[str] = None
+    reporting_year: Optional[str] = None
     financing_instance_id: Optional[str] = None
     deal_id: Optional[str] = None
     holding_db_id: Optional[str] = None
     deal_updated_at: Optional[str] = None
     holding_updated_at: Optional[str] = None
+    double_count_guard: Optional[str] = None

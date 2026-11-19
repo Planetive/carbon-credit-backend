@@ -244,10 +244,14 @@ def absolute_company_emissions_tco2e(
                 "missing_company_energy_factor",
                 "Energy consumption and emission factor must be greater than 0",
             )
-        process = _as_float(data.get("process_emissions"))
-        total = energy * ef + process
-        s1 = s1 if s1 is not None else float(total)
-        s2 = s2 if s2 is not None else 0.0
+        # Align with financed_scope_breakdown._company_option_2a:
+        # electricity activity → Scope 2; optional process emissions → Scope 1.
+        process_raw = optional_number(data, "process_emissions", "processEmissions")
+        process = float(process_raw) if process_raw is not None else 0.0
+        energy_abs = energy * ef
+        total = energy_abs + process
+        s1 = float(process)
+        s2 = float(energy_abs)
         method = "company-absolute:2a:energy_x_ef"
     elif option == "2b":
         production = _as_float(data.get("production"))

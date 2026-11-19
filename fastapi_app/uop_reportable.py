@@ -526,12 +526,19 @@ def dashboard_eligible(row: FinancedEmission) -> bool:
 
 def select_component_rows(rows: List[FinancedEmission]) -> Tuple[List[FinancedEmission], float]:
     """
-    Never add aggregate + components. UoP parents are components and are kept
+    Never add aggregate + components. UoP / SSP parents are components and are kept
     alongside a general-purpose aggregate for the same counterparty.
     """
+    from .ssp_drafts import is_ssp_formula_id
+
     eligible = [row for row in rows if dashboard_eligible(row)]
     uop_parents = [row for row in eligible if is_uop_formula_id(row.formula_id)]
-    general = [row for row in eligible if not is_uop_formula_id(row.formula_id)]
+    ssp_parents = [row for row in eligible if is_ssp_formula_id(row.formula_id)]
+    general = [
+        row
+        for row in eligible
+        if not is_uop_formula_id(row.formula_id) and not is_ssp_formula_id(row.formula_id)
+    ]
     aggregates = [row for row in general if is_aggregate_formula(row.formula_id)]
     components = [row for row in general if not is_aggregate_formula(row.formula_id)]
     selected: List[FinancedEmission]
@@ -541,9 +548,9 @@ def select_component_rows(rows: List[FinancedEmission]) -> Tuple[List[FinancedEm
             key=lambda row: (row.updated_at or row.created_at, str(row.id)),
             reverse=True,
         )[0]
-        selected = [latest, *uop_parents]
+        selected = [latest, *uop_parents, *ssp_parents]
     else:
-        selected = [*components, *uop_parents]
+        selected = [*components, *uop_parents, *ssp_parents]
     selected = _collapse_same_instance(selected)
     total = sum(float(row.financed_emissions or 0) for row in selected)
     return selected, total

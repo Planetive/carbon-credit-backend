@@ -18,6 +18,8 @@ from fastapi_app.db import get_db
 from fastapi_app.routers import financed_emissions as financed_routes
 from fastapi_app.routers import ssp_drafts as ssp_routes
 from fastapi_app.routers.deps import require_org_context
+from fastapi_app.financing_instance import extract_financing_instance_id, extract_reporting_year
+from fastapi_app.ghg_models import FinancedEmission
 from fastapi_app.ssp_drafts import is_ssp_formula_id, ssp_reportable_blocked_detail
 from fastapi_app.ssp_models import (
     SSP_NULL_COUNTERPARTY,
@@ -130,11 +132,12 @@ class MemoryQuery:
 
 
 class SspMemorySession:
-    def __init__(self):
+    def __init__(self, year_aware_identity: bool = True):
         self.tables: Dict[type, List[Any]] = defaultdict(list)
         self._pending: List[Any] = []
         self.committed = False
         self.rolled_back = False
+        self.year_aware_identity = year_aware_identity
 
     def query(self, model):
         return MemoryQuery(self, model)
@@ -204,6 +207,26 @@ class SspMemorySession:
             if key in seen_cols:
                 raise IntegrityError("ssp", {}, Exception("duplicate collateral_id"))
             seen_cols[key] = row
+        seen_fe = {}
+        for row in self.tables.get(FinancedEmission, []):
+            fid = extract_financing_instance_id(getattr(row, "inputs", None))
+            if not fid:
+                continue
+            year = extract_reporting_year(row) or ""
+            key = (
+                row.organization_id,
+                row.counterparty_id or SSP_NULL_COUNTERPARTY,
+                row.calc_kind,
+                fid,
+                year if self.year_aware_identity else "",
+            )
+            if key in seen_fe and seen_fe[key] is not row:
+                raise IntegrityError(
+                    "financed_emissions",
+                    {},
+                    Exception("duplicate financing_instance_id"),
+                )
+            seen_fe[key] = row
 
 
 def _user():

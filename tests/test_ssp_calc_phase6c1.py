@@ -282,8 +282,8 @@ def test_zero_denom_missing_coa_duplicate_and_pop_blocked():
     assert missing["status"] in ("incomplete", "error")
 
     pop = calculate_ssp_draft(_base_draft(deal={**_base_draft()["deal"], "hasPoolOfPools": "yes"}))
-    assert pop["status"] == "unsupported"
-    assert pop["code"] == "unsupported_pool_of_pools"
+    assert pop["status"] == "incomplete"
+    assert pop["code"] == "missing_pool_of_pools"
 
     multi = calculate_ssp_draft(
         _base_draft(
@@ -293,8 +293,8 @@ def test_zero_denom_missing_coa_duplicate_and_pop_blocked():
             ]
         )
     )
-    assert multi["status"] == "unsupported"
-    assert multi["code"] == "single_pool_required"
+    assert multi["status"] == "error"
+    assert multi["code"] == "laf_sum_exceeds_loan"
 
 
 def test_multiple_loans_missing_ef_duplicate_and_advanced_blocks():

@@ -299,7 +299,7 @@ def calculate_ssp_draft(
         "methodology_version": SSP_METHODOLOGY_VERSION,
         "pcaf_ref": "PCAF 2025 Part A §5.8 / Tables 5.8-2 & 5.8-3",
         "formula_id": "ssp-lookthrough" if emissions_path != "reported_pool" else "ssp-reported-pool",
-        "formula_name": "SSP preview (Phase 6C.1)",
+        "formula_name": "SSP preview (Phase 6C.3)",
         "emissions_path": emissions_path or None,
         "structure_type": structure_type or None,
         "emissions_unit": "tCO2e",
@@ -316,7 +316,7 @@ def calculate_ssp_draft(
         "notes": notes,
         "warnings": warnings,
         "provenance": {
-            "phase": "6C.1",
+            "phase": "6C.3",
             "preview": True,
             "reportable": False,
             "engine": "ssp_calc.calculate_ssp_draft",
@@ -332,16 +332,7 @@ def calculate_ssp_draft(
             result,
             "unsupported",
             "unsupported_structure",
-            f"Structure '{structure_type}' is not enabled for Phase 6C.1 preview calculate.",
-        )
-
-    pop = draft.get("poolOfPools") or draft.get("pool_of_pools")
-    if has_pop == "yes" or (isinstance(pop, dict) and pop):
-        return _fail(
-            result,
-            "unsupported",
-            "unsupported_pool_of_pools",
-            "Multi-pool / pool-of-pools calculation is deferred pending methodology confirmation (6C.0B Q1).",
+            f"Structure '{structure_type}' is not enabled for Phase 6C.3 preview calculate.",
         )
 
     if emissions_path not in ("lookthrough", "reported_pool"):
@@ -352,49 +343,33 @@ def calculate_ssp_draft(
             "Select look-through or reported-pool emissions path (mutually exclusive).",
         )
 
+    from .ssp_calc_engine import (
+        apply_tranche_attribution,
+        build_loan_results,
+        compute_pop_fe,
+        validate_cross_pool_laf,
+        _compute_pool_lookthrough,
+        _compute_pool_reported,
+    )
+
     collateral_rows = [c for c in (draft.get("collateral") or []) if isinstance(c, dict)]
     loan_rows = [ln for ln in (draft.get("loans") or []) if isinstance(ln, dict)]
     pool_rows = [p for p in (draft.get("pools") or []) if isinstance(p, dict)]
     tranche_rows = [t for t in (draft.get("tranches") or []) if isinstance(t, dict)]
     holding_rows = [h for h in (draft.get("holdings") or []) if isinstance(h, dict)]
-
-    if len(pool_rows) != 1:
+    pop = draft.get("poolOfPools") or draft.get("pool_of_pools")
+    if has_pop == "yes" and not (isinstance(pop, dict) and pop):
         return _fail(
             result,
-            "unsupported" if len(pool_rows) > 1 else "incomplete",
-            "single_pool_required",
-            "Phase 6C.1 supports exactly one collateral pool (no multi-pool PoP).",
+            "incomplete",
+            "missing_pool_of_pools",
+            "hasPoolOfPools=yes requires a poolOfPools object with member pools.",
         )
 
-    pool = pool_rows[0]
-    pool_id = _text(_pick(pool, "poolId", "pool_id"))
+    if not pool_rows:
+        return _fail(result, "incomplete", "missing_pools", "Add at least one collateral pool.")
 
-    # Reported vs look-through exclusivity
-    reported_total = _num(_pick(pool, "reportedEmissionsTotal", "reported_emissions_total"))
-    if emissions_path == "lookthrough" and reported_total is not None:
-        warnings.append("reportedEmissionsTotal is ignored on look-through path (exclusivity).")
-    if emissions_path == "reported_pool":
-        if reported_total is None:
-            return _fail(
-                result,
-                "incomplete",
-                "missing_reported_pool_emissions",
-                "Reported-pool path requires pools[].reportedEmissionsTotal.",
-            )
-        if not _text(_pick(pool, "reportedSource", "reported_source")):
-            return _fail(
-                result,
-                "incomplete",
-                "missing_reported_source",
-                "Reported-pool path requires evidence source (reportedSource).",
-            )
-
-    # --- Build loan -> collateral map ---
-    col_by_id = {_text(_pick(c, "collateralId", "collateral_id")): c for c in collateral_rows}
-    loan_by_id = {_text(_pick(ln, "loanId", "loan_id")): ln for ln in loan_rows}
     membership = _loan_pool_membership(pool_rows)
-
-    # Duplicate relationship check
     for lid, entries in membership.items():
         pool_ids = [e[0] for e in entries]
         if len(pool_ids) != len(set(pool_ids)):
@@ -402,309 +377,160 @@ def calculate_ssp_draft(
 
     collateral_results: List[Dict[str, Any]] = []
     loan_results: List[Dict[str, Any]] = []
-    linked_loan_ids: List[str] = list(
-        dict.fromkeys(
-            [_text(x) for x in (_pick(pool, "loanIds", "loan_ids", default=[]) or [])]
-            + [lid for lid, entries in membership.items() if any(e[0] == pool_id for e in entries)]
-        )
-    )
     loan_fe_by_id: Dict[str, Dict[str, Any]] = {}
+    pool_results: List[Dict[str, Any]] = []
 
     if emissions_path == "lookthrough":
-        # Absolute emissions per collateral
-        abs_by_col: Dict[str, Dict[str, Any]] = {}
-        for col in collateral_rows:
-            abs_res = absolute_emissions_for_collateral(col)
-            collateral_results.append(abs_res)
-            abs_by_col[_text(_pick(col, "collateralId", "collateral_id"))] = abs_res
-            if abs_res["status"] == "unsupported":
-                return _fail(result, "unsupported", abs_res.get("code") or "unsupported", abs_res.get("message") or "")
-            if abs_res["status"] != "complete":
-                result["collateral"] = collateral_results
-                return _fail(
-                    result,
-                    "incomplete",
-                    abs_res.get("code") or "incomplete_underlying",
-                    abs_res.get("message") or "Underlying absolute emissions incomplete.",
+        built = build_loan_results(
+            collateral_rows=collateral_rows, loan_rows=loan_rows, result=result
+        )
+        if built.get("status") != "complete":
+            return built
+        collateral_results = built["collateral_results"]
+        loan_results = built["loan_results"]
+        loan_fe_by_id = built["loan_fe_by_id"]
+        cross = validate_cross_pool_laf(
+            membership,
+            {lid: r.get("current_outstanding_amount") for lid, r in loan_fe_by_id.items()},
+        )
+        if cross:
+            result["collateral"] = collateral_results
+            result["loans"] = loan_results
+            return _fail(result, cross["status"], cross["code"], cross["message"])
+        for pool in pool_rows:
+            reported_total = _num(_pick(pool, "reportedEmissionsTotal", "reported_emissions_total"))
+            if reported_total is not None:
+                warnings.append(
+                    f"Pool {_text(_pick(pool, 'poolId', 'pool_id'))}: reportedEmissionsTotal ignored on look-through."
                 )
-
-        # Loan FE = Σ absolute × CAF
-        for loan in loan_rows:
-            lid = _text(_pick(loan, "loanId", "loan_id"))
-            loan_coa = _num(_pick(loan, "currentOutstandingAmount", "current_outstanding_amount"))
-            loan_ooa = _num(_pick(loan, "originalOutstandingAmount", "original_outstanding_amount"))
-            col_ids = [_text(x) for x in (_pick(loan, "collateralIds", "collateral_ids", default=[]) or [])]
-            if not col_ids:
-                return _fail(result, "incomplete", "loan_missing_collateral", f"Loan {lid} has no collateralIds.")
-            parts = []
-            s1 = s2 = s3 = 0.0
-            has_s3 = False
-            dq_weights: List[Tuple[float, float]] = []
-            for cid in col_ids:
-                col = col_by_id.get(cid)
-                if not col:
-                    return _fail(result, "error", "unknown_association", f"Loan {lid} references missing collateral {cid}.")
-                abs_res = abs_by_col[cid]
-                ctype = _text(_pick(col, "collateralType", "collateral_type"))
-                class_inputs = _pick(col, "classInputs", "class_inputs", default={}) or {}
-                if not isinstance(class_inputs, dict):
-                    class_inputs = {}
-                equity_debt, evic = _company_denoms(class_inputs)
-                avo = _num(
-                    _pick(col, "assetValueAtOrigination", "asset_value_at_origination", "attributionDenominator")
-                )
-                uav = _num(_pick(col, "updatedAssetValue", "updated_asset_value"))
-                caf_res = compute_caf(
-                    collateral_type=ctype,
-                    loan_coa=loan_coa,
-                    loan_ooa=loan_ooa,
-                    avo=avo,
-                    uav=uav,
-                    equity_plus_debt=equity_debt,
-                    evic=evic,
-                )
-                if caf_res["status"] != "complete":
-                    result["collateral"] = collateral_results
-                    return _fail(
-                        result,
-                        caf_res["status"],
-                        caf_res.get("code") or "caf_error",
-                        caf_res.get("message") or "CAF failed.",
-                        extra={"loan_id": lid, "collateral_id": cid, "caf": caf_res},
-                    )
-                caf = float(caf_res["caf"])
-                abs_total = float(abs_res["absolute_total_tco2e"])
-                fe = abs_total * caf
-                parts.append(
-                    {
-                        "collateral_id": cid,
-                        "collateral_type": ctype,
-                        "absolute_total_tco2e": _round(abs_total),
-                        "caf": _round(caf),
-                        "caf_basis": caf_res.get("caf_basis"),
-                        "caf_capped": caf_res.get("caf_capped"),
-                        "financed_emissions_tco2e": _round(fe),
-                        "absolute_scope1_tco2e": abs_res.get("absolute_scope1_tco2e"),
-                        "absolute_scope2_tco2e": abs_res.get("absolute_scope2_tco2e"),
-                        "absolute_scope3_tco2e": abs_res.get("absolute_scope3_tco2e"),
-                    }
-                )
-                s1 += float(abs_res.get("absolute_scope1_tco2e") or 0.0) * caf
-                s2 += float(abs_res.get("absolute_scope2_tco2e") or 0.0) * caf
-                if abs_res.get("absolute_scope3_tco2e") is not None:
-                    has_s3 = True
-                    s3 += float(abs_res["absolute_scope3_tco2e"]) * caf
-                dq = abs_res.get("data_quality_score")
-                if dq is not None and loan_coa:
-                    dq_weights.append((loan_coa, float(dq)))
-
-            loan_fe = sum(float(p["financed_emissions_tco2e"]) for p in parts)
-            loan_results.append(
-                {
-                    "loan_id": lid,
-                    "status": "complete",
-                    "financed_emissions_tco2e": _round(loan_fe),
-                    "scope1_tco2e": _round(s1),
-                    "scope2_tco2e": _round(s2),
-                    "scope3_tco2e": _round(s3) if has_s3 else None,
-                    "current_outstanding_amount": loan_coa,
-                    "collateral_parts": parts,
-                    "data_quality_score": _coa_weighted(dq_weights),
-                }
+            pool_res = _compute_pool_lookthrough(
+                pool=pool, loan_fe_by_id=loan_fe_by_id, membership=membership, notes=notes
             )
-
-        loan_fe_by_id = {r["loan_id"]: r for r in loan_results}
-
-        # Pool aggregation via LAF
-        pool_fe = 0.0
-        pool_s1 = pool_s2 = pool_s3 = 0.0
-        pool_has_s3 = False
-        laf_rows = []
-        dq_weights = []
-        if not linked_loan_ids:
-            return _fail(result, "incomplete", "pool_missing_loans", "Pool has no linked loans.")
-
-        for lid in linked_loan_ids:
-            loan_res = loan_fe_by_id.get(lid)
-            if not loan_res:
-                return _fail(result, "error", "unknown_association", f"Pool references missing loan {lid}.")
-            laf_res = resolve_laf(
-                loan_id=lid,
-                loan_coa=loan_res.get("current_outstanding_amount"),
-                pool_id=pool_id,
-                membership=membership,
-            )
-            if laf_res["status"] != "complete":
+            if pool_res.get("status") != "complete":
                 result["collateral"] = collateral_results
                 result["loans"] = loan_results
+                result["pools"] = pool_results
                 return _fail(
                     result,
-                    laf_res["status"],
-                    laf_res.get("code") or "laf_error",
-                    laf_res.get("message") or "LAF failed.",
-                    extra={"laf": laf_res},
+                    pool_res.get("status") or "incomplete",
+                    pool_res.get("code") or "pool_error",
+                    pool_res.get("message") or "Pool calculation failed.",
+                    extra={"pool": pool_res},
                 )
-            if laf_res.get("inferred_full_allocation"):
-                notes.append(f"LAF for {lid}: full allocation inferred from exclusive single-pool membership.")
-            laf = float(laf_res["laf"])
-            contrib = float(loan_res["financed_emissions_tco2e"]) * laf
-            pool_fe += contrib
-            pool_s1 += float(loan_res.get("scope1_tco2e") or 0.0) * laf
-            pool_s2 += float(loan_res.get("scope2_tco2e") or 0.0) * laf
-            if loan_res.get("scope3_tco2e") is not None:
-                pool_has_s3 = True
-                pool_s3 += float(loan_res["scope3_tco2e"]) * laf
-            laf_rows.append(
-                {
-                    "loan_id": lid,
-                    "laf": _round(laf),
-                    "amount_in_pool": laf_res.get("amount_in_pool"),
-                    "contribution_tco2e": _round(contrib),
-                }
-            )
-            dq = loan_res.get("data_quality_score")
-            coa = loan_res.get("current_outstanding_amount")
-            if dq is not None and coa:
-                dq_weights.append((float(coa) * laf, float(dq)))
-
-        pool_result = {
-            "pool_id": pool_id,
-            "status": "complete",
-            "path": "lookthrough",
-            "financed_emissions_tco2e": _round(pool_fe),
-            "scope1_tco2e": _round(pool_s1),
-            "scope2_tco2e": _round(pool_s2),
-            "scope3_tco2e": _round(pool_s3) if pool_has_s3 else None,
-            "laf_rows": laf_rows,
-            "data_quality_score": _coa_weighted(dq_weights),
-        }
+            pool_results.append(pool_res)
     else:
-        # Reported pool path — no underlying / CAF / LAF
-        pool_fe = float(reported_total)
-        pool_result = {
-            "pool_id": pool_id,
-            "status": "complete",
-            "path": "reported_pool",
-            "financed_emissions_tco2e": _round(pool_fe),
-            "scope1_tco2e": None,
-            "scope2_tco2e": None,
-            "scope3_tco2e": None,
-            "reported_emissions_total": reported_total,
-            "reported_source": _text(_pick(pool, "reportedSource", "reported_source")),
-            "reported_period": _text(_pick(pool, "reportedEmissionsPeriod", "reported_emissions_period")),
-            "data_quality_score": 2.0,
-            "laf_rows": [],
-        }
+        for pool in pool_rows:
+            pool_res = _compute_pool_reported(pool)
+            if pool_res.get("status") != "complete":
+                result["pools"] = pool_results
+                return _fail(
+                    result,
+                    pool_res.get("status") or "incomplete",
+                    pool_res.get("code") or "pool_error",
+                    pool_res.get("message") or "Reported pool incomplete.",
+                )
+            pool_results.append(pool_res)
         notes.append("Reported-pool path: issuer/servicer pool FE used; look-through not applied.")
 
-    # --- Tranches / TAF ---
-    untranched = has_tranches == "no" or (has_tranches != "yes" and not tranche_rows)
-    if untranched:
-        # Synthetic single tranche covering the holding investment / pool
-        synth_coa = None
-        if holding_rows:
-            # Deal COA for untranched = sum of holding investments or explicit tranche if any
-            synth_coa = sum(
-                _num(_pick(h, "bankOutstandingInvestment", "bank_outstanding_investment")) or 0.0
-                for h in holding_rows
-            )
-        if not synth_coa:
-            synth_coa = _num(_pick(pool, "poolCurrentOutstandingAmount", "pool_current_outstanding_amount"))
-        if not synth_coa or synth_coa <= 0:
-            # Fall back to sum of loan COAs in pool
-            synth_coa = 0.0
-            for lid in linked_loan_ids if emissions_path == "lookthrough" else []:
-                synth_coa += float(loan_fe_by_id[lid].get("current_outstanding_amount") or 0.0)
-        if emissions_path == "reported_pool" and (not synth_coa or synth_coa <= 0):
-            synth_coa = sum(
-                _num(_pick(h, "bankOutstandingInvestment", "bank_outstanding_investment")) or 0.0
-                for h in holding_rows
-            ) or None
-        if not synth_coa or synth_coa <= 0:
+    pop_result = None
+    if isinstance(pop, dict) and pop and (has_pop == "yes" or _pick(pop, "poolIds", "pool_ids")):
+        pop_result = compute_pop_fe(pop=pop, pool_results=pool_results, notes=notes, warnings=warnings)
+        if pop_result.get("status") != "complete":
             result["collateral"] = collateral_results
             result["loans"] = loan_results
-            result["pools"] = [pool_result]
+            result["pools"] = pool_results
             return _fail(
                 result,
-                "incomplete",
-                "missing_untranched_deal_coa",
-                "Untranched structure needs tranche/holding/pool COA to form Deal COA for TAF.",
+                pop_result.get("status") or "incomplete",
+                pop_result.get("code") or "pop_error",
+                pop_result.get("message") or "Pool-of-pools calculation failed.",
+                extra={"pool_of_pools": pop_result},
             )
-        tranche_rows = [
-            {
-                "trancheId": "__untranched__",
-                "name": "Untranched",
-                "currentOutstandingAmount": synth_coa,
-                "linkedPoolIds": [pool_id],
-            }
+        deal_pool_fe = float(pop_result["financed_emissions_tco2e"])
+        deal_scope = {
+            "scope1": pop_result.get("scope1_tco2e"),
+            "scope2": pop_result.get("scope2_tco2e"),
+            "scope3": pop_result.get("scope3_tco2e"),
+        }
+        dq_deal = pop_result.get("data_quality_score")
+    else:
+        deal_pool_fe = sum(float(p["financed_emissions_tco2e"]) for p in pool_results)
+        # Scope sum across pools
+        s1 = s2 = s3 = 0.0
+        has_s3 = False
+        for p in pool_results:
+            s1 += float(p.get("scope1_tco2e") or 0.0)
+            s2 += float(p.get("scope2_tco2e") or 0.0)
+            if p.get("scope3_tco2e") is not None:
+                has_s3 = True
+                s3 += float(p["scope3_tco2e"])
+        deal_scope = {
+            "scope1": _round(s1) if any(p.get("scope1_tco2e") is not None for p in pool_results) else None,
+            "scope2": _round(s2) if any(p.get("scope2_tco2e") is not None for p in pool_results) else None,
+            "scope3": _round(s3) if has_s3 else None,
+        }
+        dq_pairs = [
+            (float(p.get("pool_coa") or 0) or 1.0, float(p["data_quality_score"]))
+            for p in pool_results
+            if p.get("data_quality_score") is not None
         ]
-        notes.append("Untranched: synthetic TAF=1 using Deal COA = synthetic tranche COA.")
+        dq_deal = _coa_weighted(dq_pairs)
 
-    # Tranche-specific pools: only allow links to the single pool
-    tranche_results = []
-    deal_coa = 0.0
-    usable_tranches: List[Dict[str, Any]] = []
-    for tr in tranche_rows:
-        tid = _text(_pick(tr, "trancheId", "tranche_id"))
-        tcoa = _num(_pick(tr, "currentOutstandingAmount", "current_outstanding_amount"))
-        linked = [_text(x) for x in (_pick(tr, "linkedPoolIds", "linked_pool_ids", default=[]) or [])]
-        if pools_linked == "yes" and linked and pool_id not in linked:
-            warnings.append(f"Tranche {tid} not linked to the sole pool — excluded from this graph.")
-            continue
-        if tcoa is None or tcoa < 0:
-            result["collateral"] = collateral_results
-            result["loans"] = loan_results
-            result["pools"] = [pool_result]
-            return _fail(result, "incomplete", "missing_tranche_coa", f"Tranche {tid} needs COA >= 0.")
-        if tcoa == 0:
-            warnings.append(f"Tranche {tid} has zero COA — TAF share will be 0.")
-        deal_coa += tcoa
-        usable_tranches.append({"tranche_id": tid, "coa": tcoa, "raw": tr})
-
-    if deal_coa <= 0:
-        return _fail(result, "error", "zero_denominator", "Applicable deal COA (Σ tranche COA) must be > 0.")
-
-    pool_fe_val = float(pool_result["financed_emissions_tco2e"])
-    sum_tranche_fe = 0.0
-    for tr in usable_tranches:
-        taf = tr["coa"] / deal_coa
-        fe = taf * pool_fe_val
-        sum_tranche_fe += fe
-        # Scope split proportional for look-through
-        scope_scale = taf
-        tranche_results.append(
-            {
-                "tranche_id": tr["tranche_id"],
-                "status": "complete",
-                "taf": _round(taf),
-                "tranche_coa": tr["coa"],
-                "deal_coa": deal_coa,
-                "financed_emissions_tco2e": _round(fe),
-                "scope1_tco2e": _round(float(pool_result["scope1_tco2e"]) * scope_scale)
-                if pool_result.get("scope1_tco2e") is not None
-                else None,
-                "scope2_tco2e": _round(float(pool_result["scope2_tco2e"]) * scope_scale)
-                if pool_result.get("scope2_tco2e") is not None
-                else None,
-                "scope3_tco2e": _round(float(pool_result["scope3_tco2e"]) * scope_scale)
-                if pool_result.get("scope3_tco2e") is not None
-                else None,
-            }
+    untranched = has_tranches == "no" or (has_tranches != "yes" and not tranche_rows)
+    pools_linked_eff = pools_linked
+    if untranched:
+        hold_sum = sum(
+            _num(_pick(h, "bankOutstandingInvestment", "bank_outstanding_investment")) or 0.0
+            for h in holding_rows
         )
+        if hold_sum > 0:
+            tranche_rows = [
+                {
+                    "trancheId": "__untranched__",
+                    "name": "Untranched",
+                    "currentOutstandingAmount": hold_sum,
+                    "linkedPoolIds": [p["pool_id"] for p in pool_results],
+                }
+            ]
+            notes.append("Untranched: synthetic TAF=1 using Σ holding investment as Deal COA.")
+            pools_linked_eff = "no"
+            untranched_for_taf = False
+        else:
+            untranched_for_taf = True
+    else:
+        untranched_for_taf = False
 
-    # Conservation check
-    if abs(sum_tranche_fe - pool_fe_val) > max(1e-6, abs(pool_fe_val) * 1e-9):
-        return _fail(
-            result,
-            "error",
-            "taf_conservation_failed",
-            f"Σ tranche FE ({sum_tranche_fe}) != pool FE ({pool_fe_val}).",
-        )
+    tranche_out = apply_tranche_attribution(
+        pool_results=pool_results,
+        deal_pool_fe=deal_pool_fe,
+        deal_scope=deal_scope,
+        tranche_rows=tranche_rows,
+        pools_linked=pools_linked_eff,
+        untranched=untranched_for_taf,
+        result=result,
+        notes=notes,
+        warnings=warnings,
+    )
+    if tranche_out.get("status") != "complete":
+        result["collateral"] = collateral_results
+        result["loans"] = loan_results
+        result["pools"] = pool_results
+        if pop_result:
+            result["pool_of_pools"] = pop_result
+        return tranche_out
 
+    tranche_results = tranche_out["tranche_results"]
+    deal_coa = tranche_out["deal_coa"]
     tranche_by_id = {t["tranche_id"]: t for t in tranche_results}
 
     # --- Holdings / IAF ---
     if not holding_rows:
+        result["collateral"] = collateral_results
+        result["loans"] = loan_results
+        result["pools"] = pool_results
+        if pop_result:
+            result["pool_of_pools"] = pop_result
+        result["tranches"] = tranche_results
         return _fail(result, "incomplete", "missing_holding", "At least one bank holding is required.")
 
     holding_results = []
@@ -758,29 +584,30 @@ def calculate_ssp_draft(
         )
 
     primary = holding_results[0]
-    result.update(
-        {
-            "status": "complete",
-            "code": None,
-            "message": None,
-            "financed_emissions": primary["financed_emissions_tco2e"],
-            "scope_breakdown": {
-                "scope1": primary.get("scope1_tco2e"),
-                "scope2": primary.get("scope2_tco2e"),
-                "scope3": primary.get("scope3_tco2e"),
-            },
-            "data_quality_score": pool_result.get("data_quality_score"),
-            "iaf": primary.get("iaf"),
-            "taf": tranche_by_id[primary["tranche_id"]].get("taf"),
-            "collateral": collateral_results,
-            "loans": loan_results,
-            "pools": [pool_result],
-            "tranches": tranche_results,
-            "holdings": holding_results,
-            "deal_coa": deal_coa,
-            "pool_financed_emissions": pool_result.get("financed_emissions_tco2e"),
-        }
-    )
+    out = {
+        "status": "complete",
+        "code": None,
+        "message": None,
+        "financed_emissions": primary["financed_emissions_tco2e"],
+        "scope_breakdown": {
+            "scope1": primary.get("scope1_tco2e"),
+            "scope2": primary.get("scope2_tco2e"),
+            "scope3": primary.get("scope3_tco2e"),
+        },
+        "data_quality_score": dq_deal,
+        "iaf": primary.get("iaf"),
+        "taf": tranche_by_id[primary["tranche_id"]].get("taf"),
+        "collateral": collateral_results,
+        "loans": loan_results,
+        "pools": pool_results,
+        "tranches": tranche_results,
+        "holdings": holding_results,
+        "deal_coa": deal_coa,
+        "pool_financed_emissions": _round(deal_pool_fe),
+    }
+    if pop_result:
+        out["pool_of_pools"] = pop_result
+    result.update(out)
     return result
 
 
