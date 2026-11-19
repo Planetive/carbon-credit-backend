@@ -407,8 +407,8 @@ def _check_deal_lock(
             detail=_conflict_detail(
                 code="stale_deal",
                 message=(
-                    "Confirm this shared-deal change with expected_deal_updated_at "
-                    "so other holdings are not overwritten."
+                    "A newer version of this shared deal is available. "
+                    "Load the latest version before changing shared structure data."
                 ),
                 deal=deal,
                 changed_fields=[],
@@ -421,8 +421,8 @@ def _check_deal_lock(
             detail=_conflict_detail(
                 code="stale_deal",
                 message=(
-                    "The shared SSP deal was updated elsewhere. Refresh and review "
-                    "before saving deal-level changes."
+                    "A newer version of this shared deal is available. "
+                    "Load the latest version and review before saving deal-level changes."
                 ),
                 deal=deal,
                 changed_fields=[],
@@ -440,8 +440,8 @@ def _check_holding_lock(holding: SspHolding, expected: Optional[datetime]) -> No
             detail={
                 "code": "stale_holding",
                 "message": (
-                    "This holding was saved more recently. Refresh before "
-                    "overwriting your outstanding investment or tranche link."
+                    "A newer version of this calculation is available. "
+                    "Load the latest version before saving this investment again."
                 ),
                 "holding_id": str(holding.id),
                 "holding_updated_at": _iso(holding.updated_at),
@@ -1398,9 +1398,10 @@ def _decide_shared_write(
         detail=_conflict_detail(
             code="shared_deal_conflict",
             message=(
-                "This save would change shared SSP deal, collateral, loan, pool or "
-                "tranche data used by other holdings. Confirm update_shared=true "
-                "after reviewing, or save only this holding's investment."
+                "A newer version of this calculation is available. "
+                "This save would change shared deal structure data used by other "
+                "holdings. Load the latest version, or confirm replacing the shared "
+                "deal after reviewing your changes."
             ),
             deal=deal,
             changed_fields=changed,
