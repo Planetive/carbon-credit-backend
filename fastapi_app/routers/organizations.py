@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from ..auth_models import Profile, UserOrganization
 from ..auth_org import OrgContext, get_current_org_context
 from ..db import get_db
+from ..platform.tenancy.models import OrganizationProfile
 from ..portfolio_models import Organization
 from ..schemas_v1 import OrganizationCreate, OrganizationOut, OrganizationUpdate
 from .deps import get_membership, require_org_admin, require_org_member
@@ -86,6 +87,25 @@ def create_organization(
         status="active",
     )
     db.add(membership)
+    db.flush()
+    existing_profile = (
+        db.query(OrganizationProfile)
+        .filter(OrganizationProfile.organization_id == org.id)
+        .first()
+    )
+    if existing_profile is None:
+        db.add(
+            OrganizationProfile(
+                organization_id=org.id,
+                customer_type="corporate_operator",
+                access_mode="enforced",
+                countries=[],
+                configuration={"source": "organization_create"},
+            )
+        )
+    elif existing_profile.access_mode != "enforced":
+        existing_profile.access_mode = "enforced"
+        existing_profile.customer_type = existing_profile.customer_type or "corporate_operator"
 
     profile = db.query(Profile).filter(Profile.user_id == ctx.user.id).first()
     if profile is not None:

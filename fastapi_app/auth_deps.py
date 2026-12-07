@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from .auth_models import User
 from .auth_security import decode_access_token
-from .db import get_db
+from .db import bind_request_context, get_db
 
 bearer_scheme = HTTPBearer(auto_error=True)
 
@@ -46,6 +46,7 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    bind_request_context(db, user_id=user_id)
     user = db.query(User).filter(User.id == user_id).first()
     if not user:
         raise HTTPException(

@@ -215,6 +215,17 @@ def _auth(token: str) -> dict:
     return {"Authorization": f"Bearer {token}"}
 
 
+def _draft_upsert(draft: dict, counterparty_id) -> dict:
+    """API contract is financing_instance_id plus a draft object, not the draft alone."""
+    return {
+        "financing_instance_id": draft["financingInstanceId"],
+        "instance_key": draft.get("instanceKey"),
+        "counterparty_id": str(counterparty_id),
+        "update_shared": True,
+        "draft": draft,
+    }
+
+
 def _calc_draft(**overrides):
     draft = {
         "financingInstanceId": INSTANCE_A,
@@ -307,7 +318,7 @@ def test_draft_save_reload_calculate_jwt(isolated_stack):
     put = client.put(
         "/api/v1/ssp/drafts",
         headers=headers,
-        json={**_calc_draft(), "counterpartyId": str(CP_A)},
+        json=_draft_upsert(_calc_draft(), CP_A),
     )
     assert put.status_code in (200, 201), put.text
     saved = put.json()
@@ -391,22 +402,20 @@ def test_stale_draft_and_unsupported_structure(isolated_stack):
     headers = _auth(token)
     instance = INSTANCE_A + "-stale"
 
+    stale_draft = _calc_draft()
+    stale_draft["financingInstanceId"] = instance
+    stale_draft["holdings"] = [
+        {
+            "holdingId": "h1",
+            "trancheId": "t1",
+            "bankOutstandingInvestment": 10,
+            "financingInstanceId": instance,
+        }
+    ]
     put = client.put(
         "/api/v1/ssp/drafts",
         headers=headers,
-        json={
-            **_calc_draft(),
-            "financingInstanceId": instance,
-            "counterpartyId": str(CP_A),
-            "holdings": [
-                {
-                    "holdingId": "h1",
-                    "trancheId": "t1",
-                    "bankOutstandingInvestment": 10,
-                    "financingInstanceId": instance,
-                }
-            ],
-        },
+        json=_draft_upsert(stale_draft, CP_A),
     )
     assert put.status_code in (200, 201), put.text
     saved = put.json()

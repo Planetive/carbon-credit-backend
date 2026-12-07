@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from ..auth_org import OrgContext
 from ..db import get_db
+from ..platform.access.gates import require_module
 from .deps import require_org_context
 from ..uop_overlap_review import (
     create_overlap_review,
@@ -19,7 +20,11 @@ from ..uop_overlap_review import (
     list_overlap_reviews,
 )
 
-router = APIRouter(prefix="/uop/overlap-reviews", tags=["uop-overlap-reviews"])
+router = APIRouter(
+    prefix="/uop/overlap-reviews",
+    tags=["uop-overlap-reviews"],
+    dependencies=[Depends(require_module("pcaf_uop"))],
+)
 
 
 class OverlapReviewCreate(BaseModel):

@@ -10,6 +10,7 @@ from typing import Any, Dict, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy import text
+from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.orm import Session
 
 from ..auth_deps import get_current_user
@@ -46,26 +47,43 @@ def _as_str(value: Any) -> Optional[str]:
 
 
 def _load_invitation_by_token(db: Session, token: str) -> Optional[Dict[str, Any]]:
-    row = (
-        db.execute(
-            text(
-                """
-                SELECT
-                  i.*,
-                  o.name AS organization_name,
-                  p.display_name AS inviter_name
-                FROM public.organization_invitations i
-                LEFT JOIN public.organizations o ON o.id = i.organization_id
-                LEFT JOIN public.profiles p ON p.user_id = i.invited_by
-                WHERE i.token = :token
-                LIMIT 1
-                """
-            ),
-            {"token": token},
+    try:
+        row = (
+            db.execute(
+                text(
+                    """
+                    SELECT * FROM app.invitation_by_token(:token)
+                    """
+                ),
+                {"token": token},
+            )
+            .mappings()
+            .first()
         )
-        .mappings()
-        .first()
-    )
+    except ProgrammingError as exc:
+        db.rollback()
+        if "invitation_by_token" not in str(exc):
+            raise
+        row = (
+            db.execute(
+                text(
+                    """
+                    SELECT
+                      i.*,
+                      o.name AS organization_name,
+                      p.display_name AS inviter_name
+                    FROM public.organization_invitations i
+                    LEFT JOIN public.organizations o ON o.id = i.organization_id
+                    LEFT JOIN public.profiles p ON p.user_id = i.invited_by
+                    WHERE i.token = :token
+                    LIMIT 1
+                    """
+                ),
+                {"token": token},
+            )
+            .mappings()
+            .first()
+        )
     return dict(row) if row else None
 
 

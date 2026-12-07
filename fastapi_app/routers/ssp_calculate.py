@@ -34,9 +34,14 @@ from ..ssp_reportable import (
     parent_inputs,
     persist_fields,
 )
+from ..platform.access.gates import require_module
 from .deps import require_org_context
 
-router = APIRouter(prefix="/ssp", tags=["ssp-calculate"])
+router = APIRouter(
+    prefix="/ssp",
+    tags=["ssp-calculate"],
+    dependencies=[Depends(require_module("pcaf_securitization"))],
+)
 
 
 def _merge_draft(stored: Dict[str, Any], overlay: Optional[Dict[str, Any]]) -> Dict[str, Any]:

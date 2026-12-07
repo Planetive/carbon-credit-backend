@@ -1,11 +1,11 @@
 """
 Organization context for authenticated users.
 
-Preference order matches app-main Phase 1B backfill
-(db/migrations/0003d_phase1b_backfill_fixed_user_id.sql):
-  1) profiles.current_organization_id if that org is in user_organizations
-  2) earliest admin/owner membership
-  3) first membership (by created_at)
+Inactive memberships are ignored.
+Preference order:
+  1) profiles.current_organization_id when that membership is active
+  2) earliest active admin/owner membership
+  3) earliest other active membership
 """
 
 from __future__ import annotations
@@ -14,13 +14,15 @@ import uuid
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from datetime import datetime, timezone
+
 from fastapi import Depends, HTTPException
-from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
 from .auth_deps import get_current_user
 from .auth_models import Profile, User, UserOrganization
-from .db import get_db
+from .db import bind_request_context, get_db
+from .platform.access.membership import membership_is_active
 
 
 @dataclass(frozen=True)
@@ -35,7 +37,7 @@ def resolve_org_for_user(
 ) -> Tuple[Optional[uuid.UUID], Optional[str]]:
     """
     Resolve (organization_id, role) for a user.
-    Returns (None, None) when the user has no memberships.
+    Returns (None, None) when the user has no active membership.
     """
     # Load only columns that exist on live EC2 profiles (avoid SELECT *)
     preferred_org_id = (
@@ -43,40 +45,46 @@ def resolve_org_for_user(
         .filter(Profile.user_id == user_id)
         .scalar()
     )
-
-    if preferred_org_id is not None:
-        membership = (
-            db.query(UserOrganization)
-            .filter(
-                UserOrganization.user_id == user_id,
-                UserOrganization.organization_id == preferred_org_id,
-            )
-            .first()
-        )
-        if membership is not None:
-            return membership.organization_id, membership.role
-
-    # Earliest admin/owner, else first membership (created_at ASC NULLS LAST)
-    admin_rank = case(
-        (func.lower(func.coalesce(UserOrganization.role, "")).in_(("admin", "owner")), 0),
-        else_=1,
-    )
-    membership = (
+    memberships = (
         db.query(UserOrganization)
         .filter(UserOrganization.user_id == user_id)
-        .order_by(admin_rank.asc(), UserOrganization.created_at.asc().nulls_last())
-        .first()
+        .all()
     )
-    if membership is None:
+    active = [row for row in memberships if membership_is_active(row.status)]
+
+    if preferred_org_id is not None:
+        preferred = next(
+            (row for row in active if row.organization_id == preferred_org_id),
+            None,
+        )
+        if preferred is not None:
+            return preferred.organization_id, preferred.role
+
+    if not active:
         return None, None
-    return membership.organization_id, membership.role
+
+    def _rank(row: UserOrganization):
+        role = (row.role or "").lower()
+        admin_first = 0 if role in ("admin", "owner") else 1
+        created = row.created_at or datetime.max.replace(tzinfo=timezone.utc)
+        if created.tzinfo is None:
+            created = created.replace(tzinfo=timezone.utc)
+        return (admin_first, created)
+
+    chosen = sorted(active, key=_rank)[0]
+    return chosen.organization_id, chosen.role
 
 
 def get_current_org_context(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> OrgContext:
+    bind_request_context(db, user_id=current_user.id)
     organization_id, role = resolve_org_for_user(db, current_user.id)
+    if organization_id is not None:
+        bind_request_context(
+            db, user_id=current_user.id, organization_id=organization_id
+        )
     return OrgContext(
         user=current_user,
         organization_id=organization_id,

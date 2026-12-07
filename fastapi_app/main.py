@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from .models import (
@@ -14,7 +14,11 @@ from .calculation_engine import CalculationEngine
 from .scenario_engine import ScenarioEngine
 from .auth_routes import router as auth_router
 from .database import test_connection, get_supabase_client
-from .db import engine as pg_engine, test_postgres_connection
+from .db import engine as pg_engine, get_db, test_postgres_connection
+from .auth_org import OrgContext
+from .platform.access.authorization import require_module_access
+from .routers.deps import require_org_context
+from sqlalchemy.orm import Session
 from .finance_models import CompanyType
 from .routers.profiles import router as profiles_router
 from .routers.calculator_preferences import router as calculator_preferences_router
@@ -45,6 +49,7 @@ from .routers.calc import router as calc_router
 from .routers.calc_extended import router as calc_extended_router
 from .routers.scope3_verified import router as scope3_verified_router
 from .routers.esg import router as esg_router
+from .platform.routers import router as platform_router
 import logging
 import os
 
@@ -83,6 +88,7 @@ app.include_router(calc_router, prefix="/api/v1")
 app.include_router(calc_extended_router, prefix="/api/v1")
 app.include_router(scope3_verified_router, prefix="/api/v1")
 app.include_router(esg_router, prefix="/api/v1")
+app.include_router(platform_router, prefix="/api/v1")
 
 # CORS configuration - allow frontend domain and local development
 # When allow_credentials=True, you cannot use allow_origins=["*"]
@@ -131,6 +137,7 @@ app.add_middleware(
         "Accept",
         "Origin",
         "X-Requested-With",
+        "X-Admin-Key",
         "Access-Control-Request-Method",
         "Access-Control-Request-Headers",
     ],
@@ -228,10 +235,18 @@ def test_database():
 
 
 @app.post("/finance-emission", response_model=FinanceEmissionResponse)
-def finance_emission(req: FinanceEmissionRequest) -> FinanceEmissionResponse:
+def finance_emission(
+    req: FinanceEmissionRequest,
+    response: Response,
+    ctx: OrgContext = Depends(require_org_context),
+    db: Session = Depends(get_db),
+) -> FinanceEmissionResponse:
     """
-    Calculate financed emissions using PCAF methodology
+    Preview a financed-emissions calculation. The result is not stored.
+    The reportable save path remains /api/v1/financed-emissions.
     """
+    require_module_access(db, ctx, "pcaf_financed", action="calculate")
+    response.headers["X-Result-Authority"] = "preview-not-reportable"
     try:
         logger.info(f"Calculating finance emission for formula: {req.formula_id}")
         
@@ -277,17 +292,34 @@ def finance_emission(req: FinanceEmissionRequest) -> FinanceEmissionResponse:
         
     except ValueError as e:
         logger.error(f"Validation error in finance emission calculation: {str(e)}")
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+            headers={"X-Result-Authority": "preview-not-reportable"},
+        )
     except Exception as e:
         logger.error(f"Internal error in finance emission calculation: {str(e)}")
-        raise HTTPException(status_code=500, detail="Internal calculation error")
+        raise HTTPException(
+            status_code=500,
+            detail="Internal calculation error",
+            headers={"X-Result-Authority": "preview-not-reportable"},
+        )
 
 
 @app.post("/facilitated-emission", response_model=FacilitatedEmissionResponse)
-def facilitated_emission(req: FacilitatedEmissionRequest) -> FacilitatedEmissionResponse:
+def facilitated_emission(
+    req: FacilitatedEmissionRequest,
+    response: Response,
+    ctx: OrgContext = Depends(require_org_context),
+    db: Session = Depends(get_db),
+) -> FacilitatedEmissionResponse:
     """
-    Calculate facilitated emissions using PCAF methodology
+    Preview a facilitated-emissions calculation. The SPA does not call this
+    route; it calculates locally and saves through /api/v1/financed-emissions.
+    This response is not stored and is not a reportable result.
     """
+    require_module_access(db, ctx, "pcaf_facilitated", action="calculate")
+    response.headers["X-Result-Authority"] = "preview-not-reportable"
     try:
         logger.info(f"Calculating facilitated emission for formula: {req.formula_id}")
         
@@ -333,10 +365,18 @@ def facilitated_emission(req: FacilitatedEmissionRequest) -> FacilitatedEmission
         
     except ValueError as e:
         logger.error(f"Validation error in facilitated emission calculation: {str(e)}")
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+            headers={"X-Result-Authority": "preview-not-reportable"},
+        )
     except Exception as e:
         logger.error(f"Internal error in facilitated emission calculation: {str(e)}")
-        raise HTTPException(status_code=500, detail="Internal calculation error")
+        raise HTTPException(
+            status_code=500,
+            detail="Internal calculation error",
+            headers={"X-Result-Authority": "preview-not-reportable"},
+        )
 
 
 @app.options("/scenario/calculate")

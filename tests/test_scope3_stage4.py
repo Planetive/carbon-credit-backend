@@ -13,10 +13,13 @@ from fastapi_app.ghg_calc.scope3_simple import calculate_spend_based
 
 def test_category3_always_refuses_manual_and_missing_datasets():
     r = calculate_category3_fuel_energy(method="manual_kg")
-    assert r["success"] is False
+    assert r["ok"] is False
+    assert r["save_allowed"] is False
     assert r["emissions_kg"] is None
-    assert "WTT" in (r.get("error") or "") or "unavailable" in (r.get("error") or "").lower()
-    assert len(CATEGORY3_REQUIRED_DATASETS) >= 2
+    assert "activity must be" in (r.get("error") or "")
+    assert [row["code"] for row in CATEGORY3_REQUIRED_DATASETS] == [
+        "desnz_ghg_conversion_factors_2026"
+    ]
 
 
 def test_category3_does_not_accept_scope1_or_scope2_reuse_kwargs():
@@ -25,7 +28,9 @@ def test_category3_does_not_accept_scope1_or_scope2_reuse_kwargs():
         grid_factor=0.177,
         fuel_combustion_factor=2.0,
     )
-    assert r["success"] is False
+    assert r["ok"] is False
+    assert r["emissions_kg"] is None
+    assert "grid_factor" not in r
 
 
 def test_spend_requires_matching_usd_2022():

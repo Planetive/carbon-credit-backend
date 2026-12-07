@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import Optional
+from typing import Any, Dict, Optional
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, func
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.orm import Mapped, deferred, mapped_column, relationship
 
 from .db import Base
 
@@ -104,6 +104,9 @@ class UserOrganization(Base):
     )
     role: Mapped[str] = mapped_column(Text, nullable=False, server_default="viewer")
     status: Mapped[Optional[str]] = mapped_column(Text, nullable=True, server_default="active")
+    permissions: Mapped[Optional[Dict[str, Any]]] = deferred(
+        mapped_column(JSONB, nullable=True)
+    )
     created_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=True
     )

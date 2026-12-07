@@ -9,12 +9,16 @@ import uuid
 from typing import Any, Dict, Optional
 
 from fastapi import Depends, Header, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError, ProgrammingError
 from sqlalchemy.orm import Session
 
-from ..auth_models import UserOrganization
+from ..auth_deps import get_current_user
+from ..auth_models import User, UserOrganization
 from ..auth_org import OrgContext, get_current_org_context
-from ..db import get_db
+from ..db import bind_request_context, get_db
+from ..platform.tenancy.models import PlatformAdministrator
 
 ADMIN_ROLES = frozenset({"admin", "owner"})
 
@@ -30,12 +34,35 @@ def require_org_context(
     return ctx
 
 
+def _registered_platform_admin(db: Session, user_id: uuid.UUID) -> bool:
+    """True when this user is registered. The table is not readable by the runtime role."""
+    try:
+        row = (
+            db.query(PlatformAdministrator)
+            .filter(PlatformAdministrator.user_id == user_id)
+            .first()
+        )
+        return row is not None
+    except (ProgrammingError, DBAPIError):
+        db.rollback()
+    bind_request_context(db, user_id=user_id)
+    try:
+        registered = db.execute(text("SELECT app.current_user_is_platform_admin()")).scalar()
+    except (ProgrammingError, DBAPIError):
+        db.rollback()
+        return False
+    return bool(registered)
+
+
 def require_platform_admin(
+    authorization: Optional[str] = Header(default=None),
     x_admin_key: Optional[str] = Header(default=None, alias="X-Admin-Key"),
-) -> None:
+    db: Session = Depends(get_db),
+) -> User:
     """
-    Platform admin gate for cross-user ESG admin screens.
-    Set ADMIN_API_KEY (preferred) or ADMIN_PASSWORD on the backend.
+    Platform administration requires the server admin key and a signed-in user
+    who is registered in app.platform_administrators. A caller-supplied name is
+    not an administrator identity.
     """
     expected = (
         os.environ.get("ADMIN_API_KEY") or os.environ.get("ADMIN_PASSWORD") or ""
@@ -46,6 +73,23 @@ def require_platform_admin(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or missing admin key",
         )
+    scheme, _, token = (authorization or "").partition(" ")
+    if scheme.lower() != "bearer" or not token.strip():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Platform administrator sign-in is required",
+        )
+    user = get_current_user(
+        HTTPAuthorizationCredentials(scheme="Bearer", credentials=token.strip()),
+        db,
+    )
+    if not _registered_platform_admin(db, user.id):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Platform administrator is not registered",
+        )
+    bind_request_context(db, user_id=user.id, admin_proof=expected)
+    return user
 
 
 def get_membership(

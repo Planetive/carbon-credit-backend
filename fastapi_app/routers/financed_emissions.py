@@ -41,9 +41,15 @@ from ..schemas_v1 import (
     FinancedEmissionUpdate,
     MessageOut,
 )
+from ..platform.access.authorization import require_module_access
+from ..platform.access.gates import require_module
 from .deps import require_org_context
 
-router = APIRouter(prefix="/financed-emissions", tags=["financed-emissions"])
+router = APIRouter(
+    prefix="/financed-emissions",
+    tags=["financed-emissions"],
+    dependencies=[Depends(require_module("pcaf_financed"))],
+)
 
 _calc_engine: Optional[CalculationEngine] = None
 
@@ -62,6 +68,11 @@ def _validate_calc_kind(value: str) -> str:
             detail=f"calc_kind must be one of: {list(CALC_KINDS)}",
         )
     return value
+
+
+def _require_calc_kind_module(db: Session, ctx: OrgContext, calc_kind: str) -> None:
+    if calc_kind == "facilitated":
+        require_module_access(db, ctx, "pcaf_facilitated", action="calculate")
 
 
 def _get_org_row(
@@ -282,6 +293,7 @@ def create_financed_emission(
     db: Session = Depends(get_db),
 ) -> FinancedEmission:
     calc_kind = _validate_calc_kind(body.calc_kind)
+    _require_calc_kind_module(db, ctx, calc_kind)
     if is_uop_formula_id(body.formula_id):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -329,6 +341,7 @@ def calculate_and_persist(
     persist updates that instance in place instead of inserting a duplicate.
     """
     calc_kind = _validate_calc_kind(body.calc_kind)
+    _require_calc_kind_module(db, ctx, calc_kind)
     if is_uop_formula_id(body.formula_id):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -425,6 +438,7 @@ def patch_financed_emission(
     data = body.model_dump(exclude_unset=True)
     if "calc_kind" in data and data["calc_kind"] is not None:
         data["calc_kind"] = _validate_calc_kind(data["calc_kind"])
+        _require_calc_kind_module(db, ctx, data["calc_kind"])
     if "inputs" in data:
         data["inputs"] = preserve_financing_instance_in_inputs(data.get("inputs"))
         instance_id = extract_financing_instance_id(data["inputs"])

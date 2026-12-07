@@ -8,6 +8,11 @@ from typing import Any, Dict
 
 DEFAULT_PERMISSIONS: Dict[str, Dict[str, bool]] = {
     "admin": {
+        "can_view": True,
+        "can_calculate": True,
+        "can_edit_activities": True,
+        "can_approve": True,
+        "can_export": True,
         "can_create_projects": True,
         "can_edit_projects": True,
         "can_delete_projects": True,
@@ -19,6 +24,11 @@ DEFAULT_PERMISSIONS: Dict[str, Dict[str, bool]] = {
         "can_edit_permissions": True,
     },
     "user": {
+        "can_view": True,
+        "can_calculate": True,
+        "can_edit_activities": True,
+        "can_approve": False,
+        "can_export": True,
         "can_create_projects": True,
         "can_edit_projects": True,
         "can_delete_projects": False,
@@ -30,6 +40,11 @@ DEFAULT_PERMISSIONS: Dict[str, Dict[str, bool]] = {
         "can_edit_permissions": False,
     },
     "editor": {
+        "can_view": True,
+        "can_calculate": True,
+        "can_edit_activities": True,
+        "can_approve": False,
+        "can_export": True,
         "can_create_projects": True,
         "can_edit_projects": True,
         "can_delete_projects": False,
@@ -41,6 +56,11 @@ DEFAULT_PERMISSIONS: Dict[str, Dict[str, bool]] = {
         "can_edit_permissions": False,
     },
     "viewer": {
+        "can_view": True,
+        "can_calculate": False,
+        "can_edit_activities": False,
+        "can_approve": False,
+        "can_export": False,
         "can_create_projects": False,
         "can_edit_projects": False,
         "can_delete_projects": False,

@@ -2,11 +2,16 @@
 Auth routes: signup, login, me, logout, password-reset stub.
 """
 
+import uuid
+from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError, ProgrammingError
 from sqlalchemy.orm import Session
 
 from .auth_models import Profile, User
+from .db import bind_request_context
 from .auth_org import OrgContext, get_current_org_context
 from .auth_schemas import (
     LoginRequest,
@@ -23,12 +28,43 @@ from .db import get_db
 router = APIRouter()
 
 
+def find_user_by_email(db: Session, email: str) -> Optional[User]:
+    """Resolve a login email before tenant context exists.
+
+    When 0024 is applied, the security-definer lookup reads one user. Before
+    that migration, the ordinary query remains the path.
+    """
+    try:
+        row = (
+            db.execute(
+                text(
+                    """
+                    SELECT id, email, password_hash, email_confirmed
+                    FROM app.lookup_user_by_email(:email)
+                    """
+                ),
+                {"email": email},
+            )
+            .mappings()
+            .first()
+        )
+    except ProgrammingError as exc:
+        db.rollback()
+        if "lookup_user_by_email" not in str(exc):
+            raise
+        return db.query(User).filter(User.email == email).first()
+    if row is None:
+        return None
+    bind_request_context(db, user_id=row["id"])
+    return db.query(User).filter(User.id == row["id"]).first()
+
+
 @router.post("/signup", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def signup(body: SignupRequest, db: Session = Depends(get_db)) -> TokenResponse:
     email = body.email.strip().lower()
     display_name = body.display_name.strip()
 
-    existing = db.query(User).filter(User.email == email).first()
+    existing = find_user_by_email(db, email)
     if existing:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -36,9 +72,11 @@ def signup(body: SignupRequest, db: Session = Depends(get_db)) -> TokenResponse:
         )
 
     user = User(
+        id=uuid.uuid4(),
         email=email,
         password_hash=hash_password(body.password),
     )
+    bind_request_context(db, user_id=user.id, auth_bootstrap=True)
     profile = Profile(user=user, display_name=display_name)
     db.add(user)
     db.add(profile)
@@ -60,7 +98,7 @@ def signup(body: SignupRequest, db: Session = Depends(get_db)) -> TokenResponse:
 @router.post("/login", response_model=TokenResponse)
 def login(body: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
     email = body.email.strip().lower()
-    user = db.query(User).filter(User.email == email).first()
+    user = find_user_by_email(db, email)
 
     if not user or not verify_password(body.password, user.password_hash):
         raise HTTPException(

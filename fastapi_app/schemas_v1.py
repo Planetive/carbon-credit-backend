@@ -240,6 +240,8 @@ class EmissionActivityCreate(BaseModel):
         description="Original Supabase table name, e.g. scope1_fuel_entries",
     )
     legacy_id: Optional[uuid.UUID] = None
+    facility_id: Optional[uuid.UUID] = None
+    idempotency_key: Optional[str] = Field(default=None, max_length=200)
 
 
 class EmissionActivityUpdate(BaseModel):
@@ -253,6 +255,8 @@ class EmissionActivityUpdate(BaseModel):
     factor_row_id: Optional[uuid.UUID] = None
     emissions_tco2e: Optional[Decimal] = None
     raw: Optional[Dict[str, Any]] = None
+    facility_id: Optional[uuid.UUID] = None
+    idempotency_key: Optional[str] = Field(default=None, max_length=200)
 
 
 class EmissionActivityOut(BaseModel):
@@ -272,6 +276,8 @@ class EmissionActivityOut(BaseModel):
     raw: Dict[str, Any] = Field(default_factory=dict)
     legacy_source: str
     legacy_id: Optional[uuid.UUID] = None
+    facility_id: Optional[uuid.UUID] = None
+    idempotency_key: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 

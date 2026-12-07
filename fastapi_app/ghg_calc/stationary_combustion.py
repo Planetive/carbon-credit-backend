@@ -28,13 +28,9 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
-GWP_SETS = {
-    "AR5": {
-        "CO2": Decimal("1"),
-        "CH4": Decimal("28"),
-        "N2O": Decimal("265"),
-    }
-}
+from fastapi_app.science.gwp import AR5_GASES
+
+GWP_SETS = {"AR5": AR5_GASES}
 
 _UNIT_ALIASES = {
     "mmbtu": "mmBtu",

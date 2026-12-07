@@ -15,6 +15,17 @@ from tests.test_mobile_combustion import _sheets
 ORG_ID = uuid.UUID("11111111-1111-1111-1111-111111111111")
 
 
+class _EmptyQuery:
+    def filter(self, *args, **kwargs):
+        return self
+
+    def first(self):
+        return None
+
+    def all(self):
+        return []
+
+
 class SpySession:
     def __init__(self):
         self.added = []
@@ -35,6 +46,12 @@ class SpySession:
 
     def close(self):
         return None
+
+    def query(self, model, *args, **kwargs):
+        name = getattr(model, "__name__", "")
+        if name in {"OrganizationProfile", "OrganizationModuleGrant", "UserOrganization"}:
+            return _EmptyQuery()
+        raise AssertionError("the calculation endpoint must not query through the request session")
 
 
 def _ctx():

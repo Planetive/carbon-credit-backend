@@ -15,6 +15,17 @@ from tests.test_refrigerant_leakage import _blend_row, _sheet
 ORG_ID = uuid.UUID("11111111-1111-1111-1111-111111111111")
 
 
+class _EmptyQuery:
+    def filter(self, *args, **kwargs):
+        return self
+
+    def first(self):
+        return None
+
+    def all(self):
+        return []
+
+
 class SpySession:
     def __init__(self):
         self.added = []
@@ -37,7 +48,10 @@ class SpySession:
     def close(self):
         return None
 
-    def query(self, *args, **kwargs):
+    def query(self, model, *args, **kwargs):
+        name = getattr(model, "__name__", "")
+        if name in {"OrganizationProfile", "OrganizationModuleGrant", "UserOrganization"}:
+            return _EmptyQuery()
         self.queries += 1
         raise AssertionError("the calculation endpoint must not query through the request session")
 

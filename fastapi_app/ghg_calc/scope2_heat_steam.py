@@ -17,6 +17,8 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any, Dict, Optional
 
+from fastapi_app.science.gwp import AR5_GASES
+
 ACCOUNTING_VERSION = "scope2_purchased_heat_steam_v1"
 CATEGORY = "purchased_heat_steam"
 METHOD = "purchased_energy"
@@ -28,9 +30,9 @@ SOURCE_DOCUMENT = (
 CO2_KG_PER_MMBTU = Decimal("66.33")
 CH4_G_PER_MMBTU = Decimal("1.250")
 N2O_G_PER_MMBTU = Decimal("0.125")
-GWP_CO2 = Decimal("1")
-GWP_CH4 = Decimal("28")
-GWP_N2O = Decimal("265")
+GWP_CO2 = AR5_GASES["CO2"]
+GWP_CH4 = AR5_GASES["CH4"]
+GWP_N2O = AR5_GASES["N2O"]
 _GRAMS_PER_KG = Decimal("1000")
 _KG_PER_TONNE = Decimal("1000")
 _QUANT = Decimal("0.00000001")

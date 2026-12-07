@@ -46,9 +46,14 @@ from ..uop_drafts import (
     get_org_structure,
 )
 from ..uop_models import UopAssetCalculation, UopInvestment
+from ..platform.access.gates import require_module
 from .deps import require_org_context
 
-router = APIRouter(prefix="/uop", tags=["uop-calculate"])
+router = APIRouter(
+    prefix="/uop",
+    tags=["uop-calculate"],
+    dependencies=[Depends(require_module("pcaf_uop"))],
+)
 
 
 def _merge_draft(stored: Dict[str, Any], overlay: Optional[Dict[str, Any]]) -> Dict[str, Any]:

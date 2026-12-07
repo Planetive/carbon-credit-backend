@@ -19,24 +19,16 @@ router = APIRouter(prefix="/company-emissions", tags=["company-emissions"])
 
 
 def _org_scoped_query(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID):
-    """
-    company_emissions has no organization_id.
-    Scope company rows via counterparty.organization_id;
-    scope bank rows (counterparty_id IS NULL) to the current user within the org context.
-    """
+    """Organization id is required. A user id alone does not open a bank row."""
+    del user_id
     return (
         db.query(CompanyEmission)
         .outerjoin(Counterparty, Counterparty.id == CompanyEmission.counterparty_id)
+        .filter(CompanyEmission.organization_id == organization_id)
+        .filter(CompanyEmission.ownership_status.is_distinct_from("review"))
         .filter(
-            (
-                (CompanyEmission.counterparty_id.isnot(None))
-                & (Counterparty.organization_id == organization_id)
-            )
-            | (
-                (CompanyEmission.counterparty_id.is_(None))
-                & (CompanyEmission.user_id == user_id)
-                & (CompanyEmission.is_bank_emissions.is_(True))
-            )
+            CompanyEmission.counterparty_id.is_(None)
+            | (Counterparty.organization_id == organization_id)
         )
     )
 

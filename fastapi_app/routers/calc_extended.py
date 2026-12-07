@@ -51,9 +51,14 @@ from ..ghg_calc.sold_products import (
     calculate_sold_products_qty_factor,
 )
 from ..ghg_models import EmissionActivity, EmissionAssessment
+from ..platform.access.gates import require_exact_calc_module
 from .deps import require_org_context
 
-router = APIRouter(prefix="/calc", tags=["calc"])
+router = APIRouter(
+    prefix="/calc",
+    tags=["calc"],
+    dependencies=[Depends(require_exact_calc_module())],
+)
 
 
 def _persist(

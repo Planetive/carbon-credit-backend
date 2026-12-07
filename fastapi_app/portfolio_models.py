@@ -105,9 +105,10 @@ class Exposure(Base):
 
 
 class CompanyEmission(Base):
-    """
-    company_emissions has no organization_id — org-scope via counterparty join
-    (or user_id for bank-level rows where counterparty_id IS NULL).
+    """Bank and counterparty emissions. organization_id is the tenant key.
+
+    Rows with a null organization_id stay in ownership review and are not
+    visible to a customer organization.
     """
 
     __tablename__ = "company_emissions"
@@ -144,6 +145,10 @@ class CompanyEmission(Base):
     )
     status: Mapped[Optional[str]] = mapped_column(Text, nullable=True, server_default="active")
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    organization_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        UUID(as_uuid=True), nullable=True, index=True
+    )
+    ownership_status: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=True
     )

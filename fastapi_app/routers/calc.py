@@ -57,9 +57,14 @@ from ..ghg_calc.uk_transport import (
 )
 from ..ghg_calc.waste import build_waste_materials, calculate_waste
 from ..ghg_models import EmissionActivity, EmissionAssessment
+from ..platform.access.gates import require_exact_calc_module
 from .deps import require_org_context
 
-router = APIRouter(prefix="/calc", tags=["calc"])
+router = APIRouter(
+    prefix="/calc",
+    tags=["calc"],
+    dependencies=[Depends(require_exact_calc_module())],
+)
 
 
 class UkFuelCalcRequest(BaseModel):

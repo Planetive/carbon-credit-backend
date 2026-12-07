@@ -80,6 +80,8 @@ class EmissionActivity(Base):
     raw: Mapped[Dict[str, Any]] = mapped_column(JSONB, nullable=False, server_default="{}")
     legacy_source: Mapped[str] = mapped_column(Text, nullable=False, server_default="api")
     legacy_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
+    facility_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
+    idempotency_key: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

@@ -20,9 +20,14 @@ from ..uop_drafts import (
     upsert_uop_draft,
 )
 from ..uop_schemas import UopDraftPatch, UopDraftRecord, UopDraftUpsert
+from ..platform.access.gates import require_module
 from .deps import require_org_context
 
-router = APIRouter(prefix="/uop/drafts", tags=["uop-drafts"])
+router = APIRouter(
+    prefix="/uop/drafts",
+    tags=["uop-drafts"],
+    dependencies=[Depends(require_module("pcaf_uop"))],
+)
 
 
 @router.get("", response_model=List[UopDraftRecord])

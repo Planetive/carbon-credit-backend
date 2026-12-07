@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from ..auth_models import Profile, UserOrganization
 from ..auth_org import OrgContext, get_current_org_context
 from ..db import get_db
+from ..platform.access.membership import membership_is_active
 from ..schemas_v1 import ProfileResponse, ProfileUpdate
 
 router = APIRouter(prefix="/me", tags=["profile"])
@@ -64,7 +65,7 @@ def patch_my_profile(
                 )
                 .first()
             )
-            if membership is None:
+            if membership is None or not membership_is_active(membership.status):
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
                     detail="Not a member of the requested organization",

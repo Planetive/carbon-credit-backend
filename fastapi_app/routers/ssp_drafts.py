@@ -20,9 +20,14 @@ from ..ssp_drafts import (
     upsert_ssp_draft,
 )
 from ..ssp_schemas import SspDraftPatch, SspDraftRecord, SspDraftUpsert
+from ..platform.access.gates import require_module
 from .deps import require_org_context
 
-router = APIRouter(prefix="/ssp/drafts", tags=["ssp-drafts"])
+router = APIRouter(
+    prefix="/ssp/drafts",
+    tags=["ssp-drafts"],
+    dependencies=[Depends(require_module("pcaf_securitization"))],
+)
 
 
 @router.get("", response_model=List[SspDraftRecord])

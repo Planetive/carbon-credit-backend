@@ -1,0 +1,23 @@
+-- Reviewed entitlement template. Do not apply as a blanket grant.
+-- Do not infer module grants from profiles.user_type.
+-- Do not run this file to change production access.
+-- Replace the placeholder organization id only after a named review,
+-- and only after 0021_organization_platform.sql has been applied.
+-- Setting access_mode to 'enforced' before the reviewed grants exist
+-- removes legacy calculator access for that organization.
+--
+-- This file contains no executable INSERT. Applying it changes nothing.
+--
+-- Example, kept commented:
+-- INSERT INTO public.organization_modules (
+--   organization_id, module_code, enabled, review_note
+-- ) VALUES (
+--   '00000000-0000-0000-0000-000000000000',
+--   'corporate_stationary',
+--   true,
+--   'Reviewed grant for <organization> on <date> by <reviewer>'
+-- );
+--
+-- UPDATE public.organization_profiles
+-- SET access_mode = 'enforced'
+-- WHERE organization_id = '00000000-0000-0000-0000-000000000000';
