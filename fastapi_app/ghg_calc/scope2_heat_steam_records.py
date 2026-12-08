@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from ..auth_org import OrgContext
 from ..ghg_models import EmissionActivity, EmissionAssessment
 from ..portfolio_models import Counterparty
+from .boundary_save import guard_boundary
 from .scope2_heat_steam import ACCOUNTING_VERSION, CATEGORY, METHOD, calculate_purchased_heat_steam
 
 _YEAR_MIN = 1990
@@ -160,7 +161,14 @@ def save_scope2_heat_steam_record(
                 detail=f"period {calculation['period']} does not match the assessment reporting year",
             )
         _org_counterparty(db, organization_id, counterparty_id)
-        raw = _payload(calculation)
+        raw = guard_boundary(
+            db,
+            organization_id,
+            method=METHOD,
+            category=CATEGORY,
+            raw=_payload(calculation),
+            exclude_id=activity_id,
+        )
         tonnes = Decimal(calculation["total_t_co2e"])
 
         if activity_id is None:

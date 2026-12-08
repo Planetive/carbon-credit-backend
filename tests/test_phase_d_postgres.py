@@ -273,6 +273,15 @@ def test_onboarding_is_isolated_and_does_not_grant_modules(phase_d, monkeypatch)
 
 
 def test_phase_d_rollback_removes_onboarding_only(phase_d):
+    with phase_d["owner"].connect() as conn:
+        saved = conn.execute(text("SELECT count(*) FROM public.onboarding_responses")).scalar()
+    if saved:
+        with pytest.raises(Exception, match="refusing to drop customer answers"):
+            apply_sql_file(phase_d["owner"], MIGRATIONS / "0027_onboarding_responses_rollback.sql")
+        with phase_d["owner"].begin() as conn:
+            still = conn.execute(text("SELECT count(*) FROM public.onboarding_responses")).scalar()
+            conn.execute(text("DELETE FROM public.onboarding_responses"))
+        assert still == saved
     apply_sql_file(phase_d["owner"], MIGRATIONS / "0027_onboarding_responses_rollback.sql")
     with phase_d["owner"].connect() as conn:
         missing = conn.execute(text("SELECT to_regclass('public.onboarding_responses')")).scalar()

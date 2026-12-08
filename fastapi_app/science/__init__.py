@@ -1,6 +1,12 @@
 """Shared scientific checks. Calculation engines keep their own formulas."""
 
-from .boundaries import boundary_conflict, included_in_official_total, partition_official
+from .boundaries import (
+    boundary_activity,
+    boundary_conflict,
+    boundary_review,
+    included_in_official_total,
+    partition_official,
+)
 from .errors import ScientificRejection
 from .factors import reject_unapproved, select_approved_factor
 from .gaps import OPEN_REQUIREMENTS
@@ -13,7 +19,9 @@ from .units import convert, dimension, fuel_energy
 __all__ = [
     "OPEN_REQUIREMENTS",
     "ScientificRejection",
+    "boundary_activity",
     "boundary_conflict",
+    "boundary_review",
     "build_reproducibility_record",
     "convert",
     "dimension",

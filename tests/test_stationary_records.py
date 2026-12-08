@@ -15,6 +15,7 @@ from fastapi_app.auth_org import OrgContext
 from fastapi_app.db import get_db
 from fastapi_app.ghg_calc.stationary_records import save_epa_stationary_record
 from fastapi_app.ghg_models import EmissionActivity, EmissionAssessment
+from fastapi_app.platform.tenancy.models import Facility
 from fastapi_app.portfolio_models import Counterparty
 from fastapi_app.routers import calc as calc_routes
 from fastapi_app.routers.deps import require_org_context
@@ -39,6 +40,12 @@ class FakeQuery:
     def with_for_update(self):
         self.session.locked = True
         return self
+
+    def all(self):
+        found = self.session.lookup.get(self.model)
+        if found is None:
+            return []
+        return list(found) if isinstance(found, list) else [found]
 
     def first(self):
         return self.session.lookup.get(self.model)
@@ -149,6 +156,7 @@ def test_save_stores_calculated_tonnes_and_metadata():
     assert saved["emissions_tco2e"] == "5.31145"
     assert row.emissions_tco2e == Decimal("5.31145")
     assert row.organization_id == ORG_ID
+    assert row.facility_id is None
     assert row.counterparty_id == COUNTERPARTY_ID
     assert row.scope == 1
     assert row.method == "epa_stationary"
@@ -335,6 +343,33 @@ def test_update_recalculates_an_existing_stationary_record():
     assert session.added == []
     assert existing.emissions_tco2e == Decimal("0.0531145")
     assert saved["emissions_tco2e"] == "0.0531145"
+
+
+def test_create_stores_the_selected_facility_and_update_does_not_move_it():
+    facility_id = uuid.UUID("88888888-8888-8888-8888-888888888888")
+    session = _session()
+    session.lookup[Facility] = Facility(
+        id=facility_id,
+        organization_id=ORG_ID,
+        name="Plant A",
+    )
+    saved = _save(session, facility_id=facility_id)
+    created = session.added[0]
+    assert saved["activity_id"] == str(created.id)
+    assert created.facility_id == facility_id
+
+    created.facility_id = None
+    session.lookup[EmissionActivity] = created
+    _save(session, activity_id=created.id, facility_id=facility_id, quantity=Decimal("100"))
+    assert created.facility_id is None
+
+
+def test_create_rejects_a_facility_the_organization_does_not_have():
+    session = _session()
+    with pytest.raises(HTTPException) as caught:
+        _save(session, facility_id=uuid.uuid4())
+    assert caught.value.status_code == 404
+    assert session.committed is False
 
 
 def test_create_endpoint_rejects_missing_credentials():

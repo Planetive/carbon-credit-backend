@@ -16,6 +16,7 @@ from ..auth_org import OrgContext
 from ..ghg_models import EmissionActivity, EmissionAssessment
 from ..portfolio_models import Counterparty
 from .scope3_period import period_error
+from .boundary_save import guard_boundary
 from .scope3_verified_calc import ACCOUNTING_VERSION
 
 
@@ -242,7 +243,14 @@ def save_scope3_record(
         except (ValueError, TypeError):
             row.factor_row_id = None
         row.emissions_tco2e = tonnes
-        row.raw = _raw(calculation, fingerprint=fingerprint)
+        row.raw = guard_boundary(
+            db,
+            organization_id,
+            method=method,
+            category=category,
+            raw=_raw(calculation, fingerprint=fingerprint),
+            exclude_id=row.id,
+        )
         row.scope = 3
         row.category = category
         row.method = method

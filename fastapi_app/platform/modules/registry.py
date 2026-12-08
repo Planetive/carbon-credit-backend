@@ -303,3 +303,21 @@ def get_module(code: str) -> Optional[ModuleSpec]:
 
 def get_method(method_id: str) -> Optional[MethodSpec]:
     return _METHODS.get((method_id or "").strip())
+
+
+_METHOD_MODULES: Dict[str, list] = {}
+for module in MODULES.values():
+    for method in module.methods:
+        _METHOD_MODULES.setdefault(method.method_id, []).append(module.code)
+
+
+def modules_for_method(method_id: str) -> list:
+    return list(_METHOD_MODULES.get((method_id or "").strip(), []))
+
+
+def method_listed(method_id: str, granted) -> bool:
+    """Keep historical methods that are not in the registry. Hide the rest unless a module is granted."""
+    codes = modules_for_method(method_id)
+    if not codes:
+        return True
+    return any(granted(code) for code in codes)

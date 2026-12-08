@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from ..auth_org import OrgContext
 from ..ghg_models import EmissionActivity, EmissionAssessment
 from ..portfolio_models import Counterparty
+from .boundary_save import guard_boundary
 from .scope2_uk_electricity import (
     ACCOUNTING_VERSION as ELECTRICITY_VERSION,
     CATEGORY as ELECTRICITY_CATEGORY,
@@ -157,7 +158,14 @@ def _store(
         row.factor_dataset_id = uuid.UUID(factor["dataset_id"])
         row.factor_row_id = uuid.UUID(factor["factor_row_id"])
         row.emissions_tco2e = tonnes
-        row.raw = raw
+        row.raw = guard_boundary(
+            db,
+            organization_id,
+            method=method,
+            category=category,
+            raw=raw,
+            exclude_id=row.id,
+        )
         row.scope = 2
         row.category = category
         row.method = method

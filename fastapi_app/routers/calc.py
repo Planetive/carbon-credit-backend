@@ -286,6 +286,7 @@ class EpaStationarySaveRequest(BaseModel):
     site: Optional[str] = None
     equipment_id: Optional[str] = None
     period: str
+    facility_id: Optional[uuid.UUID] = None
 
 
 class SimpleMultiplyRequest(BaseModel):
@@ -1101,6 +1102,7 @@ def create_epa_stationary_record(
         site=body.site,
         equipment_id=body.equipment_id,
         period=body.period,
+        facility_id=body.facility_id,
     )
 
 
@@ -1127,6 +1129,7 @@ def update_epa_stationary_record(
         equipment_id=body.equipment_id,
         period=body.period,
         activity_id=activity_id,
+        facility_id=body.facility_id,
     )
 
 

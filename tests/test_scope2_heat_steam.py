@@ -47,6 +47,12 @@ class FakeQuery:
         self.session.locked = True
         return self
 
+    def all(self):
+        found = self.session.lookup.get(self.model)
+        if found is None:
+            return []
+        return list(found) if isinstance(found, list) else [found]
+
     def first(self):
         return self.session.lookup.get(self.model)
 

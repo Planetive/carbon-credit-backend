@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 from ..auth_org import OrgContext
 from ..ghg_models import EmissionActivity, EmissionAssessment
 from ..portfolio_models import Counterparty
+from .boundary_save import guard_boundary
 from .refrigerant_leakage import ACCOUNTING_VERSION, calculate_refrigerant_leakage
 
 REFRIGERANT_METHOD = "epa_refrigerant_v1"
@@ -213,7 +214,15 @@ def _stage_record(
         "site": _optional_text(site),
         "period": period_text,
     }
-    raw = _activity_payload(calculation, ownership)
+    raw = guard_boundary(
+        db,
+        organization_id,
+        method=REFRIGERANT_METHOD,
+        category=REFRIGERANT_CATEGORY,
+        source_identity=ownership.get("equipment_id"),
+        raw=_activity_payload(calculation, ownership),
+        exclude_id=activity_id,
+    )
     tonnes = Decimal(str(calculation["emissions_tco2e"]))
     quantity = Decimal(str(calculation["leakage_kg"]))
 

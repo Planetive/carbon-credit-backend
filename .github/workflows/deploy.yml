@@ -142,6 +142,7 @@ jobs:
           python -m pytest -q --tb=short tests/test_phase_c_postgres.py
           python -m pytest -q --tb=short tests/test_phase_c1_postgres.py
           python -m pytest -q --tb=short tests/test_phase_d_postgres.py
+          python -m pytest -q --tb=short tests/test_phase_e1_migration.py
 
   deploy:
     name: Deploy

@@ -15,6 +15,7 @@ from fastapi_app.science import (
     OPEN_REQUIREMENTS,
     ScientificRejection,
     boundary_conflict,
+    boundary_review,
     convert,
     from_stationary_result,
     fuel_energy,
@@ -172,17 +173,50 @@ def test_official_totals_keep_deferred_and_duplicate_quantities_out():
     assert "uop-separate-lookthrough" in refused
     assert "market_based" in refused
     assert boundary_conflict(
-        ["purchased_electricity", "market_based_electricity"],
-        same_physical_quantity=True,
+        [
+            {"activity": "purchased_electricity", "source_identity": "meter-1", "quantity": "10"},
+            {"activity": "market_based_electricity", "source_identity": "meter-1", "quantity": "99"},
+        ]
     )
     assert boundary_conflict(
-        ["stationary_combustion", "purchased_heat_steam"],
-        same_physical_quantity=False,
+        [
+            {"activity": "purchased_electricity", "source_identity": "meter-1", "quantity": "10"},
+            {"activity": "market_based_electricity", "source_identity": "meter-2", "quantity": "10"},
+        ]
     ) is None
     assert boundary_conflict(
-        ["stationary_combustion", "category3_a_wtt_fuels"],
-        same_physical_quantity=True,
+        [
+            {"activity": "stationary_combustion", "source_identity": "boiler-1"},
+            {"activity": "category3_a_wtt_fuels", "source_identity": "boiler-1"},
+        ]
     ) is None
+    same_quantity = [
+        {"activity": "stationary_combustion", "source_identity": "boiler-1", "quantity": "10"},
+        {"activity": "stationary_combustion", "source_identity": "boiler-2", "quantity": "10"},
+    ]
+    assert boundary_conflict(same_quantity) is None
+    assert boundary_review(same_quantity) == []
+    missing_identity = [
+        {"activity": "stationary_combustion", "source_identity": "", "quantity": "100"},
+        {"activity": "purchased_heat_steam", "source_identity": "", "quantity": "100"},
+    ]
+    assert boundary_conflict(missing_identity) is None
+    review = boundary_review(missing_identity)
+    assert len(review) == 1
+    assert "Neither activity was deleted." in review[0]
+    assert "held out of the official total" in review[0]
+    repeat = boundary_review(
+        [
+            {"activity": "stationary_combustion", "source_identity": "boiler-1", "quantity": "10"},
+            {"activity": "stationary_combustion", "source_identity": "boiler-1", "quantity": "25"},
+        ]
+    )
+    assert any("submitted again" in note for note in repeat)
+    from fastapi_app.uop_reportable import UOP_REPORTABLE_SAVE_ENABLED
+    from fastapi_app.ssp_reportable import SSP_REPORTABLE_SAVE_ENABLED
+
+    assert UOP_REPORTABLE_SAVE_ENABLED is False
+    assert SSP_REPORTABLE_SAVE_ENABLED is False
 
 
 def test_open_requirements_name_the_missing_registers_without_values():

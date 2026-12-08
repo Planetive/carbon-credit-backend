@@ -119,6 +119,19 @@ def _result_to_dict(calc_result: Any) -> Dict[str, Any]:
     return payload
 
 
+def classify_financing_identity(results: Optional[Dict[str, Any]], instance_id: Optional[str]) -> Dict[str, Any]:
+    """A counterparty and formula do not prove a duplicate financing transaction.
+
+    A financing instance id resolves the row and clears a pending hold.
+    A missing id is unresolved identity. It is not marked as a duplicate.
+    """
+    reviewed = dict(results or {})
+    reviewed.pop("overlap_review", None)
+    reviewed.pop("overlap_disposition", None)
+    reviewed["financing_identity"] = "resolved" if instance_id else "unresolved"
+    return reviewed
+
+
 def _persist_financed_row(
     db: Session,
     *,
@@ -186,6 +199,12 @@ def _persist_financed_row(
                             "financing_instance_id": instance_id,
                         },
                     )
+
+    if instance_id is not None or fields.get("counterparty_id") is not None:
+        fields = {
+            **fields,
+            "results": classify_financing_identity(fields.get("results"), instance_id),
+        }
 
     if existing is not None:
         for key, value in fields.items():

@@ -87,12 +87,7 @@ def _load_invitation_by_token(db: Session, token: str) -> Optional[Dict[str, Any
     return dict(row) if row else None
 
 
-@router.get("/by-token/{token}", response_model=InvitationPeekOut)
-def peek_invitation_by_token(
-    token: str,
-    db: Session = Depends(get_db),
-) -> InvitationPeekOut:
-    """Public peek for AcceptInvitationScreen (no JWT required)."""
+def _peek(token: str, db: Session) -> InvitationPeekOut:
     row = _load_invitation_by_token(db, token)
     if not row:
         raise HTTPException(status_code=404, detail="Invitation not found")
@@ -107,6 +102,24 @@ def peek_invitation_by_token(
         invited_by=_as_str(row.get("invited_by")),
         inviter_name=row.get("inviter_name") or "Team",
     )
+
+
+@router.get("/by-token", response_model=InvitationPeekOut)
+def peek_invitation_by_query(
+    token: str,
+    db: Session = Depends(get_db),
+) -> InvitationPeekOut:
+    """Public peek. The token is a query value because it can contain slashes."""
+    return _peek(token, db)
+
+
+@router.get("/by-token/{token}", response_model=InvitationPeekOut)
+def peek_invitation_by_token(
+    token: str,
+    db: Session = Depends(get_db),
+) -> InvitationPeekOut:
+    """Public peek for a token that has no slash. Prefer the query form."""
+    return _peek(token, db)
 
 
 @router.post("/accept", response_model=AcceptInvitationOut)

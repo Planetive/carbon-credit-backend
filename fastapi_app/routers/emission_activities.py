@@ -16,14 +16,17 @@ from ..ghg_models import EmissionActivity, EmissionAssessment
 from ..platform.access.authorization import (
     assert_generic_method,
     facility_for_org,
+    module_is_granted,
     require_module_access,
 )
+from ..platform.modules.registry import get_module, method_listed
 from ..schemas_v1 import (
     EmissionActivityCreate,
     EmissionActivityOut,
     EmissionActivityUpdate,
     MessageOut,
 )
+from ..ghg_calc.boundary_save import guard_boundary
 from .deps import require_org_context
 
 router = APIRouter(prefix="/emission-activities", tags=["emission-activities"])
@@ -166,7 +169,13 @@ def list_activities(
         q = q.filter(EmissionActivity.category == category)
     if legacy_source:
         q = q.filter(EmissionActivity.legacy_source == legacy_source)
-    return q.order_by(EmissionActivity.created_at.asc()).all()
+    rows = q.order_by(EmissionActivity.created_at.asc()).all()
+
+    def granted(code: str) -> bool:
+        module = get_module(code)
+        return module is not None and module_is_granted(db, ctx.organization_id, module)
+
+    return [row for row in rows if method_listed(row.method, granted)]
 
 
 @router.post("", response_model=EmissionActivityOut, status_code=status.HTTP_201_CREATED)
@@ -212,7 +221,14 @@ def create_activity(
         factor_dataset_id=body.factor_dataset_id,
         factor_row_id=body.factor_row_id,
         emissions_tco2e=body.emissions_tco2e,
-        raw=_stamp_unverified(body.method, body.raw, assessment.reporting_period),
+        raw=guard_boundary(
+            db,
+            ctx.organization_id,
+            method=body.method,
+            category=body.category.strip(),
+            source_identity=(body.raw or {}).get("source_identity"),
+            raw=_stamp_unverified(body.method, body.raw, assessment.reporting_period),
+        ),
         legacy_source=(body.legacy_source or "api").strip(),
         legacy_id=body.legacy_id,
         facility_id=body.facility_id,
@@ -282,7 +298,14 @@ def patch_activity(
     assert_generic_method(method, emissions_present)
     for key, value in data.items():
         setattr(row, key, value)
-    row.raw = _stamp_unverified(row.method, row.raw)
+    row.raw = guard_boundary(
+        db,
+        ctx.organization_id,
+        method=row.method,
+        category=row.category,
+        raw=_stamp_unverified(row.method, row.raw),
+        exclude_id=row.id,
+    )
     db.add(row)
     db.commit()
     db.refresh(row)

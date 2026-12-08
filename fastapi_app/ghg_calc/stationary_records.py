@@ -17,7 +17,9 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from ..auth_org import OrgContext
+from .boundary_save import guard_boundary
 from ..ghg_models import EmissionActivity, EmissionAssessment
+from ..platform.access.authorization import facility_for_org
 from ..portfolio_models import Counterparty
 from .stationary_combustion import calculate_stationary_combustion
 
@@ -180,6 +182,7 @@ def _stage_record(
     equipment_id: Optional[str],
     period: str,
     activity_id: Optional[uuid.UUID],
+    facility_id: Optional[uuid.UUID] = None,
 ) -> EmissionActivity:
     equipment = _optional_text(equipment_type)
     if not equipment:
@@ -206,7 +209,15 @@ def _stage_record(
         "equipment_id": _optional_text(equipment_id),
         "period": period_text,
     }
-    raw = _activity_payload(calculation, ownership)
+    raw = guard_boundary(
+        db,
+        organization_id,
+        method=STATIONARY_METHOD,
+        category=STATIONARY_CATEGORY,
+        source_identity=ownership.get("equipment_id"),
+        raw=_activity_payload(calculation, ownership),
+        exclude_id=activity_id,
+    )
     source = calculation["factor_source"]
     tonnes = Decimal(calculation["total_t_co2e"])
     quantity = Decimal(calculation["quantity"])
@@ -223,6 +234,9 @@ def _stage_record(
             legacy_source=STATIONARY_LEGACY_SOURCE,
         )
         db.add(row)
+        if facility_id is not None:
+            facility_for_org(db, organization_id, facility_id)
+            row.facility_id = facility_id
     else:
         row = (
             db.query(EmissionActivity)
@@ -275,6 +289,7 @@ def save_epa_stationary_record(
     equipment_id: Optional[str] = None,
     period: str,
     activity_id: Optional[uuid.UUID] = None,
+    facility_id: Optional[uuid.UUID] = None,
     factor: Any = None,
     emissions: Any = None,
     emissions_kg: Any = None,
@@ -311,6 +326,7 @@ def save_epa_stationary_record(
             equipment_id=equipment_id,
             period=period,
             activity_id=activity_id,
+            facility_id=None if activity_id is not None else facility_id,
         )
         db.flush()
         db.commit()

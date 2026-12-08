@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 from ..auth_org import OrgContext
 from ..ghg_models import EmissionActivity, EmissionAssessment
 from ..portfolio_models import Counterparty
+from .boundary_save import guard_boundary
 from .mobile_combustion import ACCOUNTING_VERSION, calculate_mobile_combustion
 
 MOBILE_METHOD = "epa_mobile_v1"
@@ -206,7 +207,15 @@ def _stage_record(
         "site": _optional_text(site),
         "period": period_text,
     }
-    raw = _activity_payload(calculation, ownership)
+    raw = guard_boundary(
+        db,
+        organization_id,
+        method=MOBILE_METHOD,
+        category=MOBILE_CATEGORY,
+        source_identity=ownership.get("equipment_id"),
+        raw=_activity_payload(calculation, ownership),
+        exclude_id=activity_id,
+    )
     co2_factor = calculation["factors"]["co2"]
     tonnes = Decimal(calculation["total_t_co2e"])
     quantity = Decimal(calculation["fuel_quantity"])

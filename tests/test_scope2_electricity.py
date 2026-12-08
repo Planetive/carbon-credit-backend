@@ -101,6 +101,11 @@ class FakeQuery:
         return self
 
     def all(self):
+        if getattr(self.model, "__name__", "") == "EmissionActivity":
+            found = self.session.lookup.get(self.model)
+            if found is None:
+                return []
+            return list(found) if isinstance(found, list) else [found]
         return list(self.session.pairs)
 
     def first(self):
