@@ -20,6 +20,11 @@ CHAIN = [
     "0026_membership_admin_controls.sql",
     "0027_onboarding_responses.sql",
     "0028_calculator_preferences.sql",
+    "0029_industrial_register.sql",
+    "0030_industrial_production_materials.sql",
+    "0031_industrial_fuel_electricity.sql",
+    "0032_industrial_import.sql",
+    "0033_industrial_import_identity.sql",
 ]
 
 BASELINE = """

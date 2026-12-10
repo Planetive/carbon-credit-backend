@@ -49,6 +49,10 @@ from .routers.calc import router as calc_router
 from .routers.calc_extended import router as calc_extended_router
 from .routers.scope3_verified import router as scope3_verified_router
 from .routers.esg import router as esg_router
+from .platform.operations import router as operations_router
+from .platform.production import router as production_router
+from .platform.energy import router as energy_router
+from .platform.imports import router as imports_router
 from .platform.routers import router as platform_router
 import logging
 import os
@@ -89,6 +93,10 @@ app.include_router(calc_extended_router, prefix="/api/v1")
 app.include_router(scope3_verified_router, prefix="/api/v1")
 app.include_router(esg_router, prefix="/api/v1")
 app.include_router(platform_router, prefix="/api/v1")
+app.include_router(operations_router, prefix="/api/v1")
+app.include_router(production_router, prefix="/api/v1")
+app.include_router(energy_router, prefix="/api/v1")
+app.include_router(imports_router, prefix="/api/v1")
 
 # CORS configuration - allow frontend domain and local development
 # When allow_credentials=True, you cannot use allow_origins=["*"]

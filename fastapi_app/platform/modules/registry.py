@@ -161,6 +161,17 @@ MODULES: Dict[str, ModuleSpec] = {
             (),
         ),
         ModuleSpec(
+            "industrial_operations",
+            "Industrial operations",
+            "Equipment, meters, production, materials, fuel, electricity, and workbook import. This register does not calculate emissions.",
+            "active",
+            _ALL,
+            ("equipment", "meters", "production", "materials", "fuel", "electricity", "import"),
+            (),
+            ("can_view", "can_edit_activities"),
+            (),
+        ),
+        ModuleSpec(
             "corporate_legacy_import",
             "Legacy activity import",
             "Generic activity rows. Client totals are stored as unverified imports, not calculator results.",
