@@ -206,13 +206,18 @@ def test_migration_declares_tenant_constraints_and_immutable_history():
 def test_legacy_and_other_modules_keep_their_access(enabled):
     session = UopMemorySession()
     _profile(session, ORG_A, access_mode="legacy", grant=True)
-    assert module_is_granted(session, ORG_A, get_module("industrial_operations")) is True
+    assert module_is_granted(session, ORG_A, get_module("corporate_stationary")) is True
+    assert module_is_granted(session, ORG_A, get_module("industrial_operations")) is False
+    assert get_module("industrial_operations").status == "deferred"
     assert module_is_granted(session, ORG_A, get_module("pgt_taxonomy")) is False
     assert get_module("pgt_taxonomy").status == "planned"
     assert get_module("pgt_taxonomy").reporting_eligible is False
     assert "can_approve" in get_module("pgt_taxonomy").permissions
-    allowed = require_module_access(session, _ctx(ORG_A), "industrial_operations")
-    assert allowed.code == "industrial_operations"
+    allowed = require_module_access(session, _ctx(ORG_A), "corporate_stationary")
+    assert allowed.code == "corporate_stationary"
+    with pytest.raises(HTTPException) as industrial_denied:
+        require_module_access(session, _ctx(ORG_A), "industrial_operations")
+    assert industrial_denied.value.status_code == 403
     with pytest.raises(HTTPException) as denied:
         require_module_access(session, _ctx(ORG_A), "pgt_taxonomy")
     assert denied.value.status_code == 403

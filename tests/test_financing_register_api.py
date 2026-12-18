@@ -144,7 +144,8 @@ def test_module_stays_planned_and_non_reportable(enabled):
     assert get_module("financing_register").status == "planned"
     assert get_module("financing_register").reporting_eligible is False
     assert module_is_granted(session, ORG_A, get_module("financing_register")) is False
-    assert module_is_granted(session, ORG_A, get_module("industrial_operations")) is True
+    assert module_is_granted(session, ORG_A, get_module("industrial_operations")) is False
+    assert get_module("industrial_operations").status == "deferred"
     assert financing_register_explicitly_entitled(session, ORG_A) is True
     require_module_access(session, _ctx(ORG_A), "financing_register", action="edit")
 

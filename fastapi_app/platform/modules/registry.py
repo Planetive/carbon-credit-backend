@@ -164,7 +164,7 @@ MODULES: Dict[str, ModuleSpec] = {
             "industrial_operations",
             "Industrial operations",
             "Equipment, meters, production, materials, fuel, electricity, and workbook import. This register does not calculate emissions.",
-            "active",
+            "deferred",
             _ALL,
             ("equipment", "meters", "production", "materials", "fuel", "electricity", "import"),
             (),
