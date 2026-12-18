@@ -169,6 +169,9 @@ CREATE INDEX IF NOT EXISTS platform_admin_events_organization_id_idx
 
 -- Tenant tables that carry organization_id. Membership, shared factors,
 -- and the authentication tables are handled separately below.
+-- Skip views (relkind <> 'r'): production exposes public.financed_emissions as a
+-- VIEW over app.financed_emissions. ENABLE ROW LEVEL SECURITY is invalid on views.
+-- If an older 0024 already failed mid-loop, apply 0024b_enterprise_rls_view_safe_resume.sql.
 DO $$
 DECLARE
   rec record;
@@ -176,9 +179,12 @@ BEGIN
   FOR rec IN
     SELECT c.table_schema, c.table_name
     FROM information_schema.columns c
+    JOIN pg_namespace n ON n.nspname = c.table_schema
+    JOIN pg_class cls ON cls.relnamespace = n.oid AND cls.relname = c.table_name
     WHERE c.column_name = 'organization_id'
       AND c.table_schema IN ('app', 'public', 'ref')
       AND c.udt_name = 'uuid'
+      AND cls.relkind = 'r'
       AND NOT (
         c.table_schema = 'public' AND c.table_name IN (
           'user_organizations',

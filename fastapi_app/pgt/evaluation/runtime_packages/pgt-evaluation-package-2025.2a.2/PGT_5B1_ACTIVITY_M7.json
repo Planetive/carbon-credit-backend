@@ -1,0 +1,624 @@
+{
+  "package_version": "pgt-5b1-activity-package.1",
+  "activity_code": "M7",
+  "activity_id": "pgt2025:mitigation:m7",
+  "title": "Manufacture of renewable energy technologies",
+  "sector": "Manufacturing",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    48
+  ],
+  "description": "Manufacture of components used in renewable energy technologies",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:green:001"
+          ],
+          "text": "Manufacture of the following components, products, technologies, and equipment is considered eligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:green:002"
+          ],
+          "text": "Renewable energy",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:green:003"
+          ],
+          "text": "Manufacture of essential products, components, and machinery that support eligible renewable energy technologies promoting the development of the electricity supply sector. This also applies to the supply chain of energy generation technologies or facilities included in the energy sector of the Taxonomy (e.g., solar, wind, bioenergy).",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:green:004"
+          ],
+          "text": "High-efficiency energy savings",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:green:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:green:005"
+          ],
+          "text": "Manufacture of high-efficiency energy saving household appliances such as energy-saving air conditioners, electric washing machines, other machines that comply with National Energy Efficiency and Conservation Authority energy ratings. Companies that manufacture products with a top energy efficiency rating can be considered green.",
+          "role": "substantial_contribution",
+          "obligation": "illustrative",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:green:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:green:006"
+          ],
+          "text": "Manufacturing of high efficiency energy-saving heat pump units and modular air conditioners (see activity M9).",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:amber:001"
+          ],
+          "text": "N.A.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:red:001"
+          ],
+          "text": "N.A.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:001"
+          ],
+          "text": "Transition to circular economy",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:002",
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:003"
+          ],
+          "text": "The activity adopts techniques that support: Reuse and use of secondary raw materials and reused components in manufactured products",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:003"
+          ],
+          "text": "Reuse and use of secondary raw materials and reused components in manufactured products",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:004"
+          ],
+          "text": "Design for high durability, recyclability, easy disassembly, and adaptability of manufactured products",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:005"
+          ],
+          "text": "Waste management that prioritizes recycling over disposal in the manufacturing process",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:006"
+          ],
+          "text": "Information and traceability of substances of concern throughout the lifecycle of manufactured products",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:007"
+          ],
+          "text": "Pollution prevention and control",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:008"
+          ],
+          "text": "Process emissions are within emission levels associated with best available techniques and comply with applicable national – or provincial - environmental quality standards.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:m7:criterion:specific_dnsh:009",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:m7:criterion:specific_dnsh:009"
+          ],
+          "text": "Use low-global warming potential refrigerants in air conditioners and refrigerators according to the Kigali Agreement to the Montreal Protocol",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            48
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 17,
+    "package_requirements": 17,
+    "questions": 14,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "M7",
+    "overall": "conditionally_ready_for_offline_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9A: local-pilot classifiable via reviewed qualitative evidence; not official/reportable."
+    ]
+  },
+  "pgt9a": {
+    "phase": "9A",
+    "classifiable_local_pilot": true,
+    "retained_incomplete": false
+  }
+}

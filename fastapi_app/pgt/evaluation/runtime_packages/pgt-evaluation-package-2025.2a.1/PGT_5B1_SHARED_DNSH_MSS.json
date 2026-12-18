@@ -1,0 +1,459 @@
+{
+  "framework_id": "pgt-5b1-shared-dnsh-mss.1",
+  "verified_once": true,
+  "reusable": true,
+  "executable": false,
+  "classification_enabled": false,
+  "generic_dnsh": {
+    "count": 13,
+    "question_count": 13,
+    "requirement_ids": [
+      "pgt2025:generic-dnsh:climate-change-adaptation:001",
+      "pgt2025:generic-dnsh:climate-change-adaptation:002",
+      "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:001",
+      "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:002",
+      "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:003",
+      "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:001",
+      "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:002",
+      "pgt2025:generic-dnsh:pollution-prevention-and-control:001",
+      "pgt2025:generic-dnsh:pollution-prevention-and-control:002",
+      "pgt2025:generic-dnsh:promotion-of-circular-economy:001",
+      "pgt2025:generic-dnsh:promotion-of-circular-economy:002",
+      "pgt2025:generic-dnsh:sustainable-land-management:001",
+      "pgt2025:generic-dnsh:climate-change-mitigation:001"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:001",
+        "text": "Ensure that all investments in physical assets incorporate appropriate maintenance programmes and measures designed to ensure the resilience of the infrastructure to climate change. The International Standards Organisation 14091:2021 standard can be used as a reference.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:002",
+        "text": "Verify whether the activity or project is consistent with the sectoral, regional, or national adaptation efforts set out in the National Adaptation Plan of Pakistan. The interventions being undertaken should not lead to maladaptation or increase risk unintentionally.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:001",
+        "text": "Identify, assess, and manage risks associated with water use and conservation, if applicable. Verify that the activity does not lead to irrational use of water or over-extraction of groundwater resources and that the necessary measures will be taken to reduce water consumption and keep costs low. Ensure that Ramsar Sites and ecologically sensitive wetlands are not overexploited and assess the effect of water extraction on groundwater recharge rates and aquatic biodiversity, when applicable.",
+        "obligation": "conditional",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:002",
+        "text": "If assets or activities are in water-stressed areas, ensure that water use and conservation management plans, developed in consultation with relevant local entities, have been implemented. Under the Pakistan Environmental Protection Act, ensure that projects such as dam construction, water extraction for industries, and large-scale irrigation, undergo an environmental impact assessment before approval.",
+        "obligation": "conditional",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:003",
+        "text": "Review the National Environmental Quality Standards (or the respective environmental quality standards applicable in each province) and ensure that they are adhered to according to the type of activity or project, specifically for Drinking Water Quality Standards.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:001",
+        "text": "Do not locate a new activity or project in an ecosystem that is strategic for food security or rich in biodiversity or that provides a habitat for endangered species (flora and fauna).",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:002",
+        "text": "Perform an appropriate assessment of activities and projects located in or near biodiversity-sensitive areas (defined as areas identified as United Nations Educational, Scientific, and Cultural Organization World Heritage sites, key biodiversity areas, or other protected areas). The Convention on Biological Diversity's Voluntary Guidelines on Biodiversity Inclusive Impact Assessment and International Finance Corporation Performance Standard 6 can serve as a reference (depending on the scale of the project).",
+        "obligation": "conditional",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:001",
+        "text": "Ensure that the activity or project does not result in significantly greater emissions of pollutants to the air, water, or soil than before the start of the activity (including generation of hazardous waste). Under PEPA, projects that are likely to emit significant levels of greenhouse gases into the atmosphere or other pollutants such as waste or wastewater, into the soil and water, must undergo an environmental impact assessment.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:002",
+        "text": "Ensure adherence to the National Environmental Quality Standards according to type of activity or project.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:001",
+        "text": "Maximise efficient use, reduction, repair, recycling, and reuse of materials during the activity's operational lifecycle (e.g., using technical datasheets where available and ensuring the use of highly durable and recyclable equipment and components is prioritised entering into contractual agreements with recycling companies, and integrating recycling costs into project planning).",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:002",
+        "text": "Include a waste management system that is appropriate for the scale of the project. An environmental impact assessment, as mandated under the Pakistan Environmental Protection Act (PEPA), is essential for projects and industries that are likely to generate significant amounts of waste. Inappropriate waste disposal can contaminate groundwater and should trigger fines or penalties as stipulated in national and provincial regulations.",
+        "obligation": "conditional",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:sustainable-land-management:001",
+        "text": "Requirements for this objective are relevant for the agricultural, forestry, and fishing sector (including livestock and aquaculture) and are described in Annex 6 and Annex 7.",
+        "obligation": "conditional",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:generic-dnsh:climate-change-mitigation:001",
+        "text": "Ensure that the activity or project does not increase operational consumption of hydrocarbons (fossil gas, oil, or coal and their derivatives) or lead to lock-in of hydrocarbons.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      }
+    ]
+  },
+  "entity_level_mss": {
+    "count": 20,
+    "question_count": 20,
+    "requirement_ids": [
+      "pgt2025:mss:human-rights-due-diligence",
+      "pgt2025:mss:monitor-criteria",
+      "pgt2025:mss:good-corporate-governance:001",
+      "pgt2025:mss:occupational-health-and-safety:001",
+      "pgt2025:mss:occupational-health-and-safety:002",
+      "pgt2025:mss:labour-and-working-conditions:001",
+      "pgt2025:mss:community-engagement:001",
+      "pgt2025:mss:community-engagement:002",
+      "pgt2025:mss:community-engagement:003",
+      "pgt2025:mss:community-engagement:004",
+      "pgt2025:mss:community-engagement:005",
+      "pgt2025:mss:indigenous-and-tribal-communities:001",
+      "pgt2025:mss:gender-equality:001",
+      "pgt2025:mss:land-acquisition-and-involuntary-resettlement:001",
+      "pgt2025:mss:land-acquisition-and-involuntary-resettlement:002",
+      "pgt2025:mss:land-acquisition-and-involuntary-resettlement:003",
+      "pgt2025:mss:cultural-heritage-protection:001",
+      "pgt2025:mss:cultural-heritage-protection:002",
+      "pgt2025:mss:non-discrimination-diversity-and-equal-opportunity:001",
+      "pgt2025:mss:modern-slavery-forced-labour-bonded-labour-child-labour-huma:001"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "pgt2025:mss:human-rights-due-diligence",
+        "text": "Entities are required to ensure the enforcement of mandatory human rights due diligence and impact assessments at every stage of project design, implementation, and evaluation.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:monitor-criteria",
+        "text": "It is recommended that projects validate and monitor these criteria throughout the implementation phase. Depending on the project's scale, these criteria should be supplemented with additional impact analysis.",
+        "obligation": "recommended",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:good-corporate-governance:001",
+        "text": "The entity responsible for development of the project or activity has a corporate governance policy, that includes environmental and social aspects",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:occupational-health-and-safety:001",
+        "text": "The entity responsible for developing the project or activity has a workplace health and safety policy and reports on work-related illnesses and injuries",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:occupational-health-and-safety:002",
+        "text": "The entity responsible for developing the project or activity does not have any occupational health and safety concern or have mitigated them adequately.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:labour-and-working-conditions:001",
+        "text": "The entity responsible for developing a project or activity provides fair and responsible remuneration to all its employees and reports on labour practices, including for people employed under collective agreements",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:community-engagement:001",
+        "text": "The entity responsible for developing a project or activity has a community engagement strategy, that has been developed in consultation with the local community and has established processes to manage risks and opportunities associated with community rights and interests including community health and safety.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:community-engagement:002",
+        "text": "There is no evidence of issues that may create nuisance/accidents/injuries to the local community with the project that cannot be mitigated.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:community-engagement:003",
+        "text": "All projects or activities are community-centred and context-specific, championing community-led, local solutions and needs.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:community-engagement:004",
+        "text": "All economic activities include transfer of technology and knowledge to local communities and relevant stakeholders wherever applicable.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:community-engagement:005",
+        "text": "The entity responsible for developing the project or activity must ensure formal Civil Society Organisation engagement mechanisms to align investment strategies with community needs and strengthen governance, accountability, transparency, and decision-making, when applicable.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:indigenous-and-tribal-communities:001",
+        "text": "The entity responsible for developing a project or activity shall conduct due diligence and implement community engagement processes such as Free, Prior and Informed Consent (FPIC), or equivalent process for Indigenous People, marginalized groups, and affected local communities, before any development projects are approved and implemented, if applicable (e.g., for aspects such as human rights, indigenous rights, operation in areas of conflict).",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:gender-equality:001",
+        "text": "The entity responsible for developing a project or activity has designed, implemented and communicated a diversity policy to promote gender inclusion at all employee levels and that is applied to all projects that the entity develops.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:001",
+        "text": "The entity responsible for developing the project or activity must ensure that projects do not displace of vulnerable communities",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:002",
+        "text": "The entity responsible for developing a project or activity ensures the establishment of consultation and grievance mechanisms for ensuring citizen participation, conflict resolution, and accountability.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:003",
+        "text": "If the project requires total or partial resettlement of populations, the entity has a resettlement plan that addresses community needs and complies with national and international legal frameworks, providing compensation to affected people for loss of assets at full replacement cost.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:cultural-heritage-protection:001",
+        "text": "The entity responsible for a development of a project or activity ensures that the project does not affect cultural heritage sites. If applicable conduct a cultural heritage impact assessment is conducted. There are special exclusions for World Heritage Sites that UNESCO has designated.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:cultural-heritage-protection:002",
+        "text": "If the project involves use of knowledge, innovations or practices of local communities for commercial purposes, it shall conduct a consultation process with such communities, document it and ensure fair and equitable sharing of benefits from commercialisation.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:non-discrimination-diversity-and-equal-opportunity:001",
+        "text": "The entity responsible for the development of a project or activity has implemented and communicated a diversity policy to ensure that every employee is treated equally and has equal opportunities without discrimination.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      },
+      {
+        "requirement_id": "pgt2025:mss:modern-slavery-forced-labour-bonded-labour-child-labour-huma:001",
+        "text": "The entity responsible for the development of a project or activity must report on the risks of modern slavery in its operations and supply chains including reporting on entities directly owned and entities owned or controlled by those entities. The entity must have an anti-slavery policy for all of its operations.",
+        "obligation": "mandatory",
+        "counts_as_question": true,
+        "blocked": false,
+        "evaluation_mode": "manual_judgement",
+        "evidence_requirements": {
+          "document_upload_alone_does_not_satisfy": true,
+          "document_review_alone_does_not_satisfy": true
+        }
+      }
+    ]
+  },
+  "validation": {
+    "generic_dnsh_expected": 13,
+    "generic_dnsh_actual": 13,
+    "mss_questions_expected": 20,
+    "mss_questions_actual": 20,
+    "pass": true
+  }
+}

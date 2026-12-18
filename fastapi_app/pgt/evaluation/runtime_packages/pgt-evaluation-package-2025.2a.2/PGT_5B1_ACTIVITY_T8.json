@@ -1,0 +1,333 @@
+{
+  "package_version": "pgt-5b1-activity-package.1",
+  "activity_code": "T8",
+  "activity_id": "pgt2025:mitigation:t8",
+  "title": "Transport by passenger cars and light commercial vehicles",
+  "sector": "Transport",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    66
+  ],
+  "description": "Private transport vehicles or vessels with zero direct emissions (e.g., electricity or low-carbon hydrogen) are directly eligible.",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:green:001"
+          ],
+          "text": "Light transport vehicles with zero direct (tailpipe) emissions.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:amber:001"
+          ],
+          "text": "Plug-in hybrid vehicles are eligible until 2030",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:red:001"
+          ],
+          "text": "Vehicles that do not meet Green or Amber criteria.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:specific_dnsh:001"
+          ],
+          "text": "Pollution prevention and control",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:specific_dnsh:002"
+          ],
+          "text": "Regarding air and noise pollution, private transport vehicles must comply with the policies incorporated in the World Forum for Harmonization of Vehicle Regulations of WP.29.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:specific_dnsh:003"
+          ],
+          "text": "Hybrid vehicles must comply with permissible limits for air emissions (unburned hydrocarbons, CO, CO2, opacity) for combustion motor vehicles according to applicable local regulations.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:specific_dnsh:004"
+          ],
+          "text": "Promotion of circular economy",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t8:criterion:specific_dnsh:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t8:criterion:specific_dnsh:005"
+          ],
+          "text": "Ensure that measures have been taken to manage waste according to type during the use phase (maintenance) and at the end of the fleet's life, including reuse and recycling of batteries and electronic devices (especially critical raw materials that they contain).",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            66
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 8,
+    "package_requirements": 8,
+    "questions": 8,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "T8",
+    "overall": "conditionally_ready_for_offline_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9A: local-pilot classifiable via reviewed qualitative evidence; not official/reportable."
+    ]
+  },
+  "pgt9a": {
+    "phase": "9A",
+    "classifiable_local_pilot": true,
+    "retained_incomplete": false
+  }
+}

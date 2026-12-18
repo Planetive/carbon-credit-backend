@@ -1,0 +1,1976 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "activity_code": "B1",
+  "activity_id": "pgt2025:mitigation:b1",
+  "title": "Construction of new buildings",
+  "sector": "Construction",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    80,
+    81,
+    82
+  ],
+  "description": "Design and construction of new buildings presents an opportunity to increase energy savings and, in turn, mitigate GHG emissions during operation. This activity can contribute substantially more to climate change mitigation than conventionally designed buildings. The substantial contribution criteria of the activity seek to guarantee better performance than under National Sustainable Construction Standards: Energy Conservation Building Code 2023.",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:001"
+          ],
+          "text": "Option 1: Residential construction",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "option_heading_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:002"
+          ],
+          "text": "For private homes, multi-family residential buildings, and social housing are included in this category.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "category_scope_narrative"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:003",
+            "pgt2025:mitigation:b1:criterion:green:004"
+          ],
+          "text": "These buildings must meet any of the following criteria: Energy demand (kWh/m2 per year) must achieve 20 percent savings over the current American National Standards Institute (ANSI)/American Society of Heating, Refrigerating, and Air- Conditioning Engineers (ASHRAE)/Illuminating Engineering Society of North America (IESNA) 90.1 standard or Energy Conservation Building Code of Pakistan, 2023.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:004"
+          ],
+          "text": "Energy demand (kWh/m2 per year) must achieve 20 percent savings over the current American National Standards Institute (ANSI)/American Society of Heating, Refrigerating, and Air- Conditioning Engineers (ASHRAE)/Illuminating Engineering Society of North America (IESNA) 90.1 standard or Energy Conservation Building Code of Pakistan, 2023.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring",
+          "certification_requires_savings": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:005"
+          ],
+          "text": "In social housing, energy demand (kWh/m2 per year) must achieve a minimum of 20 percent savings over the current ANSI/ASHRAE/IESNA 90.1 standard or Energy Conservation Building Code of Pakistan, 2023.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "certification_requires_savings": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:006"
+          ],
+          "text": "For single-family dwellings (low-rise residential buildings)",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_selector_single_family"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:007"
+          ],
+          "text": "Minimum energy efficiency requirements should be compared with the current version of ANSI/ ASHRAE/IESNA 90.2.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:008"
+          ],
+          "text": "Housing developments under the Prime Minister Five Million Naya Pakistan Housing Programme must comply with green building guidelines defined by the Ministry of Climate Change for this programme.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:009",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:009"
+          ],
+          "text": "For commercial, hotel, educational, hospital, and office construction",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_selector_commercial"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:010",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:010"
+          ],
+          "text": "Energy savings must be at least 20 percent over the current ANSI/ASHRAE/IESNA 90.1 standard or the Energy Conservation Building Code of Pakistan, 2023. For each type of building that falls into this category. These criteria are applicable for the following building uses.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "certification_requires_savings": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:011",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:011"
+          ],
+          "text": "Offices of any size",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:012",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:012"
+          ],
+          "text": "Hotels with a minimum of 50 rooms",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:013",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:013"
+          ],
+          "text": "Shopping centres larger than 50,000 m2 in area",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:014",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:014"
+          ],
+          "text": "Hospitals and health care centres larger than 1,500 m2 in area",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:015",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:015"
+          ],
+          "text": "Schools and educational centres larger than 8,200 m2 in area",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:016",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:016"
+          ],
+          "text": "Public buildings of any size",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:017",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:017"
+          ],
+          "text": "Restaurants in shopping centres",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:018",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:018",
+            "pgt2025:mitigation:b1:criterion:green:019"
+          ],
+          "text": "Option 2: Operational emissions from buildings must be less than 23 kg of CO2e/m2 per year until December 31, 2030. This threshold must be reviewed periodically to ensure that it complies with decarbonisation trajectories for the construction sector (e.g., Carbon Risk Real Estate Monitor model) and in accordance with the objectives established in Pakistani regulations.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:019",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:019"
+          ],
+          "text": "Operational emissions from buildings must be less than 23 kg of CO2e/m2 per year until December 31, 2030. This threshold must be reviewed periodically to ensure that it complies with decarbonisation trajectories for the construction sector (e.g., Carbon Risk Real Estate Monitor model) and in accordance with the objectives established in Pakistani regulations.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring",
+          "pgt10a1_promoted": true,
+          "local_mandatory_numeric": true,
+          "measurement_profile": {
+            "metric": "building_operational_emissions_intensity",
+            "operator": "<",
+            "value": "23",
+            "unit": "kgCO2e/m2/year",
+            "valid_until": "2030-12-31",
+            "source": "PGT 2025.pdf pp.80-82"
+          },
+          "pathway_valid_until": "2030-12-31"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:020",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:020",
+            "pgt2025:mitigation:b1:criterion:green:021"
+          ],
+          "text": "Option 3: Equivalency with green building certification systems: The project, whether residential or commercial, is eligible if the design and construction have a green building certification that enables energy savings of at least 20 percent over the current baseline of ANSI/ASHRAE/IESNA 90.1 standard or the Energy Conservation Building Code of Pakistan, 202321",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3",
+          "pgt10a1_structural": "option_heading_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:021",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:021"
+          ],
+          "text": "Equivalency with green building certification systems: The project, whether residential or commercial, is eligible if the design and construction have a green building certification that enables energy savings of at least 20 percent over the current baseline of ANSI/ASHRAE/IESNA 90.1 standard or the Energy Conservation Building Code of Pakistan, 202321",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "compound_parent",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:b1:criterion:green:020",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "certification_requires_associated_savings",
+          "requires_associated_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:004",
+            "pgt2025:mitigation:b1:criterion:green:005",
+            "pgt2025:mitigation:b1:criterion:green:010"
+          ]
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:022",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:022"
+          ],
+          "text": "Applicable certifications",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:023",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:023"
+          ],
+          "text": "Leadership in Energy and Environmental Design",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:024",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:024"
+          ],
+          "text": "Excellence in Design for Greater Efficiencies",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:025",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:025"
+          ],
+          "text": "HQE International",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "applicability_or_certification_name_label"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:026",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:026"
+          ],
+          "text": "Other certifications will be considered for future updates of this Taxonomy provided that the percentage of savings in energy consumption or GHG emissions in relation to the thresholds of the Taxonomy can be verified and that they have independent third-party verification (outside the project) with national or international recognition.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "future_update_note"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:027",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:027"
+          ],
+          "text": "Note 1: The Green Building Code of Pakistan – 2023 can play a crucial role in supporting the country’s Green Taxonomy by providing a structured framework for assessing green investments in the construction and real estate sectors by transforming green technologies.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:green:028",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:green:028"
+          ],
+          "text": "Note 2: Power generation plants as backup sources in case of power grid failure and micro- generation systems can be part of building services. These backup generation plants can use fossil fuels.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ],
+      "logic": "any",
+      "logic_note": "residential_or_commercial_energy_or_operational_intensity_or_certification_with_savings",
+      "pathway_groups": [
+        {
+          "id": "b1_residential_energy",
+          "logic": "any",
+          "members": [
+            "pgt2025:mitigation:b1:criterion:green:004",
+            "pgt2025:mitigation:b1:criterion:green:005",
+            "pgt2025:mitigation:b1:criterion:green:007",
+            "pgt2025:mitigation:b1:criterion:green:008"
+          ]
+        },
+        {
+          "id": "b1_commercial_energy",
+          "logic": "any",
+          "members": [
+            "pgt2025:mitigation:b1:criterion:green:010"
+          ]
+        },
+        {
+          "id": "b1_operational_intensity_until_2030",
+          "logic": "all",
+          "members": [
+            "pgt2025:mitigation:b1:criterion:green:019"
+          ]
+        },
+        {
+          "id": "b1_certification_with_savings",
+          "logic": "any",
+          "members": [
+            "pgt2025:mitigation:b1:criterion:green:004",
+            "pgt2025:mitigation:b1:criterion:green:005",
+            "pgt2025:mitigation:b1:criterion:green:010"
+          ],
+          "note": "printed_certification_systems_require_associated_energy_savings_threshold"
+        }
+      ]
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:amber:001"
+          ],
+          "text": "N.A. (New buildings must meet green criteria.)",
+          "role": "substantial_contribution",
+          "obligation": "explicitly_not_applicable",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "amber_na_or_footnote"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:amber:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:amber:002"
+          ],
+          "text": "21 The National Energy Efficiency and Conservation Authority is collaborating with IFC and the World Bank on launching a local certification and rating system for a customized building rating system in Pakistan.",
+          "role": "substantial_contribution",
+          "obligation": "explicitly_not_applicable",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            81
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "amber_na_or_footnote"
+        }
+      ],
+      "logic": "all"
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:red:001"
+          ],
+          "text": "Buildings must not be used for extraction, storage, transport or manufacturing of fossil fuels.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:red:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:red:002"
+          ],
+          "text": "Energy for the operation of the building must not come directly from fossil fuels (e.g., power generation plants).",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:red:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:red:003"
+          ],
+          "text": "Restrict construction in Glacial Lake Outburst Floods (GLOF) -prone areas (buffer zones).",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:001"
+          ],
+          "text": "Climate change adaptation and resilience",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:002"
+          ],
+          "text": "New buildings must incorporate strategies to enhance resilience to extreme weather events (e.g., floods, fires, earthquakes, hurricanes) and adapt to rising temperatures for internal comfort, following Pakistan's regulations and approved construction codes.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:003",
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:004"
+          ],
+          "text": "A climate and non-climate risk assessment scheme for the adaptation and resilience potential of the new building must be carried out. Examples of tools and methodologies are: Building Resilience Index (IFC-World Bank), used to assess the resilience of buildings to risk",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:004"
+          ],
+          "text": "Building Resilience Index (IFC-World Bank), used to assess the resilience of buildings to risk",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:005"
+          ],
+          "text": "of damage from climatic events",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:006"
+          ],
+          "text": "Public Infrastructure Engineering Vulnerability Committee, developed by the Climate Risk",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:007"
+          ],
+          "text": "Institute",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            80
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:008"
+          ],
+          "text": "Envision, developed by the Institute for Sustainable Infrastructure",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:009",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:009"
+          ],
+          "text": "Fast Infra Label, produced by Fast Infra Group",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:010",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:010"
+          ],
+          "text": "Other evaluation programmes or tools that enable the level of risk of damage from climatic",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:011",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:011"
+          ],
+          "text": "and non-climatic events to be determined",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:012",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:012"
+          ],
+          "text": "Sustainable use and protection of water resources",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:013",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:013"
+          ],
+          "text": "All relevant water appliances (e.g., showers, faucets, toilets, urinals) must achieve at least 20 percent water savings compared to a baseline. If not, the building must adopt alternative water- saving measures (e.g., rainwater use, gray or black water reuse) to meet national standards.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "compound_parent",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:014",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:014"
+          ],
+          "text": "Promotion of circular economy",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:015",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:015"
+          ],
+          "text": "Demonstrate reuse and recycling of at least 20 percent of waste generated on site through a circularity plan (rising to 50 percent by 2028).",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:016",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:016"
+          ],
+          "text": "Demonstrate that the purchase of recycled materials for construction was prioritised with a sustainable purchasing plan (purchase considers sustainability Key Performance Indicators). In 2026, the goal of recycled or sustainable materials (that meet the criteria defined in the manufacturing sector) used in construction must reach at least 20 percent of total building materials.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "compound_parent",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:017",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:017"
+          ],
+          "text": "Pollution prevention and control",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:018",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:018"
+          ],
+          "text": "Guarantee that components and construction materials used do not contain asbestos or contaminating substances identified in the Registration, Evaluation, Authorisation and Restriction of Chemicals regulation or its equivalent in national technical standards.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:019",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:019"
+          ],
+          "text": "If new construction is located on a potentially contaminated site, the site must be examined for potential contaminants and a management plan must be established.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:020",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:020"
+          ],
+          "text": "For noise pollution, applicable standards must be met for eight-hour workdays and with a permissible exposure level of 85 dB(A) for eight hours, 100 dB(A) for four hours, 102 dB(A) for 45 minutes, and 115 dB(A) for seven minutes.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:021",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:021"
+          ],
+          "text": "Ensure compliance with ASHRAE 62.1 & 62.2: Ventilation Standards for Indoor Air Quality (IAQ)",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:022",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:022"
+          ],
+          "text": "Protection of healthy ecosystems and biodiversity",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:023",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:b1:criterion:specific_dnsh:023"
+          ],
+          "text": "At least 15 percent of all wood products used in new construction for framing, cladding, and finishes must have been recycled, reused, or sourced from sustainably managed forests as certified by an accredited third-party certification body (e.g., Forest Stewardship Council, Programme for the Endorsement of Forest Certification).",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            82
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 56,
+    "package_requirements": 56,
+    "questions": 52,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "B1",
+    "overall": "conditionally_ready_for_offline_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9C: PDF-reconstructed local-pilot package; not official/reportable.",
+      "PGT.10A.1: structural/example false-positive demotion; not official/reportable."
+    ]
+  },
+  "pgt9c": {
+    "phase": "9C",
+    "classifiable_local_pilot": true,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  },
+  "pathway_windows": {
+    "green_operational_intensity": {
+      "valid_until": "2030-12-31",
+      "source": "PGT 2025.pdf Option 2",
+      "applies_to_requirement_ids": [
+        "pgt2025:mitigation:b1:criterion:green:019"
+      ]
+    }
+  },
+  "pgt10a1": {
+    "phase": "PGT.10A.1",
+    "false_positive_structural_demotion": true,
+    "pdf_source": "PGT 2025.pdf"
+  }
+}

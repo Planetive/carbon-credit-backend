@@ -1,0 +1,408 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "activity_code": "W5",
+  "activity_id": "pgt2025:mitigation:w5",
+  "title": "Material recovery facilities",
+  "sector": "Water and waste",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    93
+  ],
+  "description": "Infrastructure and equipment to facilitate material separation and recovery.",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:green:001",
+            "pgt2025:mitigation:w5:criterion:green:002"
+          ],
+          "text": "The activity complies with all the following criteria: Construction and operation of facilities for sorting and processing separately collected non- hazardous waste streams into secondary raw materials involving mechanical reprocessing except for backfilling purposes is eligible.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "all",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:green:002"
+          ],
+          "text": "Construction and operation of facilities for sorting and processing separately collected non- hazardous waste streams into secondary raw materials involving mechanical reprocessing except for backfilling purposes is eligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:green:003"
+          ],
+          "text": "At least 50 percent of the weight of the collected materials is converted into secondary raw materials.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": true
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:green:004"
+          ],
+          "text": "The sorted waste may be used as secondary raw material and substituted for virgin materials in production processes.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:green:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:green:005"
+          ],
+          "text": "Note: All facilities and equipment such as conveyor belts, compactors, pelletizers, air classifiers, magnetic belts, and other infrastructure required for material recovery are eligible.",
+          "role": "substantial_contribution",
+          "obligation": "illustrative",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:amber:001"
+          ],
+          "text": "The activity complies with all of the following criteria:",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "all",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:amber:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:amber:002"
+          ],
+          "text": "The activity has a recovery efficiency of at least 40 percent. The sorted waste stream may then be converted into secondary raw materials that can be substituted for virgin materials in production processes.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:amber:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:amber:003"
+          ],
+          "text": "All facilities must meet the green criteria after 2030.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:red:001"
+          ],
+          "text": "Recovery efficiency of the material recovery facility is less than 40 percent.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w5:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w5:criterion:specific_dnsh:001"
+          ],
+          "text": "N.A.",
+          "role": "specific_dnsh",
+          "obligation": "explicitly_not_applicable",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 10,
+    "package_requirements": 10,
+    "questions": 8,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "W5",
+    "overall": "conditionally_ready_for_offline_pilot_plus_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_partial_numeric_pilot_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [
+      "numeric:pgt2025:mitigation:w5:criterion:green:003"
+    ],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.10A.1: structural/example false-positive demotion; not official/reportable."
+    ]
+  },
+  "pgt9c": {
+    "phase": "prior",
+    "classifiable_local_pilot": false,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  },
+  "pgt10a1": {
+    "phase": "PGT.10A.1",
+    "false_positive_structural_demotion": true,
+    "pdf_source": "PGT 2025.pdf"
+  }
+}

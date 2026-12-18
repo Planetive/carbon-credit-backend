@@ -1,0 +1,240 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.4",
+  "activity_code": "T2",
+  "activity_id": "pgt2025:mitigation:t2",
+  "title": "Micromobility (other land transport)",
+  "sector": "Transport",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    59,
+    60
+  ],
+  "description": "Micromobility refers to transport in small, light vehicles that usually operate at speeds of less than 25 km/h and are ideal for trips of up to 10 km [56]. They can be human or electric powered and be used individually or shared by several people. Current micromobility solutions include mopeds, bicycles, skateboards, hoverboards, roller skates, e-scooters, e-skateboards, gyroboards, and other small means of transport, which are normally electric and, because of their technical, functional, and environmental characteristics, are good candidates for environmentally sustainable transport solutions.",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t2:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t2:criterion:green:001"
+          ],
+          "text": "Any freight or passenger micromobility fleet or system that has direct zero emissions are directly eligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            60
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t2:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t2:criterion:amber:001"
+          ],
+          "text": "N.A.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t2:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t2:criterion:red:001"
+          ],
+          "text": "N.A.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t2:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t2:criterion:specific_dnsh:001"
+          ],
+          "text": "Promotion of circular economy",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "dnsh_objective_heading"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t2:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t2:criterion:specific_dnsh:002"
+          ],
+          "text": "Ensure that measures have been implemented to manage waste according to type during the use phase (maintenance) and at the end of the fleet's life, including reuse and recycling of batteries and electronic devices (especially critical raw materials that they contain).",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            60
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 5,
+    "package_requirements": 5,
+    "questions": 3,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "T2",
+    "overall": "conditionally_ready_for_offline_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9C: PDF-reconstructed local-pilot package; not official/reportable."
+    ]
+  },
+  "pgt9c": {
+    "phase": "9A",
+    "classifiable_local_pilot": true,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  }
+}

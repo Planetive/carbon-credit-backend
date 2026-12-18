@@ -54,6 +54,8 @@ from .platform.production import router as production_router
 from .platform.energy import router as energy_router
 from .platform.imports import router as imports_router
 from .platform.routers import router as platform_router
+from .pgt.router import router as pgt_taxonomy_router
+from .financing_register.router import router as financing_register_router
 import logging
 import os
 
@@ -97,6 +99,8 @@ app.include_router(operations_router, prefix="/api/v1")
 app.include_router(production_router, prefix="/api/v1")
 app.include_router(energy_router, prefix="/api/v1")
 app.include_router(imports_router, prefix="/api/v1")
+app.include_router(pgt_taxonomy_router, prefix="/api/v1")
+app.include_router(financing_register_router, prefix="/api/v1")
 
 # CORS configuration - allow frontend domain and local development
 # When allow_credentials=True, you cannot use allow_origins=["*"]
@@ -146,6 +150,7 @@ app.add_middleware(
         "Origin",
         "X-Requested-With",
         "X-Admin-Key",
+        "Idempotency-Key",
         "Access-Control-Request-Method",
         "Access-Control-Request-Headers",
     ],
@@ -186,6 +191,20 @@ def health() -> HealthResponse:
         engine_version="1.0.0",
         database_status=db_status
     )
+
+
+@app.get("/health/pgt-evidence")
+def health_pgt_evidence():
+    """Internal evidence storage + ClamAV readiness (no secrets)."""
+    from .pgt.isolated_guards import evidence_health_status
+
+    payload = evidence_health_status()
+    storage_ok = bool(payload.get("storage", {}).get("ok"))
+    clam_configured = bool(payload.get("clamav", {}).get("configured"))
+    clam_ok = bool(payload.get("clamav", {}).get("ok"))
+    # Fail-soft overall: storage must work; ClamAV must be configured and reachable for "ok".
+    status = "ok" if storage_ok and clam_configured and clam_ok else "degraded"
+    return {"status": status, "engine_version": "1.0.0", **payload}
 
 
 @app.get("/")

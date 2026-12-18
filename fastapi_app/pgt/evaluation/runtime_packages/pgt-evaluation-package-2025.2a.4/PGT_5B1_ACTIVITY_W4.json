@@ -1,0 +1,489 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.4",
+  "activity_code": "W4",
+  "activity_id": "pgt2025:mitigation:w4",
+  "title": "Landfill gas capture and use",
+  "sector": "Water and waste",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    92,
+    93
+  ],
+  "description": "The activity is generally conducted as part of or as a complement to closure and remediation of closed landfills (anaerobic, semi-anaerobic and semi-aerobic e.g., those based on Fukoka method). Collection of landfill gas and its use for energy generation helps mitigate climate change by: Reducing methane emissions to the atmosphere from biodegradable waste previously deposited in landfills Displacing use of fossil fuels",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:green:001"
+          ],
+          "text": "The activity complies with all of the following criteria.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "all",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "all_criteria_intro"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:green:002"
+          ],
+          "text": "The landfill or landfill cell where the gas capture system is installed, expanded, or modernised is permanently closed and no longer receives waste.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:green:003"
+          ],
+          "text": "Landfill gas produced is used for electricity or heat generation as biogas, transformed into biomethane for injection into the natural gas grid, used as fuel for vehicles, or used as a raw material in the chemical industry.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:green:004"
+          ],
+          "text": "Methane emissions from the landfill and leaks from landfill gas collection and use facilities are controlled and monitored.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        }
+      ],
+      "logic": "all"
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:amber:001"
+          ],
+          "text": "Until 2030, systems that include only biogas flaring (without use of the biogas) are eligible if they are part of a transition programme to other types of use in the medium term (<3 years).",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": true,
+          "discrepancy_ids": [
+            "PGT-DISC-9C-W4-AMBER-RED-FLARING-OVERLAP"
+          ],
+          "evaluation_mode": "blocked",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "interpretation_note": "Amber allows flaring-only until 2030 with <3-year transition; Red treats 'flared without use' as ineligible. PDF does not resolve precedence. Amber flaring branch blocked pending authoritative interpretation. Green (gas use) remains independently evaluable.",
+          "pgt9c_block": true
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:red:001"
+          ],
+          "text": "The activity meets any of the following.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "any_of_intro"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:red:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:red:002"
+          ],
+          "text": "Operational landfill cells that are receiving unprocessed municipal solid waste",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:red:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:red:003"
+          ],
+          "text": "Landfills where biogas is not captured or flared without use for generation of heat or electricity or production of biomethane.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:specific_dnsh:001"
+          ],
+          "text": "Pollution prevention and control",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:specific_dnsh:002"
+          ],
+          "text": "Landfills where gas capture systems are installed are closed, rehabilitated, and cared for following national and international provisions (e.g., International Best Practices Guide for Landfill Gas Energy Projects from the Global Methane Initiative).",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:specific_dnsh:003"
+          ],
+          "text": "Atmospheric emissions (e.g., nitrogen oxides, sulphur oxides) after landfill gas combustion are controlled, reduced (when necessary), and kept within the limits established by the National or Provincial Environmental Quality Standards established under PEPA.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w4:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w4:criterion:specific_dnsh:004"
+          ],
+          "text": "The landfill gas capture and closure process must apply the guidelines on solid waste management that PEPA or relevant environmental authorities to have established ensure there that there are no adverse effects on air quality, soi, or water bodies, if applicable.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            93
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 12,
+    "package_requirements": 12,
+    "questions": 12,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "W4",
+    "overall": "conditionally_ready_green_local_pilot_amber_restricted",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [
+      "pgt2025:mitigation:w4:criterion:amber:001"
+    ],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9C: PDF-reconstructed local-pilot package; not official/reportable."
+    ]
+  },
+  "restricted_pathways": [
+    "amber_flaring"
+  ],
+  "restriction_notes": [
+    "amber_flaring_blocked_overlap_with_red_p92"
+  ],
+  "pathway_windows": {
+    "amber": {
+      "valid_until": "2030-12-31",
+      "source": "PGT 2025.pdf p.92"
+    }
+  },
+  "pgt9c": {
+    "phase": "9B",
+    "classifiable_local_pilot": true,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  }
+}

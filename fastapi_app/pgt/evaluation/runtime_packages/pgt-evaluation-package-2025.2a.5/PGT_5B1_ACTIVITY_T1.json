@@ -1,0 +1,1102 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "activity_code": "T1",
+  "activity_id": "pgt2025:mitigation:t1",
+  "title": "Public transport in urban and rural areas (passengers)",
+  "sector": "Transport",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    58,
+    59
+  ],
+  "description": "Public transport is a comprehensive system of different modes of transport, including buses, taxis, bicycles, trams, trolleys, trains and water vehicles. Given that the transport sector is an important source of GHG emissions, including CO2, methane, nitrogen oxides, it is essential to adopt sustainable systems that integrate with urban structures to transport large numbers of passengers efficiently; this necessitates the expansion of low- or zero-emission vehicles and alignment with decarbonisation and sustainable mobility plans to reduce environmental impact.",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:001",
+            "pgt2025:mitigation:t1:criterion:green:002"
+          ],
+          "text": "The activity must meet one of the following criteria: Vehicle fleets for urban public transport by land, rail, funicular or cable car, river or sea with zero direct emissions (e.g. electric or powered by low-carbon hydrogen)",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:002"
+          ],
+          "text": "Vehicle fleets for urban public transport by land, rail, funicular or cable car, river or sea with zero direct emissions (e.g. electric or powered by low-carbon hydrogen)",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:003",
+            "pgt2025:mitigation:t1:criterion:green:004"
+          ],
+          "text": "Examples of urban land or rail public transport fleet: rapid transit buses, intermediate or feeder buses, light trains, subways, trams, trolleys, commuter or suburban trains, taxis, shared private vehicles, ride-sharing systems",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3",
+          "pgt10a1_structural": "transport_example_list"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:004"
+          ],
+          "text": "feeder buses, light trains, subways, trams, trolleys, commuter or suburban trains, taxis, shared private vehicles, ride-sharing systems",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:t1:criterion:green:003",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:005"
+          ],
+          "text": "Examples of river or maritime transport fleet: ferries, water taxis",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "transport_example_list"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:006"
+          ],
+          "text": "Vehicle fleets for passenger transport that use sustainable biofuels and biomethane, guaranteed by technological design or by continuous monitoring and verification by third parties to meet criteria for substantial contribution. Ensure use of transport technologies that allow use of B100 (biofuel).",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": [
+            "document_upload_alone_does_not_satisfy",
+            "document_review_alone_does_not_satisfy",
+            "measurement_context_required",
+            "sustainable_biofuel_guarantee",
+            "food_security_energy_security_safeguards"
+          ],
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "safeguard_notes_required": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:007"
+          ],
+          "text": "Note 1: It is essential that production and use of biofuels does not compromise food security or energy availability.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "note_not_scorable"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:green:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:green:008"
+          ],
+          "text": "Note 2: Retrofitting or modifying the fleet’s propulsion system meets the criteria of substantial contribution if it meets the emission threshold or if the vehicles are transformed into ones with zero direct emissions.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "note_not_scorable"
+        }
+      ],
+      "logic": "any",
+      "logic_note": "zero_direct_emission_or_sustainable_biofuel_pathways"
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:amber:001"
+          ],
+          "text": "Land public transport",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "land_or_water_heading"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:amber:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:amber:002"
+          ],
+          "text": "Direct emissions less than 20 gCO2e/passenger-km until the end of 2030, aligned with the national target that 30 percent of new vehicles in 2030 should be electric",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_promoted": true,
+          "local_mandatory_numeric": true,
+          "measurement_profile": {
+            "metric": "direct_emissions_per_passenger_km",
+            "operator": "<",
+            "value": "20",
+            "unit": "gCO2e/passenger-km",
+            "valid_until": "2030-12-31",
+            "source": "PGT 2025.pdf pp.58-59"
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:amber:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:amber:003"
+          ],
+          "text": "Diesel-hybrid buses with a minimum 20 percent greater efficiency than conventional diesel buses until the end of 2030",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_promoted": true,
+          "measurement_profile": {
+            "metric": "diesel_hybrid_efficiency_improvement_vs_conventional",
+            "operator": ">=",
+            "value": "20",
+            "unit": "percent",
+            "source": "PGT 2025.pdf pp.58-59"
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:amber:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:amber:004"
+          ],
+          "text": "Water transport",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "land_or_water_heading"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:amber:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:amber:005"
+          ],
+          "text": "Until December 31, 2030, hybrid and double-fuel ships that use at least 50 percent of their fuel energy from zero direct emissions sources (measured in the exhaust pipe) or plug-in energy for normal operation.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_promoted": true,
+          "local_mandatory_numeric": true,
+          "measurement_profile": {
+            "metric": "water_transport_alternative_fuel_energy_share",
+            "operator": ">=",
+            "value": "50",
+            "unit": "percent",
+            "valid_until": "2030-12-31",
+            "source": "PGT 2025.pdf pp.58-59"
+          }
+        }
+      ],
+      "logic": "any",
+      "logic_note": "printed_amber_land_or_water_alternatives_until_2030"
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:red:001"
+          ],
+          "text": "N.A.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:001"
+          ],
+          "text": "Sustainable use and protection of water resources",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:002"
+          ],
+          "text": "Vehicles must be cleaned at sites designated for this task, making rational use of water resources and avoiding wastewater discharge that does not comply with environmental permits and authorisations.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:003"
+          ],
+          "text": "Promotion of circular economy",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:004"
+          ],
+          "text": "For battery-powered transport, these measures include reuse and recycling of batteries and electronic components, including the critical raw materials they contain.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:005"
+          ],
+          "text": "There must be a management plan that allows use and reuse of the fleet that is out of circulation, in compliance with the corresponding regulations regarding the circular economy and solid waste management. The disused fleet must be disassembled in compliance with environmental regulations such as the Hong Kong Convention, which Pakistan ratified for the dismantling of ships.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:006"
+          ],
+          "text": "Certificates of final disposal of solid waste must be generated throughout the management process of disused vehicles, detailing the type of treatment provided according to the type of waste.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:007"
+          ],
+          "text": "In the maintenance and management of vehicles the end of their lifespan (dismantling), ensure compliance with current national legislation on generation, management, and treatment of hazardous waste.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:008"
+          ],
+          "text": "Pollution prevention and control",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:009",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:009"
+          ],
+          "text": "Vehicles must comply with permissible limits for emissions (unburned hydrocarbons, CO, CO2), and opacity for combustion engine vehicles.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:010",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:010"
+          ],
+          "text": "In addition to meeting the target for direct CO2 emissions, vehicles must meet standards that the (PEPA), 1997 set on permissible limits for pollutants emitted by motor vehicles, such as CO, hydrocarbons, NOx, and particulate matter.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:011",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:011"
+          ],
+          "text": "In relation to direct emissions to the air from exhaust gases of internal combustion engines (NOx, total hydrocarbons, hydrocarbons other than methane, CO, material particulate matter), buses must comply with the current Euro V standard or higher.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:012",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:012",
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:013"
+          ],
+          "text": "If there is no standard regarding maximum permitted noise levels, the vehicles must comply with one of these international standards: ISO 13.040.50: Emissions from mobile sources",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:013",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:013"
+          ],
+          "text": "ISO 13.040.50: Emissions from mobile sources",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:014",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:014"
+          ],
+          "text": "ISO 362: Measurement of noise emitted by road vehicles during acceleration",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:015",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:015",
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:016"
+          ],
+          "text": "ISO 28580:2018: - Method of measuring rolling resistance of tires for passenger cars, trucks, and buses",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            59
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:t1:criterion:specific_dnsh:016",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:t1:criterion:specific_dnsh:016"
+          ],
+          "text": "trucks, and buses",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            58
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:t1:criterion:specific_dnsh:015",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 30,
+    "package_requirements": 30,
+    "questions": 25,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "T1",
+    "overall": "conditionally_ready_for_offline_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9C: PDF-reconstructed local-pilot package; not official/reportable.",
+      "PGT.10A.1: structural/example false-positive demotion; not official/reportable."
+    ]
+  },
+  "pathway_windows": {
+    "amber": {
+      "valid_until": "2030-12-31",
+      "source": "PGT 2025.pdf pp.58-59"
+    }
+  },
+  "pgt9c": {
+    "phase": "9C",
+    "classifiable_local_pilot": true,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  },
+  "pgt10a1": {
+    "phase": "PGT.10A.1",
+    "false_positive_structural_demotion": true,
+    "pdf_source": "PGT 2025.pdf"
+  }
+}

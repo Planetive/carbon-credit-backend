@@ -1,0 +1,55 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.2",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "immutable": true,
+  "classification_enabled_default": false,
+  "files": {
+    "PGT_5B1_SHARED_DNSH_MSS.json": "38f15efb33860650fdb324b82c264da9f8982e9e9ab8ec2f0db65c33edeafd51",
+    "PGT_5B1_ACTIVITY_E1.json": "1d14fc2a0907b12c2f0f214b37c10f2e37daf2de536747b138e3fa24496d49ea",
+    "PGT_5B1_ACTIVITY_E2.json": "ebb1a626c88f7751eaebdcc542baae7e684a129e945f3f75edb778b024588e83",
+    "PGT_5B1_ACTIVITY_E4.json": "ab691717c522f1057d0fa80aadcac784dc2c50392b2b62ea7adde0b4afa7d1cc",
+    "PGT_5B1_ACTIVITY_M2.json": "140f4d60bd400056f168dfc56169d5251432285faad8740958b6b7e69700201a",
+    "PGT_5B1_ACTIVITY_W5.json": "4edd1c2ebd15d7d688d278c400d3ef948f8b67fd3db0386c74bcb48188d3ca93",
+    "PGT_5B1_ACTIVITY_E10.json": "a422295303026dd66ef4db554593beb4eb2ac8402fcf1bffab89ae914778c491",
+    "PGT_5B1_ACTIVITY_E12.json": "32fe89c29c1400e0a6612a15e5f504dbf84221af7ae6a7b954a4b9bcece5983e",
+    "PGT_5B1_ACTIVITY_E11.json": "7ac6e3c619f1697ad34eee104f192ea796c0f792bff983a1f4f1579822952352",
+    "PGT_5B1_ACTIVITY_T2.json": "539fa52882685daa54cd73f4891378484b49d2cd7500847332ac712e687394fd",
+    "PGT_5B1_ACTIVITY_T8.json": "771e1d75d1ea418d2919916e07cb40466b36c8eb345321addf12cb2f1fb2fc18",
+    "PGT_5B1_ACTIVITY_M7.json": "4512ec877e9846364f97f05a0a98d838d8c0a97a0c7547a42501d4ce6bad741a",
+    "PGT_5B1_ACTIVITY_W2.json": "94234750073ef6c633a7db9bdb72c14245dbef183121dfce988bf2b824bf7d02"
+  },
+  "activity_codes": [
+    "E1",
+    "E2",
+    "E4",
+    "M2",
+    "W5",
+    "E10",
+    "E12",
+    "E11",
+    "T2",
+    "T8",
+    "M7",
+    "W2"
+  ],
+  "classifiable_local_pilot": [
+    "E1",
+    "E2",
+    "E4",
+    "E10",
+    "E12",
+    "E11",
+    "T2",
+    "T8",
+    "M7",
+    "W2"
+  ],
+  "retained_incomplete": [
+    "M2",
+    "W5"
+  ],
+  "shared_framework": "PGT_5B1_SHARED_DNSH_MSS.json",
+  "supersedes": "pgt-evaluation-package-2025.2a.1",
+  "phase": "PGT.9A"
+}

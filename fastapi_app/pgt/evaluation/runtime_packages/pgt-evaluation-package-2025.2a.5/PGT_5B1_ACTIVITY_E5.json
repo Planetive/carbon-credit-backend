@@ -1,0 +1,776 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "activity_code": "E5",
+  "activity_id": "pgt2025:mitigation:e5",
+  "title": "Bioenergy power generation (including electricity, heating, cooling)",
+  "sector": "Energy",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    72,
+    73
+  ],
+  "description": "Same as above",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:001"
+          ],
+          "text": "The project must meet the following criteria.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "all",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "introductory_criteria_statement"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:002"
+          ],
+          "text": "All installations must demonstrate that they operate with lifecycle emissions below the current threshold (100 gCO2e/kWh).",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "local_mandatory_numeric": true,
+          "measurement_profile": {
+            "metric": "bioenergy_lifecycle_ghg_intensity",
+            "operator": "<",
+            "value": "100",
+            "unit": "gCO2e/kWh",
+            "source": "PGT 2025.pdf p.72"
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:003"
+          ],
+          "text": "Production of raw materials should not compete with food production, contribute to deforestation, or harm ecosystems. For this type of project, it is important to ensure the sustainable origin of the raw material (biomass) used for energy production, which can be verified using one of the following options.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:004",
+            "pgt2025:mitigation:e5:criterion:green:005"
+          ],
+          "text": "If the biomass consists of waste (e.g., agricultural, food industry, or municipal waste), the bioenergy produced is directly eligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:005"
+          ],
+          "text": "bioenergy produced is directly eligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:e5:criterion:green:004",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:006",
+            "pgt2025:mitigation:e5:criterion:green:007"
+          ],
+          "text": "If not, it must be verified that the feedstock used for bioenergy production meets the criteria of the corresponding activities in the agricultural sector of the Taxonomy.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:007"
+          ],
+          "text": "criteria of the corresponding activities in the agricultural sector of the Taxonomy.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:e5:criterion:green:006",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:008"
+          ],
+          "text": "If the first two options are not applicable, the sustainable origin of the feedstock used for",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:009",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:009"
+          ],
+          "text": "bioenergy production can be verified using one of the following sustainability certifications that are recognized in the market.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:010",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:010"
+          ],
+          "text": "» Forest Stewardship Council » Voluntary biomass biofuel scheme » Bonsucro—International Sustainability and Carbon Certification » Roundtable on Sustainable Biomaterials » Rainforest Alliance",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:green:011",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:green:011"
+          ],
+          "text": "Note: These certifications ensure the sustainable origin of the raw material used for energy production.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ],
+      "logic": "all",
+      "logic_note": "lifecycle_and_sustainable_feedstock_both_required"
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:amber:001"
+          ],
+          "text": "N.A.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "non_question",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:red:001"
+          ],
+          "text": "Power plants dedicated to supporting fossil fuel infrastructure (e.g., operations of fossil fuel activities) are ineligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            72
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:001"
+          ],
+          "text": "Promotion of circular economy",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:002",
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:003"
+          ],
+          "text": "If the raw material is industrial biowaste (including food industry biowaste) or municipal biowaste, ensure the following: Solid biowaste used in the manufacturing process must originate from source-separated waste streams and be collected separately (non-hazardous)",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:003"
+          ],
+          "text": "Solid biowaste used in the manufacturing process must originate from source-separated waste streams and be collected separately (non-hazardous)",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:004"
+          ],
+          "text": "Biowaste must comply with the waste regulatory framework and national, regional, and local waste management plans.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:005"
+          ],
+          "text": "When municipal biowaste is used as feedstock, the project is complementary and does not compete with the existing municipal biowaste management infrastructure.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:006"
+          ],
+          "text": "If the feedstock is biogas, it must meet the substantial contribution criteria and compliance requirements set out in the sectoral whitepaper for the waste and emissions capture sector.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:007"
+          ],
+          "text": "Protection of healthy ecosystems and biodiversity",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e5:criterion:specific_dnsh:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e5:criterion:specific_dnsh:008"
+          ],
+          "text": "The installation does not replace forest areas or displace existing or planned housing.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            73
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 21,
+    "package_requirements": 21,
+    "questions": 17,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "E5",
+    "overall": "conditionally_ready_for_offline_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9C: PDF-reconstructed local-pilot package; not official/reportable.",
+      "PGT.10A.1: structural/example false-positive demotion; not official/reportable."
+    ]
+  },
+  "pgt9c": {
+    "phase": "9C",
+    "classifiable_local_pilot": true,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  },
+  "pgt10a1": {
+    "phase": "PGT.10A.1",
+    "false_positive_structural_demotion": true,
+    "pdf_source": "PGT 2025.pdf"
+  }
+}

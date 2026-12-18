@@ -1,0 +1,1034 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.4",
+  "activity_code": "W3",
+  "activity_id": "pgt2025:mitigation:w3",
+  "title": "Biowaste treatment: anaerobic digestion",
+  "sector": "Water and waste",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    90,
+    91,
+    92
+  ],
+  "description": "In anaerobic digestion, microorganisms decompose organic matter in an environment without oxygen, transforming it into a less-polluting substance. As part of an integrated waste management system, anaerobic digestion is a important to divert biodegradable waste from landfills, reducing GHG emissions, particularly methane. Under controlled conditions, the anaerobic digestion process produces biogas rich in methane and a liquid residue rich in nutrients called digestate.",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:green:001",
+            "pgt2025:mitigation:w3:criterion:green:002"
+          ],
+          "text": "Anaerobic digestion of organic waste is directly eligible if it meets all the following criteria: The organic waste is separated at the source. An integrated management plan must be established for the rejects.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "all",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "all_criteria_parent_joined"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:green:002"
+          ],
+          "text": "The organic waste is separated at the source. An integrated management plan must be established for the rejects.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:green:003"
+          ],
+          "text": "A monitoring and control plan for various products such as methane, biogas, and digestate must be established to prevent leaks that pose a health or environmental risk.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:green:004"
+          ],
+          "text": "The biogas must be used as an energy source for electricity or heat or upgraded to biomethane for injection into the natural gas grid or use as vehicle fuel or feedstock in the chemical industry.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:green:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:green:005"
+          ],
+          "text": "The digestate generated in these types of systems must be adequately characterised to determine whether it meets maximum permissible limits specified in national technical regulations and must be used as compost, fertiliser, or raw material for composting.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:green:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:green:006"
+          ],
+          "text": "Punjab environmental quality standards of PEPA and the Sindh Waste to Energy Act must be conformed with if applicable, or other National Environmental Quality Standards or",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": true,
+          "discrepancy_ids": [
+            "PGT-DISC-9C-W3-INCOMPLETE-PEPA"
+          ],
+          "evaluation_mode": "blocked",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "interpretation_note": "Printed Green criterion ends mid-clause: '...or other National Environmental Quality Standards or'. Text preserved without reconstruction. Green pathway blocked until authoritative completion/interpretation.",
+          "pgt9c_block": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:green:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:green:007"
+          ],
+          "text": "Note 1: Activities that facilitate the use of biogas (e.g., upgradation, compression) are also eligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "note_biogas_facilitation"
+        }
+      ],
+      "logic": "all",
+      "logic_note": "all_applicable_mandatory_green_conditions"
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:001"
+          ],
+          "text": "Until 2030, the activity complies with all the following criteria.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "all",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "until_2030_all_intro"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:002"
+          ],
+          "text": "Waste is pre-sorted at the facility but not source separated.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:003"
+          ],
+          "text": "A monitoring and contingency plan is in place to minimise methane leakage at the facility.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:004"
+          ],
+          "text": "The biogas produced is flared directly without using it as energy. Systems that include only biogas flaring are eligible if they are part of a transition programme to other types of use in the medium term (<3 years).",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:005"
+          ],
+          "text": "The digestate produced must meet any of the following criteria.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "digestate_any_of_header"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:006"
+          ],
+          "text": "Biowaste (excluding sewage sludge) from single-digestion facilities is used as fertiliser or soil improver, directly or after composting or any other treatment as permitted under the applicable regulations.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "digestate_alternative": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:007"
+          ],
+          "text": "Biowaste from anaerobic digestion of sewage sludge will be further processed and not disposed of directly in landfills. Incineration is allowed because it allows energy recovery, and the waste is converted to ash after incineration and can be landfilled.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "digestate_alternative": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:amber:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:amber:008"
+          ],
+          "text": "Biowaste from co-digestion facilities must be processed further to ensure resource recovery and cannot be disposed of directly.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "digestate_alternative": true
+        }
+      ],
+      "pathway_groups": [
+        {
+          "id": "amber_until_2030",
+          "logic": "all",
+          "members": [
+            "pgt2025:mitigation:w3:criterion:amber:002",
+            "pgt2025:mitigation:w3:criterion:amber:003",
+            "pgt2025:mitigation:w3:criterion:amber:004"
+          ],
+          "nested_any": [
+            "pgt2025:mitigation:w3:criterion:amber:006",
+            "pgt2025:mitigation:w3:criterion:amber:007",
+            "pgt2025:mitigation:w3:criterion:amber:008"
+          ],
+          "source": "PGT 2025.pdf p.91 amber pre-sort/monitor/flare + digestate any-of"
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:red:001",
+            "pgt2025:mitigation:w3:criterion:red:002"
+          ],
+          "text": "The activity meets any of the following criteria: Waste is not source segregated or pre-sorted.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "display_text_may_include_joined_continuation;scoring_flags_restored_from_candidate_3"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:red:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:red:002"
+          ],
+          "text": "Waste is not source segregated or pre-sorted.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "scoring_note": "absorbed_display_join_cleared_for_candidate_scoring"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:red:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:red:003"
+          ],
+          "text": "No methane leakage detection system is installed.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:red:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:red:004"
+          ],
+          "text": "Digestate is not used as fertiliser or soil improver or for energy recovery (in case of sewage sludge as a feedstock).",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:001"
+          ],
+          "text": "Sustainable use and protection of water resources",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:002"
+          ],
+          "text": "For discharge of effluents into surface waters or other water sources, PEPA 1997 and amendments and the applicable National or Provincial Environmental Quality Standards must be complied with.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:003"
+          ],
+          "text": "Promotion of circular economy",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            90
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:004"
+          ],
+          "text": "Verify PEPA 1997 for principles on management of hazardous and non-hazardous waste, including compliance with National or Provincial Environmental Quality Standards, established under PEPA, that play a vital role in waste management, particularly in controlling discharge of pollutants into the environment.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:005"
+          ],
+          "text": "Use efficient equipment and technology that allow optimal use of solid waste through anaerobic digestion to ensure that the waste does not reach the final disposal site.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            91
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:006"
+          ],
+          "text": "Pollution prevention and control",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            90
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:007"
+          ],
+          "text": "Minimise significant release of gases into the environment (e.g., ammonia, hydrogen sulphide, CO2, particles) by using filters in the system and implementing devices for monitoring gas leaks. Formation of hydrogen sulphide during anaerobic digestion constrains the valorisation of biogas and filters must be implemented for subbing such impurities in the biogas.",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:008"
+          ],
+          "text": "Control and reduce air emissions (e.g., nitrogen oxides, sulphur oxides, particles) after biogas combustion (when necessary) and ensure that they are within the limits set under the National Environmental Quality Standards established under PEPA.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:w3:criterion:specific_dnsh:009",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:w3:criterion:specific_dnsh:009"
+          ],
+          "text": "When the resulting digestate is intended to be used as fertiliser or a soil amendment, ensure that it complies with the National Bio-Safety Guidelines, the Organic fertiliser Standards issued by the Pakistan Standards and Quality Control Authority, and applicable provincial fertiliser acts (e.g., Punjab fertiliser Act, Sindh fertiliser Ordinance)",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            92
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 28,
+    "package_requirements": 28,
+    "questions": 26,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "W3",
+    "overall": "conditionally_ready_amber_only_local_pilot",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [
+      "pgt2025:mitigation:w3:criterion:green:006"
+    ],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9C: PDF-reconstructed local-pilot package; not official/reportable."
+    ]
+  },
+  "restricted_pathways": [
+    "green"
+  ],
+  "restriction_notes": [
+    "green_blocked_incomplete_pepa_sentence_p91"
+  ],
+  "pathway_windows": {
+    "amber": {
+      "valid_until": "2030-12-31",
+      "source": "PGT 2025.pdf p.91"
+    }
+  },
+  "pgt9c": {
+    "phase": "9B",
+    "classifiable_local_pilot": true,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  }
+}

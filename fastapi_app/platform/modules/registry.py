@@ -299,6 +299,28 @@ MODULES: Dict[str, ModuleSpec] = {
             ("can_view",),
             ("corporate_heat_steam",),
         ),
+        ModuleSpec(
+            "pgt_taxonomy",
+            "Pakistan Green Taxonomy",
+            "Evidence collection for the Pakistan Green Taxonomy. Classification is not enabled.",
+            "planned",
+            ("financial_services",),
+            (),
+            (),
+            ("can_view", "can_edit_activities", "can_approve"),
+            (),
+        ),
+        ModuleSpec(
+            "financing_register",
+            "Financing register",
+            "Organisation-owned financing facilities independent of PCAF calculations. Not reportable.",
+            "planned",
+            ("financial_services",),
+            (),
+            (),
+            ("can_view", "can_edit_activities"),
+            (),
+        ),
     )
 }
 

@@ -9,7 +9,12 @@ from sqlalchemy.orm import Session
 from ..modules.registry import MODULES
 from ..schemas import IndustryOut, MethodCapability, ModuleCapability, WorkspaceCapabilities
 from ..tenancy.models import OrganizationIndustry, OrganizationModuleGrant, OrganizationProfile
-from .authorization import access_mode_for, module_is_granted
+from .authorization import (
+    access_mode_for,
+    financing_register_explicitly_entitled,
+    module_is_granted,
+    pgt_explicitly_entitled,
+)
 
 
 def workspace_capabilities(db: Session, organization_id: uuid.UUID) -> WorkspaceCapabilities:
@@ -31,7 +36,18 @@ def workspace_capabilities(db: Session, organization_id: uuid.UUID) -> Workspace
     granted = {row.module_code: bool(row.enabled) for row in grants}
     modules = []
     for spec in sorted(MODULES.values(), key=lambda item: item.code):
-        entitled = module_is_granted(db, organization_id, spec)
+        if spec.code == "pgt_taxonomy":
+            entitled = pgt_explicitly_entitled(db, organization_id)
+            callable_now = False
+            reporting_eligible = False
+        elif spec.code == "financing_register":
+            entitled = financing_register_explicitly_entitled(db, organization_id)
+            callable_now = False
+            reporting_eligible = False
+        else:
+            entitled = module_is_granted(db, organization_id, spec)
+            callable_now = entitled
+            reporting_eligible = bool(entitled and spec.reporting_eligible)
         modules.append(
             ModuleCapability(
                 code=spec.code,
@@ -51,8 +67,8 @@ def workspace_capabilities(db: Session, organization_id: uuid.UUID) -> Workspace
                 permissions=list(spec.permissions),
                 dependencies=list(spec.dependencies),
                 entitled=entitled,
-                callable=entitled,
-                reporting_eligible=bool(entitled and spec.reporting_eligible),
+                callable=callable_now,
+                reporting_eligible=reporting_eligible,
                 grant_present=bool(granted.get(spec.code)),
             )
         )

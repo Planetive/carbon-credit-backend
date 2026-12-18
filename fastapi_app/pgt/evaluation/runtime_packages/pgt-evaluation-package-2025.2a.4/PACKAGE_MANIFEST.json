@@ -1,0 +1,101 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.4",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "immutable": true,
+  "classification_enabled_default": false,
+  "files": {
+    "PGT_5B1_SHARED_DNSH_MSS.json": "38f15efb33860650fdb324b82c264da9f8982e9e9ab8ec2f0db65c33edeafd51",
+    "PGT_5B1_ACTIVITY_E1.json": "b40326f816ac61703ef4c6bbf4c3ec3ee1c85b2a12d937e9de323151715e602d",
+    "PGT_5B1_ACTIVITY_E2.json": "08273249fe789bf0272bcf05222c4d8e1fde5a0503c6b16edd7fa5fb0792fc9a",
+    "PGT_5B1_ACTIVITY_E4.json": "06db73c84668eae3f5a1bc22d0b8dac35d07e9ae55af6d99b22d460d3e04908e",
+    "PGT_5B1_ACTIVITY_M2.json": "7e4ecb2b66944ca3e04a7d148f73d20bd00762b32c0a69db9f2955634cc64a4d",
+    "PGT_5B1_ACTIVITY_W5.json": "b55a71541558d39378479dfbd16c7ce16a5fdbd21fbd2c7d2fecb279a648a08f",
+    "PGT_5B1_ACTIVITY_E10.json": "d62e543588da30c75b70b0d11f13cb7790ccce27d4d58920e9e338c9d33cd7d2",
+    "PGT_5B1_ACTIVITY_E11.json": "bd217e0acd6b2aa4415f06a965181bdcb86c26606f8652843a2019762183ab29",
+    "PGT_5B1_ACTIVITY_E12.json": "caf9a3f0b8312cfb869d8df179b151a653555e7e1b23fab37dfbe00d9ea64d79",
+    "PGT_5B1_ACTIVITY_T2.json": "6886d6ef9bc9132f727ff533c20b76d482f2fe56ec9a8736388190b47cd9bff9",
+    "PGT_5B1_ACTIVITY_T8.json": "e8db7d8034002e343c09065f8acacae75a3c87412aa9da58d3c08ea5cba9cb5d",
+    "PGT_5B1_ACTIVITY_M7.json": "15c03a64c53705dada3e106b65ef7444b9979d8012e3b6ecf104e106503d730e",
+    "PGT_5B1_ACTIVITY_W2.json": "5b455d938579de73104a806f5ed965936a18f38792a3b823d771a00b5afd5e9d",
+    "PGT_5B1_ACTIVITY_B2.json": "f6e4469fbcfe240a15e0b4eac4ef15d7cbaa6bcd4fd0270478780970b278b90d",
+    "PGT_5B1_ACTIVITY_B3.json": "de967288dab2b5cc1547f4a337a878b9cd8de7e92f7551e965db33e992c6125f",
+    "PGT_5B1_ACTIVITY_E8.json": "e6979be79d42204865e8975d266e8a1b6941d322fdcb56915b3a2cbca7d9308b",
+    "PGT_5B1_ACTIVITY_W3.json": "7c337b133a825eb41ff4295ac297e775aed60b7004ab6382e6b80c16958d8bc3",
+    "PGT_5B1_ACTIVITY_W4.json": "92a79c441e51dc33de9c774664785f3b5a49776d17af28a484b57c4812c18392",
+    "PGT_5B1_ACTIVITY_B1.json": "3662e4e0381a51ee875c473233c48324b5ed21230a13fe9546688141dd25eb29",
+    "PGT_5B1_ACTIVITY_E5.json": "dab331684f193ef6696fb11de313e9b232f7c263d1b13e5a55cfabed0a7cd086",
+    "PGT_5B1_ACTIVITY_T1.json": "2ff96af6baa960ef4059a4334386adadfdff53ef9f6d7f4642989e05b1d657c9",
+    "PGT_5B1_ACTIVITY_M6.json": "3103cdf2e1284fa56e41570ee9279491a96aa5128f8ddc5e77016f137dfc077b",
+    "PGT_5B1_ACTIVITY_M8.json": "7f5b4298c8e7b94114f708a22a97f3d719ec1777680b75789f4eb3cee99abcf1"
+  },
+  "activity_codes": [
+    "E1",
+    "E2",
+    "E4",
+    "M2",
+    "W5",
+    "E10",
+    "E11",
+    "E12",
+    "T2",
+    "T8",
+    "M7",
+    "W2",
+    "B2",
+    "B3",
+    "E8",
+    "W3",
+    "W4",
+    "B1",
+    "E5",
+    "T1",
+    "M6",
+    "M8"
+  ],
+  "classifiable_local_pilot": [
+    "E1",
+    "E2",
+    "E4",
+    "E10",
+    "E11",
+    "E12",
+    "T2",
+    "T8",
+    "M7",
+    "W2",
+    "B2",
+    "B3",
+    "E8",
+    "W3",
+    "W4",
+    "B1",
+    "E5",
+    "T1",
+    "M6",
+    "M8"
+  ],
+  "retained_incomplete": [
+    "M2",
+    "W5"
+  ],
+  "restricted_pathways": {
+    "W3": [
+      "green"
+    ],
+    "W4": [
+      "amber_flaring"
+    ],
+    "M7": [
+      "m9_heat_pump_modular_ac"
+    ],
+    "E8": [
+      "option_1b_grid_average"
+    ]
+  },
+  "shared_framework": "PGT_5B1_SHARED_DNSH_MSS.json",
+  "supersedes": "pgt-evaluation-package-2025.2a.3",
+  "phase": "PGT.9C",
+  "pdf_crosscheck": "PGT 2025.pdf",
+  "pdf_reconstruction": true
+}

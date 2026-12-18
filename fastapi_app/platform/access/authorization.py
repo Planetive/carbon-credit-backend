@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import uuid
 from typing import Any, Dict, Iterable, Optional
 
@@ -126,6 +127,24 @@ def _grant_enabled(db: Session, organization_id: uuid.UUID, module_code: str) ->
     return row is not None
 
 
+def pgt_explicitly_entitled(db: Session, organization_id: uuid.UUID) -> bool:
+    """Same conditions as the PGT route check. Other planned modules stay unentitled."""
+    if os.environ.get("PGT_TAXONOMY_ENABLED") != "1":
+        return False
+    if access_mode_for(db, organization_id) != "enforced":
+        return False
+    return _grant_enabled(db, organization_id, "pgt_taxonomy")
+
+
+def financing_register_explicitly_entitled(db: Session, organization_id: uuid.UUID) -> bool:
+    """Explicit grant only. Module stays planned and non-reportable; module_is_granted stays false."""
+    if os.environ.get("FINANCING_REGISTER_ENABLED") != "1":
+        return False
+    if access_mode_for(db, organization_id) != "enforced":
+        return False
+    return _grant_enabled(db, organization_id, "financing_register")
+
+
 def module_is_granted(
     db: Session,
     organization_id: uuid.UUID,
@@ -148,6 +167,98 @@ def module_is_granted(
     return _grant_enabled(db, organization_id, module.code)
 
 
+def _require_pgt_taxonomy_access(
+    db: Session,
+    ctx: OrgContext,
+    module: ModuleSpec,
+    action: str,
+) -> ModuleSpec:
+    """Explicit grant only. Legacy mode is never a grant, and the module stays off unless enabled."""
+    if os.environ.get("PGT_TAXONOMY_ENABLED") != "1":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Module pgt_taxonomy is not available",
+        )
+    if access_mode_for(db, ctx.organization_id) != "enforced":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Organization is not entitled to pgt_taxonomy",
+        )
+    if not role_allows(ctx.role, _action_permissions(db, ctx), action):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This membership cannot perform that action",
+        )
+    if not _grant_enabled(db, ctx.organization_id, module.code):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Organization is not entitled to pgt_taxonomy",
+        )
+    return module
+
+
+def require_financing_register_access(
+    db: Session,
+    ctx: OrgContext,
+    *,
+    action: str = "view",
+) -> ModuleSpec:
+    """The register is available only in enforced mode with the feature flag.
+
+    Write requires a register grant; read also allows PGT or PCAF financed.
+    """
+    module = get_module("financing_register")
+    if module is None or os.environ.get("FINANCING_REGISTER_ENABLED") != "1":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Module financing_register is not available",
+        )
+    if access_mode_for(db, ctx.organization_id) != "enforced":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Organization is not entitled to financing_register",
+        )
+    require_action(db, ctx, action)
+    if financing_register_explicitly_entitled(db, ctx.organization_id):
+        return module
+    if action == "view" and (
+        financing_register_can_read_pgt_links(db, ctx) or financing_register_can_read_pcaf_links(db, ctx)
+    ):
+        return module
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail="Organization is not entitled to financing_register",
+    )
+
+
+def financing_register_can_read_pcaf_links(db: Session, ctx: OrgContext) -> bool:
+    pcaf = get_module("pcaf_financed")
+    return pcaf is not None and module_is_granted(db, ctx.organization_id, pcaf)
+
+
+def financing_register_can_read_pgt_links(db: Session, ctx: OrgContext) -> bool:
+    return pgt_explicitly_entitled(db, ctx.organization_id)
+
+
+def require_financing_identity_access(db: Session, ctx: OrgContext) -> None:
+    """Reusing a PCAF key must not probe identities unavailable to the caller."""
+    require_action(db, ctx, "view")
+    if not (
+        financing_register_can_read_pcaf_links(db, ctx) or financing_register_can_read_pgt_links(db, ctx)
+    ):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Financing identity access is required")
+
+
+def can_access_financing_register(db: Session, ctx: OrgContext, action: str) -> bool:
+    try:
+        require_financing_register_access(db, ctx, action=action)
+    except HTTPException as exc:
+        if exc.status_code != status.HTTP_403_FORBIDDEN:
+            raise
+        return False
+    return True
+
+
 def require_module_access(
     db: Session,
     ctx: OrgContext,
@@ -156,6 +267,10 @@ def require_module_access(
     action: str = "view",
 ) -> ModuleSpec:
     module = get_module(module_code)
+    if module is not None and module.code == "pgt_taxonomy":
+        return _require_pgt_taxonomy_access(db, ctx, module, action)
+    if module is not None and module.code == "financing_register":
+        return require_financing_register_access(db, ctx, action=action)
     if module is None or module.status in ("planned", "deferred"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

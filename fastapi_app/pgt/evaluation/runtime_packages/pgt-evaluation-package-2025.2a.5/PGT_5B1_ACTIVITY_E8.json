@@ -1,0 +1,1347 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "activity_code": "E8",
+  "activity_id": "pgt2025:mitigation:e8",
+  "title": "Transmission and distribution of electricity",
+  "sector": "Energy",
+  "pathway": "climate_change_mitigation",
+  "pages": [
+    74,
+    75,
+    76
+  ],
+  "description": "Same as above",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+  "eligibility": {
+    "activity_card_present": true,
+    "description_status": "specified",
+    "notes": "Eligibility follows the printed activity card; red/exclusion criteria remain in-package."
+  },
+  "branches": {
+    "green": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:001",
+            "pgt2025:mitigation:e8:criterion:green:002"
+          ],
+          "text": "The activity is eligible if it meets one of the following criteria: Transmission and distribution infrastructure or equipment that is in an electrical system that meets at least one of the following criteria.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            74
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "structural_one_of_parent_joined"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:002"
+          ],
+          "text": "Transmission and distribution infrastructure or equipment that is in an electrical system that meets at least one of the following criteria.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            74
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt10a1_structural": "introductory_transmission_criteria_statement"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:003"
+          ],
+          "text": "Option 1: All electricity transmission and distribution infrastructure and equipment in systems that are on a full decarbonization trajectory are eligible except for infrastructure that is dedicated to creating a direct connection or expanding an existing direct connection between an energy generation plant whose emissions exceed 100 gCO2e/kWh, measured to a substation or grid.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            74
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "option1_heading_decarbonisation_path"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:004"
+          ],
+          "text": "A system is considered to be on a full decarbonisation path if any of the following conditions are met.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "any",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": true,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "option1_conditions_intro"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:005",
+            "pgt2025:mitigation:e8:criterion:green:006"
+          ],
+          "text": "More than 67 percent of the connected generation capacity (new systems) from 2021, providing energy into the grid, is below the generation threshold of 100 gCO2e/kWh (renewable energy), according to the product carbon footprint, over a 5-year average period.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "measurement_profile": {
+            "metric": "connected_generation_capacity_share_below_100_gco2e_kwh",
+            "operator": ">",
+            "value": "67",
+            "unit": "percent",
+            "averaging_period": "5_year",
+            "scope": "new_systems_from_2021_providing_energy_into_grid",
+            "generation_threshold": "100 gCO2e/kWh product carbon footprint",
+            "source": "PGT 2025.pdf p.74"
+          },
+          "pgt10a1_promoted": true,
+          "local_mandatory_numeric": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:006"
+          ],
+          "text": "providing energy into the grid, is below the generation threshold of 100 gCO2e/kWh (renewable energy), according to the product carbon footprint, over a 5-year average period.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:e8:criterion:green:005",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_of_67pct_capacity"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:007",
+            "pgt2025:mitigation:e8:criterion:green:008"
+          ],
+          "text": "The average emissions factor of the system grid is below the threshold value for the average for the last 5 years.",
+          "role": "substantial_contribution",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": true,
+          "discrepancy_ids": [
+            "PGT-DISC-9C-E8-GRID-AVERAGE-THRESHOLD"
+          ],
+          "evaluation_mode": "blocked",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "interpretation_note": "PDF Option 1(b) states the average emissions factor must be below 'the threshold value for the average for the last 5 years' without printing the numeric threshold. Branch blocked pending issuer clarification.",
+          "pgt9c_block": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:008",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:008"
+          ],
+          "text": "average for the last 5 years.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:e8:criterion:green:007",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_of_incomplete_grid_average"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:009",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:009"
+          ],
+          "text": "Option 2: Transmission and distribution infrastructure that supports expansion and consolidation of microgrids in non-interconnected areas is eligible. (Micro and mini grids are part of the scope.)",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "pgt10a1_promoted": true,
+          "pgt10a1_complete_alternative": "microgrid_expansion_consolidation"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:010",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:010"
+          ],
+          "text": "In addition, the following activities related to grid modernization and efficiency improvements in the transmission and distribution network are directly eligible, regardless of whether the system is on a path to full decarbonization (exhaustive list of potential eligible investments).",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "modernisation_list_intro"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:011",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:011",
+            "pgt2025:mitigation:e8:criterion:green:012"
+          ],
+          "text": "Projects associated with measures to strengthen the electricity grid and improve the quality by reducing losses",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "fragment_grid_strengthening"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:012",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:012"
+          ],
+          "text": "quality by reducing losses",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:e8:criterion:green:011",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_losses"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:013",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:013"
+          ],
+          "text": "Construction and operation of the direct connection, or expansion of the existing direct",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "pgt10a1_promoted": true,
+          "pgt10a1_complete_alternative": "direct_connection_low_carbon_generation"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:014",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:014"
+          ],
+          "text": "connection, of low-carbon electricity generation below the 100 gCO2e/kWh threshold measured on a life cycle basis to a substation or grid",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_low_carbon_connection"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:015",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:015"
+          ],
+          "text": "Construction and operation of electric vehicle charging stations and support of electrical",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "pgt10a1_promoted": true,
+          "pgt10a1_complete_alternative": "ev_charging_and_transport_electrification"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:016",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:016"
+          ],
+          "text": "infrastructure for electrification of transport (subject to the Taxonomy eligibility in the transport sector)",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_ev_infra"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:017",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:017"
+          ],
+          "text": "Construction, installation, and operation of equipment and infrastructure where the primary",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "pgt10a1_promoted": true,
+          "pgt10a1_complete_alternative": "equipment_increasing_renewable_use"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:018",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:018"
+          ],
+          "text": "objective is an increase in generation or use of renewable electricity",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_re_increase"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:019",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:019",
+            "pgt2025:mitigation:e8:criterion:green:020",
+            "pgt2025:mitigation:e8:criterion:green:021"
+          ],
+          "text": "Installation of equipment to increase control and monitoring of the electrical system and enable development and integration of renewable energy sources, including: » Sensors and measurement tools (including weather sensors to forecast renewable",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "fragment_control_monitoring_header"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:020",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:020"
+          ],
+          "text": "enable development and integration of renewable energy sources, including:",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:e8:criterion:green:019",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_re_integration"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:021",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:021"
+          ],
+          "text": "» Sensors and measurement tools (including weather sensors to forecast renewable",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "pgt10a1_promoted": true,
+          "pgt10a1_complete_alternative": "sensors_and_measurement_for_re_forecast"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:022",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:022",
+            "pgt2025:mitigation:e8:criterion:green:023"
+          ],
+          "text": "production) » Communication and control (including advanced software and control rooms, substation or feeder automation, and voltage control capabilities to accommodate more decentralised renewable feeds)",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "joined_continuation",
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_automation"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:023",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:023"
+          ],
+          "text": "substation or feeder automation, and voltage control capabilities to accommodate more decentralised renewable feeds)",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": "absorbed_continuation",
+          "absorbed_into": "pgt2025:mitigation:e8:criterion:green:022",
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_voltage_control"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:024",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:024"
+          ],
+          "text": "Installation of equipment such as devices and smart metering systems that allow",
+          "role": "substantial_contribution",
+          "obligation": "illustrative",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "pgt10a1_promoted": true,
+          "pgt10a1_complete_alternative": "smart_metering_remote_consumption"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:025",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:025"
+          ],
+          "text": "information to be brought to users so that they can act remotely on consumption, including customer data centres.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "absorbed_fragment_smart_metering"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:green:026",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:green:026"
+          ],
+          "text": "Construction and installation of equipment that allows exchange of electricity, specifically renewable, between users. Interconnects between transmission systems are eligible, as long as one of the systems is eligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true,
+          "pgt10a1_promoted": true,
+          "pgt10a1_complete_alternative": "exchange_of_renewable_electricity"
+        }
+      ],
+      "logic": "any",
+      "logic_note": "printed_one_of_decarbonisation_microgrid_or_modernisation;option_1b_grid_average_blocked"
+    },
+    "amber": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:amber:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:amber:001"
+          ],
+          "text": "Projects that support the Indicative Generation Capacity Expansion Plan 2024-2034 to reduce carbon emissions from power generation to 209 g-CO2/kWh by fiscal 2034",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:amber:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:amber:002"
+          ],
+          "text": "Projects aligned with the National Electricity Policy and National Electricity Plan has set a target of 60 percent of renewable energy by 2030",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "red": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:red:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:red:001"
+          ],
+          "text": "Transmission and distribution infrastructure dedicated to connecting fossil fuel plants to the grid is ineligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:red:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:red:002"
+          ],
+          "text": "Infrastructure dedicated to creating a direct connection or expanding an existing direct connection between a substation or grid and an energy production plant that in its life cycle generates GHG of more than 100 gCO2e/kWh is ineligible.",
+          "role": "substantial_contribution",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            75
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "provisionally_automatically_evaluable",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          }
+        }
+      ]
+    },
+    "specific_dnsh": {
+      "requirements": [
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:specific_dnsh:001",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:specific_dnsh:001"
+          ],
+          "text": "Protection of healthy ecosystems and biodiversity",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            76
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "heading_ecosystems"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:specific_dnsh:002",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:specific_dnsh:002"
+          ],
+          "text": "Avoid potential harm of underground power lines to marine and terrestrial ecosystems (proven by an environmental impact study). Avoid routes with significant associated environmental harms. Projects involving transmission of electrical energy through transmission lines exceeding 11 kilovolts, and large-scale power transmission projects must have an Initial Environmental Examination or a more detailed Environmental Impact Assessment before commencement (PEPA).",
+          "role": "specific_dnsh",
+          "obligation": "mandatory",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            76
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": {
+            "flag": "transmission_lines_exceeding_11_kv_or_large_scale",
+            "when_true": "iee_or_eia_required_before_commencement_pepa",
+            "source": "PGT 2025.pdf p.75"
+          },
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:specific_dnsh:003",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:specific_dnsh:003"
+          ],
+          "text": "Conduct field trips in the project area where data are collected to detail aspects concerning flora, fauna, and fragile ecosystems of the site and ensure a risk mitigation plan.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            76
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:specific_dnsh:004",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:specific_dnsh:004"
+          ],
+          "text": "Pollution prevention and control",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            74
+          ],
+          "counts_as_question": false,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "structural_parent_or_fragment",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_structural": "heading_pollution"
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:specific_dnsh:005",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:specific_dnsh:005"
+          ],
+          "text": "Comply with applicable rules and regulations to limit the impact of electromagnetic radiation on human health, particularly those established by the International Commission on Non-Ionizing Radiation Protection, in the case of high-voltage overhead lines.",
+          "role": "specific_dnsh",
+          "obligation": "not_specified",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            76
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:specific_dnsh:006",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:specific_dnsh:006"
+          ],
+          "text": "Avoid using equipment, such as transformers or generators, that contain electrical fluid based on polychlorinated biphenyls.",
+          "role": "specific_dnsh",
+          "obligation": "illustrative",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            76
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        },
+        {
+          "requirement_id": "pgt2025:mitigation:e8:criterion:specific_dnsh:007",
+          "historical_requirement_ids": [
+            "pgt2025:mitigation:e8:criterion:specific_dnsh:007"
+          ],
+          "text": "Eliminate or reduce the use of SF6 (sulphur hexafluoride) gas in high-voltage switchgear and transition to \"SF6-free\" alternatives, such as Air Insulated Switchgear, Hybrid Switchgear by integrating air-insulated and gas-insulated components into one system, changing the insulation medium.",
+          "role": "specific_dnsh",
+          "obligation": "illustrative",
+          "logic": "not_specified",
+          "applies_when": null,
+          "pages": [
+            76
+          ],
+          "counts_as_question": true,
+          "blocked": false,
+          "discrepancy_ids": [],
+          "evaluation_mode": "manual_judgement",
+          "alternative_pathways": false,
+          "conditional_applicability": false,
+          "fragment_reconstruction": null,
+          "absorbed_into": null,
+          "pilot_id": null,
+          "evidence_requirements": {
+            "document_upload_alone_does_not_satisfy": true,
+            "document_review_alone_does_not_satisfy": true,
+            "measurement_context_required": false
+          },
+          "lineage": {
+            "preserves_historical_requirement_id": true,
+            "automatic_response_carryforward": false
+          },
+          "pgt9c_promoted": true
+        }
+      ]
+    },
+    "other": {
+      "requirements": []
+    }
+  },
+  "counts": {
+    "raw_requirements": 37,
+    "package_requirements": 37,
+    "questions": 30,
+    "blocked": 0
+  },
+  "readiness": {
+    "activity_code": "E8",
+    "overall": "conditionally_ready_for_offline_manual_package_review",
+    "classification_enabled": false,
+    "executable": false,
+    "branches": {
+      "eligibility_and_green": "offline_manual_ready_not_classifying",
+      "amber": "offline_manual_ready_not_classifying",
+      "red_or_exclusion": "offline_manual_ready_not_classifying",
+      "specific_dnsh": "offline_manual_ready_not_classifying",
+      "generic_dnsh": "shared_framework_verified_reusable",
+      "entity_level_mss": "shared_framework_verified_reusable"
+    },
+    "blocked_mandatory_requirement_ids": [
+      "pgt2025:mitigation:e8:criterion:green:007"
+    ],
+    "incomplete_mandatory_requirement_ids": [],
+    "allowlisted_numeric_pilots": [],
+    "notes": [
+      "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+      "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+      "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies.",
+      "PGT.9C: PDF-reconstructed local-pilot package; not official/reportable.",
+      "PGT.10A.1: structural/example false-positive demotion; not official/reportable."
+    ]
+  },
+  "pgt9c": {
+    "phase": "9B",
+    "classifiable_local_pilot": true,
+    "pdf_source": "PGT 2025.pdf",
+    "pdf_reconstruction": true
+  },
+  "pgt10a1": {
+    "phase": "PGT.10A.1",
+    "false_positive_structural_demotion": true,
+    "pdf_source": "PGT 2025.pdf"
+  }
+}

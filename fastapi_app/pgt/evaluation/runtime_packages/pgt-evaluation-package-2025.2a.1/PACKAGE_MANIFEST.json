@@ -1,0 +1,23 @@
+{
+  "package_version": "pgt-evaluation-package-2025.2a.1",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "immutable": true,
+  "classification_enabled_default": false,
+  "files": {
+    "PGT_5B1_SHARED_DNSH_MSS.json": "38f15efb33860650fdb324b82c264da9f8982e9e9ab8ec2f0db65c33edeafd51",
+    "PGT_5B1_ACTIVITY_E1.json": "1694bbe385a81dd08222f0b2b421200bb0232a1e9375c27d9f29990a32a9e973",
+    "PGT_5B1_ACTIVITY_E2.json": "53e1b955ec6ccc3562df4e2863cb881970c5fdffac3678bb186fc8012bac0e40",
+    "PGT_5B1_ACTIVITY_E4.json": "f2d295b5a08a81b6f026c31789e4c4fd92ef508b982bb43450c20bc4a89b9a45",
+    "PGT_5B1_ACTIVITY_M2.json": "dc8848f644239869ce62bec07c31277f9fb067c81675654bc6b68188826b23ff",
+    "PGT_5B1_ACTIVITY_W5.json": "776ce7720b90a2cc6b86b817ab22a7567a9568c0e1e35479b70c90e68478eeec"
+  },
+  "activity_codes": [
+    "E1",
+    "E2",
+    "E4",
+    "M2",
+    "W5"
+  ],
+  "shared_framework": "PGT_5B1_SHARED_DNSH_MSS.json"
+}
