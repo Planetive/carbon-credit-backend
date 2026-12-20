@@ -939,7 +939,7 @@ def _public_proposal(row: PgtClassificationProposal, *, approval: Optional[PgtCl
         "official": False,
         "local_pilot": True,
         "not_reportable": True,
-        "label": "Local Pilot — Not Reportable",
+        "label": "Pakistan Green Taxonomy",
     }
     if approval is not None:
         body["approval"] = {

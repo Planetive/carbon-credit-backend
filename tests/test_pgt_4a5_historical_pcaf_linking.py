@@ -253,12 +253,12 @@ def test_excel_money_preserves_high_precision_as_text():
 
     payload = build_portfolio_xlsx(
         {
-            "label": "Local Pilot — Not Reportable",
+            "label": "Pakistan Green Taxonomy",
             "reportable": False,
             "official": False,
             "generated_at": "2026-01-01T00:00:00Z",
             "reporting_boundary": "test",
-            "disclaimer": "Local Pilot — Not Reportable",
+            "disclaimer": "",
             "filters": {
                 "reporting_year": 2025,
                 "currency": "PKR",

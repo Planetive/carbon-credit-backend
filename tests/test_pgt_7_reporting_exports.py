@@ -52,7 +52,7 @@ def test_portfolio_report_and_exports_match_overview(env):
     params = {"reporting_year": 2025, "currency": "PKR", "amount_basis": "outstanding_financing"}
     overview = client.get(f"{PGT}/portfolio/overview", params=params).json()
     report = client.get(f"{PGT}/portfolio/report", params=params).json()
-    assert report["label"] == "Local Pilot — Not Reportable"
+    assert report["label"] == "Pakistan Green Taxonomy"
     assert report["reportable"] is False
     assert report["official"] is False
     assert report["financing"]["total"] == overview["financing"]["total"]
@@ -81,7 +81,7 @@ def test_assessment_report_export_tenant_isolation(env):
     report = client.get(f"{PGT}/assessments/{assessment.id}/report")
     assert report.status_code == 200
     body = report.json()
-    assert body["label"] == "Local Pilot — Not Reportable"
+    assert body["label"] == "Pakistan Green Taxonomy"
     assert body["borrower_and_financing"]["assessment_id"] == str(assessment.id)
 
     pdf = client.get(f"{PGT}/assessments/{assessment.id}/report/export", params={"format": "pdf"})

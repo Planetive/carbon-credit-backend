@@ -348,7 +348,7 @@ def test_evaluate_e1_success_path(taxonomy_on, monkeypatch):
     assert result["reportable"] is False
     assert result["official"] is False
     assert result["local_pilot"] is True
-    assert result["label"] == "Local Pilot — Not Reportable"
+    assert result["label"] == "Pakistan Green Taxonomy"
     assert result["proposed_outcome"] == "green_aligned"
     assert result["status"] == "draft_proposal"
     assert result["package_version"]

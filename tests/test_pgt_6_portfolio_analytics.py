@@ -249,7 +249,7 @@ def test_portfolio_aggregates_multi_facility_multi_activity_without_double_count
     )
     assert result.status_code == 200, result.text
     body = result.json()
-    assert body["label"] == "Local Pilot — Not Reportable"
+    assert body["label"] == "Pakistan Green Taxonomy"
     assert body["reportable"] is False
     assert body["official"] is False
     assert body["financing"]["total"] == "1500.00"

@@ -8,7 +8,7 @@ Sources reviewed for boundary (not copied as templates):
 
 Circular 06 directs banks/DFIs to use PGT as a reference for green-banking policies.
 It does not prescribe an official alignment-ratio reporting template. This module
-therefore emits internal Local Pilot — Not Reportable reports only.
+therefore emits internal assessment reports only.
 """
 
 from __future__ import annotations
@@ -41,13 +41,8 @@ from .models import (
 )
 
 
-LABEL = "Local Pilot — Not Reportable"
-BOUNDARY = (
-    "Internal Rethink Carbon local-pilot reporting boundary. "
-    "Not an official SBP Green Taxonomy disclosure. "
-    "Not a regulatory alignment ratio. "
-    "Pilot approvals are never official classifications."
-)
+LABEL = "Pakistan Green Taxonomy"
+BOUNDARY = ""
 
 
 def _now() -> str:
@@ -425,7 +420,6 @@ def assessment_report(
         "progress": progress,
         "outstanding_requirements": outstanding_requirements,
         "methodology_limitations": [
-            "Classification outcomes are local-pilot only and not reportable.",
             "Unsupported catalogue activities outside the classification allowlist cannot receive positive alignment.",
             "Quantitative measurement context is required where activity cards specify intensity thresholds.",
             "Evidence expiry, rejection, or supersession can invalidate current positive applicability without an assessment edit.",
@@ -460,10 +454,7 @@ def assessment_report(
             ),
         },
         "proposed_classification_and_approvals": history_items,
-        "disclaimer": (
-            "LOCAL PILOT — NOT REPORTABLE. Do not present these results as official SBP "
-            "Green Taxonomy classifications or regulatory alignment ratios."
-        ),
+        "disclaimer": "",
     }
 
 
@@ -537,10 +528,7 @@ def portfolio_report(
         "assessment_identifiers": [
             row["assessment_id"] for row in overview.get("assessment_drilldown") or []
         ],
-        "disclaimer": (
-            "LOCAL PILOT — NOT REPORTABLE. Portfolio classification buckets are internal "
-            "analytics only and must not be described as regulatory alignment ratios."
-        ),
+        "disclaimer": "",
         "overview_echo": {
             "financing_total": overview["financing"]["total"],
             "approved_green": overview["classification_local_pilot"].get("approved_green"),

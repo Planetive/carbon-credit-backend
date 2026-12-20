@@ -838,7 +838,7 @@ def portfolio_overview(
         "local_pilot": True,
         "reportable": False,
         "official": False,
-        "label": "Local Pilot — Not Reportable",
+        "label": "Pakistan Green Taxonomy",
         "methodology_ref": "docs/pgt/PGT_6_PORTFOLIO_METHODOLOGY.md",
         "integrity_ref": "docs/pgt/PGT_6_1_PORTFOLIO_INTEGRITY.md",
         "filters": {
@@ -893,7 +893,7 @@ def portfolio_overview(
             "by_status": dict(workflow),
         },
         "classification_local_pilot": {
-            "label": "Local Pilot — Not Reportable",
+            "label": "Pakistan Green Taxonomy",
             "approved_green": _money(class_buckets["approved_green"]) if classification_on_outstanding else None,
             "approved_amber": _money(class_buckets["approved_amber"]) if classification_on_outstanding else None,
             "not_aligned": _money(class_buckets["not_aligned"]) if classification_on_outstanding else None,
@@ -913,7 +913,7 @@ def portfolio_overview(
             "note": (
                 None
                 if classification_on_outstanding
-                else "Classification-derived pilot totals require amount_basis=outstanding_financing"
+                else "Classification totals require amount_basis=outstanding_financing"
             ),
         },
         "sector_breakdown": [

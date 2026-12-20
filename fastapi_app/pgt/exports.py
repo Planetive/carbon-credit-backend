@@ -1,4 +1,4 @@
-"""PGT.7 PDF and Excel exports — Local Pilot — Not Reportable."""
+"""PGT.7 PDF and Excel exports."""
 
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ def _rows_to_sheet(ws, title: str, headers: List[str], rows: Iterable[Iterable[A
     money_cols = money_cols or set()
     ws["A1"] = title
     ws["A1"].font = TITLE_FONT
-    ws["A2"] = "Local Pilot — Not Reportable"
+    ws["A2"] = "Pakistan Green Taxonomy"
     ws["A2"].font = Font(name="Calibri", bold=True, color="C2410C")
     for idx, header in enumerate(headers, start=1):
         cell = ws.cell(row=4, column=idx, value=header)
@@ -269,7 +269,7 @@ def build_assessment_xlsx(report: Dict[str, Any]) -> bytes:
     history = wb.create_sheet("Classification")
     _rows_to_sheet(
         history,
-        "Proposed classification and approval history — Local Pilot — Not Reportable",
+        "Proposed classification and approval history",
         ["Proposal ID", "Activity", "Status", "Outcome", "Engine", "Package", "Reportable", "Official"],
         [
             (
@@ -423,7 +423,7 @@ def build_portfolio_xlsx(report: Dict[str, Any]) -> bytes:
     classification = wb.create_sheet("Classification")
     _rows_to_sheet(
         classification,
-        "Local-pilot classification breakdown — Not Reportable",
+        "Classification breakdown",
         ["Bucket", "Amount"],
         [
             (key, pilot.get(key))
@@ -583,7 +583,7 @@ def _footer(canvas, doc):
     canvas.line(18 * mm, 14 * mm, A4[0] - 18 * mm, 14 * mm)
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(BRAND_MUTED)
-    canvas.drawString(18 * mm, 8 * mm, "Rethink Carbon · Local Pilot — Not Reportable")
+    canvas.drawString(18 * mm, 8 * mm, "Rethink Carbon")
     canvas.drawRightString(A4[0] - 18 * mm, 8 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -597,7 +597,7 @@ def _build_pdf(story_builder) -> bytes:
         rightMargin=18 * mm,
         topMargin=16 * mm,
         bottomMargin=18 * mm,
-        title="PGT Local Pilot Report",
+        title="PGT Report",
         author="Rethink Carbon",
     )
     styles = _pdf_styles()
@@ -627,7 +627,7 @@ def build_assessment_pdf(report: Dict[str, Any]) -> bytes:
     def build(styles):
         story = [
             Paragraph("Rethink Carbon", styles["BrandTitle"]),
-            Paragraph("Individual assessment report · Local Pilot — Not Reportable", styles["PilotBanner"]),
+            Paragraph("Individual assessment report", styles["PilotBanner"]),
             Paragraph(report.get("reporting_boundary") or "", styles["BodyMuted"]),
             Paragraph("Borrower and financing", styles["SectionHead"]),
             _table(
@@ -805,7 +805,7 @@ def build_portfolio_pdf(report: Dict[str, Any]) -> bytes:
     def build(styles):
         story = [
             Paragraph("Rethink Carbon", styles["BrandTitle"]),
-            Paragraph("Portfolio report · Local Pilot — Not Reportable", styles["PilotBanner"]),
+            Paragraph("Portfolio report", styles["PilotBanner"]),
             Paragraph(report.get("reporting_boundary") or "", styles["BodyMuted"]),
             Paragraph("Reporting perimeter", styles["SectionHead"]),
             _table(

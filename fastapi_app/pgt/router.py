@@ -306,7 +306,7 @@ def export_portfolio_report(
     ctx: OrgContext = Depends(_view),
     db: Session = Depends(get_db),
 ):
-    """Export portfolio report as PDF or Excel. Local Pilot — Not Reportable."""
+    """Export portfolio report as PDF or Excel."""
     report = reporting.portfolio_report(
         db,
         ctx.organization_id,
@@ -321,11 +321,11 @@ def export_portfolio_report(
     if format == "xlsx":
         payload = exports.build_portfolio_xlsx(report)
         media = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        filename = f"pgt-portfolio-{reporting_year}-{currency.upper()}-local-pilot.xlsx"
+        filename = f"pgt-portfolio-{reporting_year}-{currency.upper()}.xlsx"
     else:
         payload = exports.build_portfolio_pdf(report)
         media = "application/pdf"
-        filename = f"pgt-portfolio-{reporting_year}-{currency.upper()}-local-pilot.pdf"
+        filename = f"pgt-portfolio-{reporting_year}-{currency.upper()}.pdf"
     return Response(
         content=payload,
         media_type=media,
@@ -339,7 +339,7 @@ def read_assessment_report(
     ctx: OrgContext = Depends(_view),
     db: Session = Depends(get_db),
 ):
-    """Individual assessment report payload. Local Pilot — Not Reportable."""
+    """Individual assessment report payload."""
     return reporting.assessment_report(db, ctx.organization_id, assessment_id)
 
 
@@ -355,11 +355,11 @@ def export_assessment_report(
     if format == "xlsx":
         payload = exports.build_assessment_xlsx(report)
         media = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        filename = f"pgt-assessment-{assessment_id}-local-pilot.xlsx"
+        filename = f"pgt-assessment-{assessment_id}.xlsx"
     else:
         payload = exports.build_assessment_pdf(report)
         media = "application/pdf"
-        filename = f"pgt-assessment-{assessment_id}-local-pilot.pdf"
+        filename = f"pgt-assessment-{assessment_id}.pdf"
     return Response(
         content=payload,
         media_type=media,
