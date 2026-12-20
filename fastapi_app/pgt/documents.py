@@ -9,6 +9,7 @@ import tempfile
 import uuid
 from datetime import date, datetime, timezone
 from typing import BinaryIO
+from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
 from sqlalchemy import func, text
@@ -26,9 +27,14 @@ from .models import PgtAuditEvent
 
 log = logging.getLogger(__name__)
 
+# Pakistan Green Taxonomy evidence dates follow the Asia/Karachi business calendar.
+PGT_BUSINESS_TIMEZONE_NAME = "Asia/Karachi"
+PGT_BUSINESS_TIMEZONE = ZoneInfo(PGT_BUSINESS_TIMEZONE_NAME)
+
 
 def _today() -> date:
-    return datetime.now(timezone.utc).date()
+    """Return the PGT business calendar date, independent of the host timezone."""
+    return datetime.now(timezone.utc).astimezone(PGT_BUSINESS_TIMEZONE).date()
 
 
 def validity(row, today):

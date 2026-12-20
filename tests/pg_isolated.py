@@ -36,6 +36,8 @@ PORTABLE_PG_URL = (
 )
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 MIGRATION_0017 = BACKEND_ROOT / "db" / "migrations" / "0017_financed_emissions_reporting_year.sql"
+MIGRATION_0043 = BACKEND_ROOT / "db" / "migrations" / "0043_pcaf_financing_snapshot_binding.sql"
+MIGRATION_0044 = BACKEND_ROOT / "db" / "migrations" / "0044_exposure_facility_reconciliation.sql"
 MIGRATION_0018 = BACKEND_ROOT / "db" / "migrations" / "0018_emission_factor_library.sql"
 MIGRATION_0019 = BACKEND_ROOT / "db" / "migrations" / "0019_uop_overlap_reviews.sql"
 MIGRATION_0020 = BACKEND_ROOT / "db" / "migrations" / "0020_ssp_structures.sql"
@@ -340,6 +342,7 @@ def bootstrap_uop_schema(engine: Engine, *, apply_0017: bool) -> None:
         )
     if apply_0017:
         apply_sql_file(engine, MIGRATION_0017)
+    ensure_pcaf_financing_binding_columns(engine)
 
 
 def bootstrap_factor_library(engine: Engine) -> None:
@@ -446,6 +449,58 @@ def _bootstrap_ssp_prerequisites(engine: Engine) -> None:
         )
 
 
+def _table_exists(engine: Engine, schema: str, table: str) -> bool:
+    with engine.connect() as conn:
+        return bool(
+            conn.execute(
+                text("SELECT to_regclass(:name) IS NOT NULL"),
+                {"name": f"{schema}.{table}"},
+            ).scalar()
+        )
+
+
+def ensure_pcaf_financing_binding_columns(engine: Engine) -> None:
+    """Keep disposable financed_emissions aligned with the FI.1 ORM columns.
+
+    Full 0043 also installs financing-register foreign keys and the binding
+    trigger. Those objects require financing_facility and
+    financing_position_snapshot. SSP and UoP fixtures create neither table, so
+    they receive the nullable columns only. Unbound SSP rows stay unbound.
+    """
+    if not _table_exists(engine, "app", "financed_emissions"):
+        return
+    if _table_exists(engine, "public", "financing_facility") and _table_exists(
+        engine, "public", "financing_position_snapshot"
+    ):
+        apply_sql_file(engine, MIGRATION_0043)
+        return
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                """
+                ALTER TABLE app.financed_emissions
+                  ADD COLUMN IF NOT EXISTS financing_facility_id uuid,
+                  ADD COLUMN IF NOT EXISTS financing_snapshot_id uuid,
+                  ADD COLUMN IF NOT EXISTS financing_amount_basis text,
+                  ADD COLUMN IF NOT EXISTS financing_currency text,
+                  ADD COLUMN IF NOT EXISTS financing_period_start date,
+                  ADD COLUMN IF NOT EXISTS financing_period_end date,
+                  ADD COLUMN IF NOT EXISTS financing_outstanding_amount numeric(20, 2)
+                """
+            )
+        )
+
+
+def ensure_exposure_reconciliation_schema(engine: Engine) -> None:
+    """Apply 0044 only when the financing register and exposure tables exist."""
+    if (
+        _table_exists(engine, "public", "financing_facility")
+        and _table_exists(engine, "public", "exposures")
+        and _table_exists(engine, "public", "organizations")
+    ):
+        apply_sql_file(engine, MIGRATION_0044)
+
+
 def bootstrap_ssp_schema(engine: Engine) -> None:
     """
     Isolated prerequisites + apply prepared 0020_ssp_structures.sql.
@@ -453,6 +508,7 @@ def bootstrap_ssp_schema(engine: Engine) -> None:
     """
     _bootstrap_ssp_prerequisites(engine)
     apply_sql_file(engine, MIGRATION_0020)
+    ensure_pcaf_financing_binding_columns(engine)
 
 
 def bootstrap_ssp_reportable_schema(engine: Engine) -> None:
@@ -489,6 +545,7 @@ def bootstrap_ssp_reportable_schema(engine: Engine) -> None:
             )
         )
     apply_sql_file(engine, MIGRATION_0017)
+    ensure_pcaf_financing_binding_columns(engine)
 
 
 def bootstrap_ssp_fullstack_schema(engine: Engine) -> None:

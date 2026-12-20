@@ -5,11 +5,11 @@ SQLAlchemy models for app.emission_* and app.financed_emissions (KEEP unified ta
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
 from decimal import Decimal
 from typing import Any, Dict, Optional
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, SmallInteger, Text, func
+from datetime import date, datetime
+from sqlalchemy import Date, DateTime, ForeignKey, Numeric, SmallInteger, Text, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -121,6 +121,13 @@ class FinancedEmission(Base):
     attribution_factor: Mapped[Optional[Decimal]] = mapped_column(Numeric(20, 8), nullable=True)
     data_quality_score: Mapped[Optional[Decimal]] = mapped_column(Numeric(10, 4), nullable=True)
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default="completed")
+    financing_facility_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
+    financing_snapshot_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
+    financing_amount_basis: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    financing_currency: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    financing_period_start: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
+    financing_period_end: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
+    financing_outstanding_amount: Mapped[Optional[Decimal]] = mapped_column(Numeric(20, 2), nullable=True)
     legacy_source: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     legacy_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(

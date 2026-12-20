@@ -16,7 +16,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session, load_only
 
-from ..financing_instance import extract_financing_instance_id, is_aggregate_formula
+from ..financing_instance import extract_financing_instance_id, extract_reporting_year, is_aggregate_formula
 from ..ghg_models import FinancedEmission
 from ..pgt.models import PgtAssessment
 from ..portfolio_models import Counterparty
@@ -1079,6 +1079,30 @@ def replace_allocations(
         raise
 
 
+def _snapshot_position_status(snapshot: Optional[FinancingPositionSnapshot]) -> Optional[str]:
+    if snapshot is None:
+        return None
+    if snapshot.is_effective and snapshot.superseded_by_id is None:
+        return "current"
+    return "superseded"
+
+
+def _linked_snapshot(
+    db: Session, organization_id: uuid.UUID, facility_id: uuid.UUID, snapshot_id: Optional[uuid.UUID]
+) -> Optional[FinancingPositionSnapshot]:
+    if snapshot_id is None:
+        return None
+    return (
+        db.query(FinancingPositionSnapshot)
+        .filter(
+            FinancingPositionSnapshot.id == snapshot_id,
+            FinancingPositionSnapshot.organization_id == organization_id,
+            FinancingPositionSnapshot.facility_id == facility_id,
+        )
+        .first()
+    )
+
+
 def list_links(
     db: Session,
     organization_id: uuid.UUID,
@@ -1087,6 +1111,11 @@ def list_links(
     include_pcaf: bool,
     include_pgt: bool,
 ) -> Dict[str, Any]:
+    """Return confirmed facility assessments only.
+
+    Historical PCAF rows that merely share a financing identity, and PGT drafts
+    that were never bound to this facility, are not presented as facility assessments.
+    """
     facility = _facility(db, organization_id, facility_id)
     pcaf_items: List[Dict[str, Any]] = []
     pgt_items: List[Dict[str, Any]] = []
@@ -1101,14 +1130,23 @@ def list_links(
         ):
             if is_aggregate_formula(getattr(row, "formula_id", None)):
                 continue
-            if extract_financing_instance_id(getattr(row, "inputs", None)) != facility.instance_key:
+            if getattr(row, "financing_facility_id", None) != facility.id:
                 continue
+            snapshot = _linked_snapshot(db, organization_id, facility.id, getattr(row, "financing_snapshot_id", None))
             pcaf_items.append(
                 {
                     "id": row.id,
+                    "assessment_type": "pcaf",
                     "formula_id": row.formula_id,
                     "status": getattr(row, "status", None),
-                    "reporting_year": getattr(row, "reporting_year", None),
+                    "reporting_year": extract_reporting_year(row) or getattr(row, "reporting_year", None),
+                    "period_start": getattr(row, "financing_period_start", None),
+                    "period_end": getattr(row, "financing_period_end", None),
+                    "financing_position_date": snapshot.as_of_date if snapshot else None,
+                    "financing_position_status": _snapshot_position_status(snapshot),
+                    "financed_emissions": getattr(row, "financed_emissions", None),
+                    "financing_snapshot_id": getattr(row, "financing_snapshot_id", None),
+                    "href": None,
                 }
             )
     if include_pgt:
@@ -1117,16 +1155,31 @@ def list_links(
             .filter(
                 PgtAssessment.organization_id == organization_id,
                 PgtAssessment.counterparty_id == facility.counterparty_id,
-                PgtAssessment.financing_instance_id == facility.instance_key,
             )
             .all()
         ):
+            bound_here = getattr(row, "financing_facility_id", None) == facility.id
+            identity_only = (
+                getattr(row, "financing_facility_id", None) is None
+                and row.financing_instance_id == facility.instance_key
+            )
+            if not bound_here and not identity_only:
+                continue
+            snapshot = _linked_snapshot(db, organization_id, facility.id, getattr(row, "financing_snapshot_id", None))
             pgt_items.append(
                 {
                     "id": row.id,
+                    "assessment_type": "pgt",
                     "status": row.status,
                     "reporting_year": row.reporting_year,
                     "methodology_version": row.methodology_version,
+                    "period_start": row.period_start,
+                    "period_end": row.period_end,
+                    "financing_position_date": snapshot.as_of_date if snapshot else None,
+                    "financing_position_status": _snapshot_position_status(snapshot) if snapshot else "unbound",
+                    "taxonomy_outcome": row.status,
+                    "financing_snapshot_id": getattr(row, "financing_snapshot_id", None),
+                    "confirmed_facility_binding": bound_here,
                 }
             )
     return {"pcaf": pcaf_items, "pgt": pgt_items}

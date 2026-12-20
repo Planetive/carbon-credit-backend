@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 import uuid
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date
 from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -25,6 +25,7 @@ from .classification_models import PgtActivityEligibility, PgtActivityMeasuremen
 from .classification_service import classification_enabled
 from .document_models import PgtDocument
 from .documents import validity as document_validity
+from .documents import _today as document_validity_today
 from .models import PgtAssessment, PgtAssessmentActivity, PgtActivityObjective
 from .evaluation.packages import PACKAGE_VERSION, SUPPORTED_ACTIVITY_CODES
 
@@ -336,7 +337,7 @@ def _preload_evidence_support(
         "elig_by_activity": elig_by_activity,
         "meas_by_activity": meas_by_activity,
         "docs_by_id": docs_by_id,
-        "today": datetime.now(timezone.utc).date(),
+        "today": document_validity_today(),
     }
 
 
@@ -370,6 +371,8 @@ def _evidence_blocks_positive(
     for doc_id in doc_ids:
         doc = by_id.get(doc_id)
         if doc is None:
+            # A referenced document that cannot be loaded cannot support a current positive result.
+            reasons.append(f"evidence_missing:{doc_id}")
             continue
         if doc.review_status in {"rejected", "superseded"}:
             reasons.append(f"evidence_{doc.review_status}:{doc_id}")

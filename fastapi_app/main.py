@@ -52,6 +52,7 @@ from .routers.esg import router as esg_router
 from .platform.routers import router as platform_router
 from .pgt.router import router as pgt_taxonomy_router
 from .financing_register.router import router as financing_register_router
+from .exposure_reconciliation.router import router as exposure_reconciliation_router
 import logging
 import os
 
@@ -93,6 +94,7 @@ app.include_router(esg_router, prefix="/api/v1")
 app.include_router(platform_router, prefix="/api/v1")
 app.include_router(pgt_taxonomy_router, prefix="/api/v1")
 app.include_router(financing_register_router, prefix="/api/v1")
+app.include_router(exposure_reconciliation_router, prefix="/api/v1")
 
 # CORS configuration - allow frontend domain and local development
 # When allow_credentials=True, you cannot use allow_origins=["*"]

@@ -13,6 +13,7 @@ from fastapi_app.financing_register.models import FinancingFacility, FinancingPo
 from fastapi_app.pgt import classification_service
 from fastapi_app.pgt.classification_models import PgtActivityEligibility, PgtClassificationProposal
 from fastapi_app.pgt.document_models import PgtDocument
+from fastapi_app.pgt.documents import _today as evidence_business_today
 from fastapi_app.pgt.models import PgtActivityObjective, PgtAssessment, PgtAssessmentActivity
 from tests.test_pgt_6_portfolio_analytics import (
     COUNTERPARTY,
@@ -192,13 +193,22 @@ def test_exclude_synthetic_and_provenance_fixtures(env):
     assert inclusive["classification_local_pilot"]["approved_green"] == "150.00"
 
 
-def test_evidence_expiry_blocks_positive_without_assessment_edit(env):
-    db, client = env
-    facility = _facility(db, instance="ev-exp")
-    _snap(db, facility, outstanding="75.00")
-    assessment = _assessment(db, facility)
-    activity = _activity(db, assessment, "E1", role="whole_facility")
-    doc_id = uuid.uuid4()
+def _overview(client):
+    return client.get(
+        f"{PGT}/portfolio/overview",
+        params={"reporting_year": 2025, "currency": "PKR", "amount_basis": "outstanding_financing"},
+    ).json()
+
+
+def _evidence_document(
+    db,
+    *,
+    doc_id,
+    expiry_date,
+    review_status="accepted",
+    scan_status="clean",
+    issue_date=date(2024, 1, 1),
+):
     db.add(
         PgtDocument(
             id=doc_id,
@@ -210,22 +220,131 @@ def test_evidence_expiry_blocks_positive_without_assessment_edit(env):
             sha256="a" * 64,
             storage_key=uuid.uuid4(),
             category="technical",
-            issue_date=date(2024, 1, 1),
-            expiry_date=date.today() - timedelta(days=1),
+            issue_date=issue_date,
+            expiry_date=expiry_date,
             uploaded_by=USER_A,
-            scan_status="clean",
-            review_status="accepted",
+            scan_status=scan_status,
+            review_status=review_status,
         )
     )
+
+
+def _approved_facility_with_evidence(
+    db,
+    *,
+    instance,
+    doc_id,
+    store_document=True,
+    expiry_date=None,
+    review_status="accepted",
+    scan_status="clean",
+):
+    facility = _facility(db, instance=instance)
+    _snap(db, facility, outstanding="75.00")
+    assessment = _assessment(db, facility)
+    activity = _activity(db, assessment, "E1", role="whole_facility")
+    if store_document:
+        _evidence_document(
+            db,
+            doc_id=doc_id,
+            expiry_date=expiry_date,
+            review_status=review_status,
+            scan_status=scan_status,
+        )
     proposal = _proposal(db, assessment, activity, outcome="green_aligned")
     proposal.evidence_refs = [{"document_id": str(doc_id)}]
+    return proposal
 
-    body = client.get(
-        f"{PGT}/portfolio/overview",
-        params={"reporting_year": 2025, "currency": "PKR", "amount_basis": "outstanding_financing"},
-    ).json()
+
+def _assert_evidence_blocked(body, proposal):
     assert body["classification_local_pilot"]["approved_green"] == "0.00"
     assert body["classification_local_pilot"]["evidence_blocked"] == "75.00"
+    assert body["reconciliation"]["balanced"] is True
+    assert body["reconciliation"]["exclusive_facility_roles"]["assessed_bound_classified"] == "75.00"
+    assert proposal.status == "approved_local_pilot"
+    assert any(
+        row.get("reason") == "evidence_cannot_support_current_positive" for row in body.get("outstanding") or []
+    )
+
+
+def test_evidence_expiry_blocks_positive_without_assessment_edit(env):
+    db, client = env
+    doc_id = uuid.uuid4()
+    proposal = _approved_facility_with_evidence(
+        db,
+        instance="ev-exp",
+        doc_id=doc_id,
+        expiry_date=evidence_business_today() - timedelta(days=1),
+    )
+
+    body = _overview(client)
+    _assert_evidence_blocked(body, proposal)
+
+
+def test_rejected_or_revoked_evidence_blocks_positive(env):
+    db, client = env
+    proposal = _approved_facility_with_evidence(
+        db,
+        instance="ev-rej",
+        doc_id=uuid.uuid4(),
+        expiry_date=evidence_business_today() + timedelta(days=30),
+        review_status="rejected",
+    )
+    _assert_evidence_blocked(_overview(client), proposal)
+
+
+def test_superseded_evidence_blocks_positive(env):
+    db, client = env
+    proposal = _approved_facility_with_evidence(
+        db,
+        instance="ev-sup",
+        doc_id=uuid.uuid4(),
+        expiry_date=evidence_business_today() + timedelta(days=30),
+        review_status="superseded",
+    )
+    _assert_evidence_blocked(_overview(client), proposal)
+
+
+def test_missing_referenced_evidence_blocks_positive(env):
+    db, client = env
+    proposal = _approved_facility_with_evidence(
+        db,
+        instance="ev-miss",
+        doc_id=uuid.uuid4(),
+        store_document=False,
+    )
+    _assert_evidence_blocked(_overview(client), proposal)
+
+
+def test_evidence_expiry_blocks_when_local_date_is_ahead_of_utc(env, monkeypatch):
+    """Karachi midnight expires evidence even while a UTC host is still on the previous date."""
+    db, client = env
+    karachi_today = date(2026, 12, 20)
+    monkeypatch.setattr("fastapi_app.pgt.documents._today", lambda: karachi_today)
+    monkeypatch.setattr("fastapi_app.pgt.portfolio.document_validity_today", lambda: karachi_today)
+    proposal = _approved_facility_with_evidence(
+        db,
+        instance="ev-skew",
+        doc_id=uuid.uuid4(),
+        expiry_date=karachi_today - timedelta(days=1),
+    )
+    _assert_evidence_blocked(_overview(client), proposal)
+
+
+def test_current_unexpired_evidence_keeps_approved_green(env):
+    db, client = env
+    proposal = _approved_facility_with_evidence(
+        db,
+        instance="ev-ok",
+        doc_id=uuid.uuid4(),
+        expiry_date=evidence_business_today() + timedelta(days=30),
+        review_status="reviewed",
+    )
+    body = _overview(client)
+    assert body["classification_local_pilot"]["approved_green"] == "75.00"
+    assert body["classification_local_pilot"]["evidence_blocked"] == "0.00"
+    assert body["reconciliation"]["balanced"] is True
+    assert proposal.status == "approved_local_pilot"
 
 
 def test_material_eligibility_change_clears_reviewer_confirmation(monkeypatch, env):

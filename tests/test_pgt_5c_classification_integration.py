@@ -272,9 +272,44 @@ def test_catalogue_exposes_classification_local_pilot_flag(taxonomy_on, monkeypa
     body = client.get("/api/v1/pgt-taxonomy/catalogue").json()
     assert body["classification_enabled"] is False
     assert body["classification_local_pilot_enabled"] is False
+    assert body["reference"]["assessment_coverage_count"] == len(body["reference"]["assessment_coverage_codes"])
+    assert body["reference"]["assessment_coverage_count"] == 22
+    assert len(body["reference"]["classifiable_local_pilot"]) == 20
+    assert body["reference"]["retained_incomplete"] == ["M2", "W5"]
+    assert body["reference"]["pathway_counts"]["listed"] == 146
+    assert body["reference"]["pathway_counts"]["climate_change_mitigation"] == 55
+    assert body["reference"]["pathway_counts"]["climate_change_adaptation"] == 77
+    assert body["reference"]["pathway_counts"]["land_use_multiple_objectives"] == 7
+    assert body["reference"]["pathway_counts"]["tourism"] == 7
+    assert body["reference"]["official"] is False
+    assert body["reference"]["reportable"] is False
     monkeypatch.setenv("PGT_CLASSIFICATION_ENABLED", "1")
     body = client.get("/api/v1/pgt-taxonomy/catalogue").json()
     assert body["classification_local_pilot_enabled"] is True
+    assert body["classification_enabled"] is False
+
+
+def test_catalogue_activity_reference_does_not_assign_alignment(taxonomy_on):
+    session = UopMemorySession()
+    _ready(session)
+    client = _client(session, ORG_A)
+    listed = client.get("/api/v1/pgt-taxonomy/catalogue/activities/M1")
+    assert listed.status_code == 200
+    body = listed.json()
+    assert body["alignment"] is None
+    assert body["coverage"]["listed_in_official_catalogue"] is True
+    assert body["coverage"]["not_yet_supported_for_classification"] is True
+    assert body["technical_screening"]["green"]
+    covered = client.get("/api/v1/pgt-taxonomy/catalogue/activities/E1").json()
+    assert covered["coverage"]["supported_by_assessment_engine"] is True
+    assert covered["coverage"]["supported_for_local_pilot_classification"] is True
+    restricted = client.get("/api/v1/pgt-taxonomy/catalogue/activities/W3").json()
+    assert "green" in restricted["coverage"]["restricted_pathways"]
+    incomplete = client.get("/api/v1/pgt-taxonomy/catalogue/activities/M2").json()
+    assert incomplete["coverage"]["incomplete_methodology"] is True
+    assert incomplete["coverage"]["supported_for_local_pilot_classification"] is False
+    missing = client.get("/api/v1/pgt-taxonomy/catalogue/activities/ZZZ")
+    assert missing.status_code == 404
 
 
 def test_evaluate_e1_success_path(taxonomy_on, monkeypatch):

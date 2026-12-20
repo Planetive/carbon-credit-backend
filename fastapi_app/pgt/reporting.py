@@ -29,6 +29,7 @@ from .classification_models import (
 from .classification_service import classification_enabled, list_history
 from .document_models import PgtDocument, PgtDocumentLink
 from .documents import validity as document_validity
+from .documents import _today as document_validity_today
 from .evaluation.packages import SUPPORTED_ACTIVITY_CODES
 from .models import (
     PgtAssessmentActivity,
@@ -142,7 +143,7 @@ def assessment_report(
         else []
     )
     docs_by_id = {row.id: row for row in docs}
-    today = datetime.now(timezone.utc).date()
+    today = document_validity_today()
     evidence_register = []
     for link in links:
         doc = docs_by_id.get(link.document_id)

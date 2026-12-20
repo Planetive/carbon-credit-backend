@@ -77,7 +77,10 @@ def phase_c():
             conn.execute(text("CREATE SCHEMA IF NOT EXISTS app"))
             conn.execute(text("CREATE SCHEMA IF NOT EXISTS ref"))
             conn.execute(text("CREATE SCHEMA IF NOT EXISTS public"))
-        Base.metadata.create_all(owner)
+        Base.metadata.create_all(
+            owner,
+            tables=[table for table in Base.metadata.sorted_tables if not table.name.startswith("industrial_")],
+        )
         with owner.begin() as conn:
             conn.execute(
                 text(

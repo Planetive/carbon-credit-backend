@@ -366,6 +366,9 @@ def test_pgt_only_read_and_module_link_visibility(enabled):
             status="draft",
         )
     )
+    for row in session.tables.get(FinancedEmission, []):
+        if row.counterparty_id == CP_A:
+            row.financing_facility_id = uuid.UUID(facility_id)
     visible = full.get(f"/api/v1/financing-facilities/{facility_id}/links").json()
     assert len(visible["pcaf"]) == 1
     assert len(visible["pgt"]) == 1

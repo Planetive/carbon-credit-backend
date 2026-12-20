@@ -182,6 +182,11 @@ def get_catalogue(_ctx: OrgContext = Depends(_view)):
     return service.catalogue_summary()
 
 
+@router.get("/catalogue/activities/{activity_code}")
+def get_catalogue_activity(activity_code: str, _ctx: OrgContext = Depends(_view)):
+    return service.catalogue_activity_reference(activity_code)
+
+
 @router.get("/mss-requirements")
 def get_mss_requirements(_ctx: OrgContext = Depends(_view)):
     return service.mss_requirements()

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any, Dict, Optional
 
@@ -310,6 +310,12 @@ class FinancedEmissionCreate(BaseModel):
     )
     questionnaire_id: Optional[uuid.UUID] = None
     status: str = Field(default="completed")
+    financing_facility_id: Optional[uuid.UUID] = None
+    financing_snapshot_id: Optional[uuid.UUID] = None
+    financing_amount_basis: Optional[str] = None
+    financing_currency: Optional[str] = None
+    financing_period_start: Optional[date] = None
+    financing_period_end: Optional[date] = None
 
 
 class FinancedEmissionUpdate(BaseModel):
@@ -326,6 +332,12 @@ class FinancedEmissionUpdate(BaseModel):
     exposure_id: Optional[uuid.UUID] = None
     questionnaire_id: Optional[uuid.UUID] = None
     status: Optional[str] = None
+    financing_facility_id: Optional[uuid.UUID] = None
+    financing_snapshot_id: Optional[uuid.UUID] = None
+    financing_amount_basis: Optional[str] = None
+    financing_currency: Optional[str] = None
+    financing_period_start: Optional[date] = None
+    financing_period_end: Optional[date] = None
 
 
 class FinancedEmissionOut(BaseModel):
@@ -345,6 +357,14 @@ class FinancedEmissionOut(BaseModel):
     attribution_factor: Optional[Decimal] = None
     data_quality_score: Optional[Decimal] = None
     status: str
+    financing_facility_id: Optional[uuid.UUID] = None
+    financing_snapshot_id: Optional[uuid.UUID] = None
+    financing_amount_basis: Optional[str] = None
+    financing_currency: Optional[str] = None
+    financing_period_start: Optional[date] = None
+    financing_period_end: Optional[date] = None
+    financing_outstanding_amount: Optional[Decimal] = None
+    financing_context: Optional[Dict[str, Any]] = None
     legacy_source: Optional[str] = None
     legacy_id: Optional[uuid.UUID] = None
     created_at: Optional[datetime] = None
@@ -371,6 +391,12 @@ class FinancedCalculateRequest(BaseModel):
         description="FK to public.exposures.id only — not financing_instance_id.",
     )
     persist: bool = True
+    financing_facility_id: Optional[uuid.UUID] = None
+    financing_snapshot_id: Optional[uuid.UUID] = None
+    financing_amount_basis: Optional[str] = None
+    financing_currency: Optional[str] = None
+    financing_period_start: Optional[date] = None
+    financing_period_end: Optional[date] = None
 
 
 class FinancedCalculateResponse(BaseModel):

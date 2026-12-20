@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from typing import List
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -52,6 +52,11 @@ def _get_org_counterparty(
     return row
 
 
+def _normalized_name(value: str) -> str:
+    cleaned = "".join(ch.lower() if ch.isalnum() else " " for ch in (value or ""))
+    return " ".join(cleaned.split())
+
+
 @router.get("", response_model=List[CounterpartyOut])
 def list_counterparties(
     ctx: OrgContext = Depends(require_org_context),
@@ -63,6 +68,24 @@ def list_counterparties(
         .order_by(Counterparty.name.asc())
         .all()
     )
+
+
+@router.get("/duplicates", response_model=List[CounterpartyOut])
+def duplicate_counterparties(
+    name: str = Query(..., min_length=1),
+    ctx: OrgContext = Depends(require_org_context),
+    db: Session = Depends(get_db),
+) -> List[Counterparty]:
+    needle = _normalized_name(name)
+    if not needle:
+        return []
+    rows = (
+        db.query(Counterparty)
+        .filter(Counterparty.organization_id == ctx.organization_id)
+        .order_by(Counterparty.name.asc())
+        .all()
+    )
+    return [row for row in rows if _normalized_name(row.name) == needle]
 
 
 @router.post("", response_model=CounterpartyOut, status_code=status.HTTP_201_CREATED)

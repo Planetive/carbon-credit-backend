@@ -16,6 +16,7 @@ from ..portfolio_models import Counterparty
 from . import METHODOLOGY_VERSION
 from . import financing
 from .catalogue import activity_by_code, load_package, requirements, requirements_for_activity, search_activities
+from .evaluation.packages import CANDIDATE_VERSION, PACKAGE_VERSION, SUPPORTED_ACTIVITY_CODES, load_package_manifest
 from .models import (
     PgtActivityObjective,
     PgtApproval,
@@ -68,6 +69,56 @@ def reject_history_write(kind: str) -> None:
         )
 
 
+def _pathway_counts(activities: List[Dict[str, Any]]) -> Dict[str, int]:
+    counts = {
+        "listed": len(activities),
+        "climate_change_mitigation": 0,
+        "climate_change_adaptation": 0,
+        "land_use_multiple_objectives": 0,
+        "tourism": 0,
+    }
+    for activity in activities:
+        pathway = activity.get("pathway")
+        if pathway in counts:
+            counts[pathway] += 1
+    return counts
+
+
+def methodology_reference() -> Dict[str, Any]:
+    """Read-only package metadata for catalogue and methodology screens. Does not score."""
+    package = load_package()
+    manifest = load_package_manifest()
+    discrepancy_ids = sorted(
+        {
+            item
+            for row in package.get("requirements") or []
+            for item in (row.get("discrepancy_ids") or [])
+        }
+    )
+    coverage = list(SUPPORTED_ACTIVITY_CODES)
+    classifiable = list(manifest.get("classifiable_local_pilot") or [])
+    incomplete = list(manifest.get("retained_incomplete") or [])
+    return {
+        "official_source_document": "Pakistan Green Taxonomy, 2025 Edition",
+        "official_source_id": "PGT-SRC-01",
+        "methodology_version": package["methodology_version"],
+        "evaluation_package_version": PACKAGE_VERSION,
+        "candidate_version": CANDIDATE_VERSION,
+        "classification_enabled": False,
+        "classification_local_pilot_enabled": os.environ.get("PGT_CLASSIFICATION_ENABLED") == "1",
+        "official": False,
+        "reportable": False,
+        "assessment_coverage_count": len(coverage),
+        "assessment_coverage_codes": coverage,
+        "classifiable_local_pilot": classifiable,
+        "retained_incomplete": incomplete,
+        "restricted_pathways": manifest.get("restricted_pathways") or {},
+        "discrepancy_ids": discrepancy_ids,
+        "pathway_counts": _pathway_counts(package["activities"]),
+        "package_counts": package["counts"],
+    }
+
+
 def catalogue_summary() -> Dict[str, Any]:
     package = load_package()
     classification_local_pilot_enabled = os.environ.get("PGT_CLASSIFICATION_ENABLED") == "1"
@@ -79,6 +130,85 @@ def catalogue_summary() -> Dict[str, Any]:
         "counts": package["counts"],
         "activities": package["activities"],
         "practices": package["practices"],
+        "reference": methodology_reference(),
+    }
+
+
+def _requirement_tree_nodes(flat: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    ids = {row["id"] for row in flat}
+    children: Dict[str, List[Dict[str, Any]]] = {}
+    roots: List[Dict[str, Any]] = []
+    for row in flat:
+        parent = row.get("parent_id")
+        if parent and parent in ids:
+            children.setdefault(parent, []).append(row)
+        else:
+            roots.append(row)
+
+    def build(row: Dict[str, Any]) -> Dict[str, Any]:
+        return _node(row, [build(child) for child in children.get(row["id"], [])])
+
+    return [build(row) for row in roots]
+
+
+def _criterion_band(requirement_id: str) -> str:
+    if ":criterion:green:" in requirement_id:
+        return "green"
+    if ":criterion:amber:" in requirement_id:
+        return "amber"
+    if ":criterion:red:" in requirement_id:
+        return "exclusion"
+    return "other"
+
+
+def catalogue_activity_reference(activity_code: str) -> Dict[str, Any]:
+    """Official card text and recorded criteria. Listing an activity is not an alignment result."""
+    card = activity_by_code(activity_code)
+    if card is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Activity is not in the official catalogue")
+    reference = methodology_reference()
+    code = card["code"]
+    rows = requirements_for_activity(code, "listed_card")
+    screening = [row for row in rows if row.get("layer") == "screening" and row.get("role") == "substantial_contribution"]
+    screening_dnsh = [row for row in rows if row.get("layer") == "screening" and row.get("role") == "specific_dnsh"]
+    generic = [row for row in rows if row.get("layer") == "generic_dnsh"]
+    specific = [row for row in rows if row.get("layer") == "specific_dnsh"]
+    bands: Dict[str, List[Dict[str, Any]]] = {"green": [], "amber": [], "exclusion": [], "other": []}
+    for row in screening:
+        bands[_criterion_band(row["id"])].append(row)
+    supported = code in set(reference["assessment_coverage_codes"])
+    incomplete = code in set(reference["retained_incomplete"])
+    classifiable = code in set(reference["classifiable_local_pilot"])
+    restricted = list((reference["restricted_pathways"] or {}).get(code) or [])
+    return {
+        "methodology_version": reference["methodology_version"],
+        "evaluation_package_version": reference["evaluation_package_version"],
+        "classification_enabled": False,
+        "alignment": None,
+        "activity": card,
+        "coverage": {
+            "listed_in_official_catalogue": True,
+            "supported_by_assessment_engine": supported,
+            "restricted_pathways": restricted,
+            "incomplete_methodology": incomplete,
+            "supported_for_local_pilot_classification": classifiable and not incomplete,
+            "not_yet_supported_for_classification": not classifiable,
+        },
+        "technical_screening": {
+            "green": _requirement_tree_nodes(bands["green"]),
+            "amber": _requirement_tree_nodes(bands["amber"]),
+            "exclusion": _requirement_tree_nodes(bands["exclusion"]),
+            "other": _requirement_tree_nodes(bands["other"]),
+        },
+        "environmental_safeguards": {
+            "activity_specific_dnsh": _requirement_tree_nodes(specific + screening_dnsh),
+            "generic_dnsh": _requirement_tree_nodes(generic),
+        },
+        "practices": [
+            practice
+            for practice in load_package()["practices"]
+            if practice.get("parent_activity_id") == card["id"]
+        ],
     }
 
 
