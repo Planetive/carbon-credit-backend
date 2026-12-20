@@ -1,0 +1,2 @@
+# Immutable PGT runtime packages must hash the same on Windows and Linux checkouts.
+fastapi_app/pgt/evaluation/runtime_packages/** text eol=lf

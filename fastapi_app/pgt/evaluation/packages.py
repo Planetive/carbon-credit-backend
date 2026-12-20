@@ -86,8 +86,13 @@ def clear_package_caches() -> None:
     load_activity_package.cache_clear()
 
 
+def _canonical_package_bytes(path: Path) -> bytes:
+    """Hash JSON packages independently of Git CRLF checkout on Windows."""
+    return path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(_canonical_package_bytes(path)).hexdigest()
 
 
 @lru_cache(maxsize=1)

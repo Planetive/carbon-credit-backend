@@ -23,6 +23,24 @@ def test_runtime_package_loads_from_immutable_directory():
     assert "docs" not in str(runtime_package_dir()).replace("\\", "/").split("runtime_packages")[0]
 
 
+def test_runtime_package_hashes_ignore_crlf_checkout():
+    """Linux production checkouts store LF; Windows Git may check out CRLF."""
+    import hashlib
+
+    from fastapi_app.pgt.evaluation.packages import _canonical_package_bytes, _sha256
+
+    clear_package_caches()
+    manifest = load_package_manifest()
+    for name, expected in manifest["files"].items():
+        path = runtime_package_dir() / name
+        canonical = _canonical_package_bytes(path)
+        assert b"\r\n" not in canonical
+        assert hashlib.sha256(canonical).hexdigest() == expected
+        assert _sha256(path) == expected
+        crlf = canonical.replace(b"\n", b"\r\n")
+        assert hashlib.sha256(crlf.replace(b"\r\n", b"\n")).hexdigest() == expected
+
+
 def test_missing_evidence_outstanding_includes_generic_dnsh_and_mss():
     assessor = ActivityAssessmentEngine()
     result = assessor.assess_activity(
