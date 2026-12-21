@@ -74,7 +74,8 @@ def evaluate_activity_eligibility(
         linked = ctx.get("storage_linked_to_taxonomy_eligible_parent") is True
         evidence_ids = ctx.get("evidence_document_ids") or []
         has_evidence = isinstance(evidence_ids, list) and len(evidence_ids) > 0
-        if not parent_code or not linked or not has_evidence:
+        evidence_pending = ctx.get("evidence_verification_pending") is True
+        if not parent_code or not linked or (not has_evidence and not evidence_pending):
             return PathwayEvaluationResult(
                 activity_code=activity_code,
                 layer="eligibility",
@@ -84,7 +85,7 @@ def evaluate_activity_eligibility(
                     "required": [
                         "qualifying_parent_activity_code",
                         "storage_linked_to_taxonomy_eligible_parent",
-                        "evidence_document_ids",
+                        *( [] if evidence_pending else ["evidence_document_ids"] ),
                     ],
                     "note": "storage_must_connect_to_taxonomy_eligible_parent_with_reviewed_evidence",
                 },

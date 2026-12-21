@@ -59,6 +59,47 @@ class PgtClassificationProposal(Base):
     official: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
 
 
+class PgtIndicativeClassification(Base):
+    """Unverified questionnaire result. Never submitted, approved, or reportable."""
+
+    __tablename__ = "pgt_classification_indicative"
+    __table_args__ = (
+        UniqueConstraint("id", "organization_id"),
+        ForeignKeyConstraint(
+            ["assessment_id", "organization_id"],
+            ["pgt_assessment.id", "pgt_assessment.organization_id"],
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["assessment_activity_id", "organization_id"],
+            ["pgt_assessment_activity.id", "pgt_assessment_activity.organization_id"],
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["revision_id", "organization_id"],
+            ["pgt_revision.id", "pgt_revision.organization_id"],
+            ondelete="RESTRICT",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    organization_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
+    assessment_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    assessment_activity_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    revision_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    activity_code: Mapped[str] = mapped_column(Text, nullable=False)
+    proposed_outcome: Mapped[str] = mapped_column(Text, nullable=False)
+    snapshot: Mapped[Dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    prepared_by: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    reportable: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    official: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+
+    @property
+    def status(self) -> str:
+        return "evidence_verification_pending"
+
+
 class PgtClassificationApproval(Base):
     __tablename__ = "pgt_classification_approval"
     __table_args__ = (

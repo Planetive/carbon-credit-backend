@@ -21,6 +21,7 @@ from .classification_models import (
     PgtActivityMeasurement,
     PgtClassificationApproval,
     PgtClassificationProposal,
+    PgtIndicativeClassification,
 )
 from .document_models import PgtDocument, PgtDocumentLink
 from .evaluation.approval import ApprovalRejected, ReviewerIdentity, approve_classification_proposal
@@ -66,6 +67,22 @@ def require_classification_enabled() -> None:
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Local-pilot classification is not available",
         )
+
+
+def indicative_classification_enabled() -> bool:
+    from .isolated_guards import indicative_classification_allowed
+    return indicative_classification_allowed()
+
+
+def require_indicative_classification_enabled() -> None:
+    if not indicative_classification_enabled():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Indicative classification is not available")
+
+
+def require_classification_inputs_enabled() -> None:
+    """Allow questionnaire context editing under either enabled evaluation mode."""
+    if not classification_enabled() and not indicative_classification_enabled():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Classification inputs are not available")
 
 
 def _hash_payload(payload: Mapping[str, Any]) -> str:
@@ -152,6 +169,7 @@ def _apply_measurement_context(
     *,
     activity_code: str,
     requirement_id: str,
+    indicative: bool = False,
 ) -> Dict[str, Any]:
     """Merge reviewed measurement context. Document period coverage alone never validates measurement."""
     pilot_id = f"numeric:{requirement_id}"
@@ -188,7 +206,7 @@ def _apply_measurement_context(
     has_boundary = bool(str(measurement.get("measurement_boundary") or "").strip())
     has_period = bool(measurement.get("reporting_period_start") and measurement.get("reporting_period_end"))
     has_evidence = isinstance(evidence_ids, list) and len(evidence_ids) > 0
-    substantive = reviewer_ok and has_boundary and has_period and has_evidence
+    substantive = has_boundary and has_period and (indicative or (reviewer_ok and has_evidence))
 
     # context_confirmed / reporting_period_matched only when substantive reviewed context exists.
     if substantive and measurement.get("context_confirmed") is True:
@@ -213,6 +231,7 @@ def _map_response_to_input(
     period_end: Optional[date],
     linked_docs: Optional[List[PgtDocument]] = None,
     measurement: Optional[Mapping[str, Any]] = None,
+    indicative: bool = False,
 ) -> Optional[Dict[str, Any]]:
     """Map a saved snapshot response into ClassificationEngine requirement inputs."""
     del period_start, period_end, linked_docs  # period/doc coverage alone must not validate measurement
@@ -224,7 +243,15 @@ def _map_response_to_input(
         return None
 
     if state == "pending_evidence":
-        return {"pending_evidence": True}
+        if not indicative:
+            return {"pending_evidence": True}
+        has_saved_answer = any(
+            response.get(key) is not None
+            for key in ("numeric_value", "boolean_value")
+        ) or any(str(response.get(key) or "").strip() for key in ("selection_value", "text_value"))
+        if not has_saved_answer:
+            return {}
+        response = {**response, "state": ""}
 
     if state in {"insufficient_information"}:
         return {}
@@ -241,6 +268,7 @@ def _map_response_to_input(
             measurement or {},
             activity_code=activity_code,
             requirement_id=requirement_id,
+            indicative=indicative,
         )
 
     if answer_type == "boolean" or response.get("boolean_value") is not None:
@@ -284,6 +312,7 @@ def derive_requirement_inputs_from_snapshot(
     activity_id: uuid.UUID,
     activity_code: str,
     snapshot: Mapping[str, Any],
+    indicative: bool = False,
 ) -> Dict[str, Dict[str, Any]]:
     period_start = _parse_date(snapshot.get("period_start"))
     period_end = _parse_date(snapshot.get("period_end"))
@@ -309,6 +338,7 @@ def derive_requirement_inputs_from_snapshot(
             period_end=period_end,
             linked_docs=linked,
             measurement=_measurement_for_requirement(snapshot, activity_id, rid),
+            indicative=indicative,
         )
         if mapped is not None:
             inputs[rid] = mapped
@@ -330,6 +360,7 @@ def derive_requirement_inputs_from_snapshot(
             meas,
             activity_code=activity_code,
             requirement_id=rid,
+            indicative=indicative,
         )
 
     # MSS responses from snapshot.
@@ -344,6 +375,7 @@ def derive_requirement_inputs_from_snapshot(
             period_start=period_start,
             period_end=period_end,
             linked_docs=None,
+            indicative=indicative,
         )
         if mapped is not None:
             inputs[rid] = mapped
@@ -351,7 +383,9 @@ def derive_requirement_inputs_from_snapshot(
     return inputs
 
 
-def derive_eligibility_context(snapshot: Mapping[str, Any], activity: Mapping[str, Any]) -> Dict[str, Any]:
+def derive_eligibility_context(
+    snapshot: Mapping[str, Any], activity: Mapping[str, Any], *, indicative: bool = False
+) -> Dict[str, Any]:
     """Eligibility from explicit stored fields only — never from activity/financing selection alone."""
     import re
 
@@ -365,6 +399,8 @@ def derive_eligibility_context(snapshot: Mapping[str, Any], activity: Mapping[st
         or {}
     )
     ctx: Dict[str, Any] = {}
+    if indicative:
+        ctx["evidence_verification_pending"] = True
 
     texts_present = all(
         str(eligibility.get(key) or "").strip()
@@ -378,7 +414,7 @@ def derive_eligibility_context(snapshot: Mapping[str, Any], activity: Mapping[st
     evidence_ids = eligibility.get("evidence_document_ids") or []
     evidence_present = isinstance(evidence_ids, list) and len(evidence_ids) > 0
     reviewer_ok = eligibility.get("reviewer_confirmed") is True
-    substantive = texts_present and evidence_present and reviewer_ok
+    substantive = texts_present and (indicative or (evidence_present and reviewer_ok))
 
     for key in (
         "activity_description_confirmed",
@@ -536,7 +572,7 @@ def get_eligibility(
     assessment_id: uuid.UUID,
     activity_id: uuid.UUID,
 ) -> Dict[str, Any]:
-    require_classification_enabled()
+    require_classification_inputs_enabled()
     from . import service as pgt
 
     assessment = pgt._assessment(db, organization_id, assessment_id)
@@ -579,7 +615,7 @@ def save_eligibility(
     *,
     actor_can_approve: bool = False,
 ) -> Dict[str, Any]:
-    require_classification_enabled()
+    require_classification_inputs_enabled()
     from . import service as pgt
 
     assessment = pgt._assessment(db, organization_id, assessment_id)
@@ -695,7 +731,7 @@ def get_measurement(
     activity_id: uuid.UUID,
     requirement_id: str,
 ) -> Dict[str, Any]:
-    require_classification_enabled()
+    require_classification_inputs_enabled()
     from . import service as pgt
 
     assessment = pgt._assessment(db, organization_id, assessment_id)
@@ -741,7 +777,7 @@ def save_measurement(
     *,
     actor_can_approve: bool = False,
 ) -> Dict[str, Any]:
-    require_classification_enabled()
+    require_classification_inputs_enabled()
     from . import service as pgt
     from decimal import Decimal, InvalidOperation
 
@@ -1088,6 +1124,133 @@ def evaluate_revision(
     db.commit()
     db.refresh(row)
     return _public_proposal(row)
+
+
+def evaluate_indicative_revision(
+    db: Session,
+    organization_id: uuid.UUID,
+    actor_id: uuid.UUID,
+    assessment_id: uuid.UUID,
+    revision_id: uuid.UUID,
+    activity_id: uuid.UUID,
+    *,
+    expected_lock_version: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Evaluate questionnaire answers without documentary verification, in an isolated store."""
+    require_indicative_classification_enabled()
+    from . import service as pgt
+
+    pgt._enabled()
+    assessment = pgt._assessment(db, organization_id, assessment_id, for_update=True)
+    if expected_lock_version is not None:
+        pgt._lock(assessment, expected_lock_version)
+    revision = (
+        db.query(PgtRevision)
+        .filter_by(id=revision_id, organization_id=organization_id, assessment_id=assessment_id)
+        .first()
+    )
+    if revision is None:
+        raise HTTPException(status_code=404, detail="Revision not found")
+    latest = (
+        db.query(PgtRevision)
+        .filter_by(assessment_id=assessment_id, organization_id=organization_id)
+        .order_by(PgtRevision.revision_no.desc())
+        .first()
+    )
+    if latest is not None and latest.id != revision.id:
+        raise HTTPException(status_code=409, detail="Classification revision is stale; evaluate the current revision")
+    activity = pgt._activity_for(db, assessment, activity_id)
+    activity_code = (activity.activity_code or "").strip().upper() or "UNKNOWN"
+    snapshot = revision.snapshot if isinstance(revision.snapshot, dict) else {}
+    activity_public = next(
+        (item for item in (snapshot.get("activities") or []) if str(item.get("id")) == str(activity_id)),
+        {"id": str(activity.id), "activity_code": activity_code, "entry_route": activity.entry_route},
+    )
+    requirement_inputs = derive_requirement_inputs_from_snapshot(
+        db, organization_id=organization_id, assessment_id=assessment_id,
+        activity_id=activity_id, activity_code=activity_code, snapshot=snapshot, indicative=True,
+    )
+    eligibility_context = derive_eligibility_context(snapshot, activity_public, indicative=True)
+    proposal = ClassificationEngine().classify(
+        activity_code, requirement_inputs=requirement_inputs, eligibility_context=eligibility_context,
+        evidence_references=[], preparer_id=str(actor_id), assessment_revision_id=str(revision.id),
+    )
+    outcome = proposal.proposed_outcome
+    if activity_code not in CLASSIFIABLE_CODES and outcome in {"green_aligned", "amber_aligned"}:
+        outcome = "undetermined"
+    if activity_code not in SUPPORTED_ACTIVITY_CODES:
+        outcome = "unsupported_activity"
+    payload = proposal.to_dict()
+    payload.update({
+        "proposed_outcome": outcome,
+        "indicative": True,
+        "status": "evidence_verification_pending",
+        "evidence_verification": "pending",
+        "reportable": False,
+        "official": False,
+        "label": "Indicative classification — evidence verification pending",
+    })
+    payload["immutable_snapshot_contract"] = {
+        "snapshot_kind": "pgt_indicative_classification_v1",
+        "mutable": False,
+        "indicative_only": True,
+        "submittable": False,
+        "approvable": False,
+        "reportable": False,
+        "official": False,
+    }
+    row = PgtIndicativeClassification(
+        organization_id=organization_id, assessment_id=assessment_id,
+        assessment_activity_id=activity_id, revision_id=revision.id,
+        activity_code=activity_code, proposed_outcome=outcome,
+        snapshot=payload, prepared_by=actor_id, reportable=False, official=False,
+    )
+    db.add(row)
+    db.flush()
+    pgt._audit(db, organization_id, assessment_id, actor_id, "indicative_classification_evaluated", detail={
+        "indicative_id": str(row.id), "revision_id": str(revision.id),
+        "activity_id": str(activity_id), "outcome": outcome,
+    })
+    db.commit()
+    db.refresh(row)
+    return _public_indicative(row)
+
+
+def _public_indicative(row: PgtIndicativeClassification) -> Dict[str, Any]:
+    return {
+        "id": str(row.id), "organization_id": str(row.organization_id),
+        "assessment_id": str(row.assessment_id), "assessment_activity_id": str(row.assessment_activity_id),
+        "activity_code": row.activity_code, "revision_id": str(row.revision_id),
+        "methodology_version": METHODOLOGY_VERSION,
+        "package_version": PACKAGE_VERSION,
+        "engine_version": ENGINE_VERSION,
+        "candidate_version": CANDIDATE_VERSION,
+        "proposed_outcome": row.proposed_outcome, "status": "evidence_verification_pending",
+        "snapshot": row.snapshot, "evidence_refs": [], "prepared_by": str(row.prepared_by),
+        "submitted_by": None, "submitted_at": None, "lock_token": "", "content_hash": "",
+        "created_at": row.created_at.isoformat() if row.created_at else None,
+        "reportable": False, "official": False, "indicative": True,
+        "evidence_verification": "pending",
+        "label": "Indicative classification — evidence verification pending",
+    }
+
+
+def get_indicative_history(
+    db: Session, organization_id: uuid.UUID, assessment_id: uuid.UUID,
+    activity_id: Optional[uuid.UUID] = None,
+) -> Dict[str, Any]:
+    require_indicative_classification_enabled()
+    from . import service as pgt
+    pgt._enabled()
+    pgt._assessment(db, organization_id, assessment_id)
+    query = db.query(PgtIndicativeClassification).filter_by(
+        organization_id=organization_id, assessment_id=assessment_id
+    )
+    if activity_id:
+        query = query.filter_by(assessment_activity_id=activity_id)
+    rows = query.order_by(PgtIndicativeClassification.created_at.desc()).all()
+    return {"assessment_id": str(assessment_id), "indicative": True, "reportable": False,
+            "official": False, "items": [_public_indicative(row) for row in rows]}
 
 
 def get_proposal(

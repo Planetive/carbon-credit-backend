@@ -33,6 +33,15 @@ def classification_pilot_allowed() -> bool:
     return True
 
 
+def indicative_classification_allowed() -> bool:
+    """Production-safe switch for the isolated, non-submittable indicative path only.
+
+    Tenant and edit authorization remain enforced by the API dependencies/RLS. This
+    flag does not enable proposal, submission, decision, or approval endpoints.
+    """
+    return os.environ.get("PGT_INDICATIVE_CLASSIFICATION_ENABLED") == "1"
+
+
 def require_synthetic_seed_allowed(script_name: str) -> None:
     """Refuse demo/walkthrough/seed scripts outside authorized isolated stacks.
 

@@ -23,12 +23,21 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 
 from ..auth_org import OrgContext
 from ..db import get_db
+from ..portfolio_models import Organization
 from ..routers.deps import require_org_context
 from ..platform.access.authorization import require_module_access
 from . import MODULE_CODE
 from . import classification_service, documents, exports, financing, portfolio, reporting, service
 
 router = APIRouter(prefix="/pgt-taxonomy", tags=["pgt-taxonomy"])
+
+
+def _demo_analytics_allowed(ctx: OrgContext, db: Session) -> bool:
+    """Demo-inclusive analytics are limited to active internal Planetive memberships."""
+    domain = (ctx.user.email or "").strip().lower().rpartition("@")[2]
+    if not ctx.role or domain not in {"planetive.org", "planetive.com"}:
+        return False
+    return db.query(Organization).filter_by(id=ctx.organization_id, is_active=True).first() is not None
 
 
 class StrictModel(BaseModel):
@@ -250,11 +259,17 @@ def read_portfolio_overview(
     period_end: Optional[date] = None,
     exclude_synthetic_walkthrough: bool = Query(default=True),
     exclude_extreme_amounts: bool = Query(default=True),
+    classification_view: Literal["indicative", "verified"] = Query(default="verified"),
     ctx: OrgContext = Depends(_view),
     db: Session = Depends(get_db),
 ):
     """Local-pilot portfolio analytics. Never reportable or official."""
-    return portfolio.portfolio_overview(
+    if classification_view == "indicative":
+        classification_service.require_indicative_classification_enabled()
+    allowed = _demo_analytics_allowed(ctx, db)
+    if not (exclude_synthetic_walkthrough and exclude_extreme_amounts) and not allowed:
+        raise HTTPException(status_code=403, detail="Demo analytics require an active internal membership")
+    overview = portfolio.portfolio_overview(
         db,
         ctx.organization_id,
         reporting_year=reporting_year,
@@ -264,7 +279,10 @@ def read_portfolio_overview(
         period_end=period_end,
         exclude_synthetic_walkthrough=exclude_synthetic_walkthrough,
         exclude_extreme_amounts=exclude_extreme_amounts,
+        classification_view=classification_view,
     )
+
+    return {**overview, "demo_data_available": allowed}
 
 
 @router.get("/portfolio/report")
@@ -280,6 +298,8 @@ def read_portfolio_report(
     db: Session = Depends(get_db),
 ):
     """Local-pilot portfolio report payload. Never reportable or official."""
+    if not (exclude_synthetic_walkthrough and exclude_extreme_amounts):
+        raise HTTPException(status_code=422, detail="Portfolio reports exclude demo records")
     return reporting.portfolio_report(
         db,
         ctx.organization_id,
@@ -307,6 +327,8 @@ def export_portfolio_report(
     db: Session = Depends(get_db),
 ):
     """Export portfolio report as PDF or Excel."""
+    if not (exclude_synthetic_walkthrough and exclude_extreme_amounts):
+        raise HTTPException(status_code=422, detail="Portfolio reports exclude demo records")
     report = reporting.portfolio_report(
         db,
         ctx.organization_id,
@@ -852,6 +874,36 @@ def post_classification_evaluate(
         revision_id,
         activity_id,
         expected_lock_version=body.expected_lock_version,
+    )
+
+
+@router.post(
+    "/assessments/{assessment_id}/revisions/{revision_id}/activities/{activity_id}/classification/indicative",
+    status_code=201,
+)
+def post_classification_indicative(
+    assessment_id: uuid.UUID,
+    revision_id: uuid.UUID,
+    activity_id: uuid.UUID,
+    body: ClassificationEvaluate,
+    ctx: OrgContext = Depends(_edit),
+    db: Session = Depends(get_db),
+):
+    return classification_service.evaluate_indicative_revision(
+        db, ctx.organization_id, ctx.user.id, assessment_id, revision_id, activity_id,
+        expected_lock_version=body.expected_lock_version,
+    )
+
+
+@router.get("/assessments/{assessment_id}/classification/indicative")
+def get_classification_indicative_history(
+    assessment_id: uuid.UUID,
+    activity_id: Optional[uuid.UUID] = Query(default=None),
+    ctx: OrgContext = Depends(_view),
+    db: Session = Depends(get_db),
+):
+    return classification_service.get_indicative_history(
+        db, ctx.organization_id, assessment_id, activity_id=activity_id
     )
 
 

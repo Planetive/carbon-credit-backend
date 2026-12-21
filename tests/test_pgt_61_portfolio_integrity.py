@@ -24,6 +24,7 @@ from tests.test_pgt_6_portfolio_analytics import (
     _activity,
     _assessment,
     _client,
+    _ctx,
     _facility,
     _proposal,
     _ready,
@@ -141,7 +142,7 @@ def test_prior_package_approval_requires_reassessment(env):
     )
 
 
-def test_exclude_synthetic_and_provenance_fixtures(env):
+def test_exclude_synthetic_and_provenance_fixtures(env, monkeypatch):
     db, client = env
     demo = _facility(db, instance="demo-ok")
     walk = _facility(db, instance="walk-syn")
@@ -177,6 +178,18 @@ def test_exclude_synthetic_and_provenance_fixtures(env):
     assert filtered["filters"]["extreme_exclusion_uses_amount_threshold"] is False
     assert filtered["classification_local_pilot"]["approved_green"] == "100.00"
     assert filtered["assessments"]["count"] == 1
+
+    from fastapi_app.routers.deps import require_org_context
+
+    params = {"reporting_year": 2025, "currency": "PKR", "exclude_synthetic_walkthrough": False}
+    assert client.get(f"{PGT}/portfolio/overview", params=params).status_code == 403
+    ctx = _ctx(ORG_A)
+    ctx.user.email = "analyst@planetive.org"
+    client.app.dependency_overrides[require_org_context] = lambda: ctx
+    from fastapi_app.portfolio_models import Organization
+    db.add(Organization(id=ORG_A, name="Demo bank", is_active=True))
+    for path in ("report", "report/export"):
+        assert client.get(f"{PGT}/portfolio/{path}", params=params).status_code == 422
 
     inclusive = client.get(
         f"{PGT}/portfolio/overview",
@@ -422,7 +435,6 @@ def test_decimal_strings_survive_extreme_precision(env):
             "reporting_year": 2025,
             "currency": "PKR",
             "amount_basis": "outstanding_financing",
-            "exclude_extreme_amounts": False,
         },
     ).json()
     assert body["financing"]["total"] == "999999999999.99"

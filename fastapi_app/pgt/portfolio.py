@@ -21,12 +21,12 @@ from ..financing_register.models import FinancingFacility, FinancingPositionSnap
 from ..financing_register.service import _register_table_exists
 from . import financing
 from .catalogue import activity_by_code
-from .classification_models import PgtActivityEligibility, PgtActivityMeasurement, PgtClassificationProposal
+from .classification_models import PgtActivityEligibility, PgtActivityMeasurement, PgtClassificationProposal, PgtIndicativeClassification
 from .classification_service import classification_enabled
 from .document_models import PgtDocument
 from .documents import validity as document_validity
 from .documents import _today as document_validity_today
-from .models import PgtAssessment, PgtAssessmentActivity, PgtActivityObjective
+from .models import PgtAssessment, PgtAssessmentActivity, PgtActivityObjective, PgtRevision
 from .evaluation.packages import PACKAGE_VERSION, SUPPORTED_ACTIVITY_CODES
 
 ZERO = Decimal("0")
@@ -67,7 +67,7 @@ except Exception:  # noqa: BLE001
         reference = str(getattr(facility, "facility_reference", "") or "")
         if "[synthetic-test-fixture]" in purpose:
             return True
-        return reference.startswith(("SYNTHETIC-TEST-", "TEST-EXTREME-", "SMOKE-PRECISION-"))
+        return reference.startswith(("SYNTHETIC-TEST-", "TEST-EXTREME-", "SMOKE-PRECISION-", "RC-DEMO-20261220-"))
 
 # Mutually exclusive facility financing roles after filters.
 EXCLUSIVE_FACILITY_ROLES = (
@@ -216,9 +216,52 @@ def _current_proposals_by_activity(
     return current
 
 
+def _current_indicative_by_activity(
+    db: Session, organization_id: uuid.UUID, assessments: List[PgtAssessment]
+) -> Dict[Tuple[uuid.UUID, uuid.UUID], PgtIndicativeClassification]:
+    """One indicative result per activity on the assessment's latest saved revision."""
+    if not assessments:
+        return {}
+    ids = [row.id for row in assessments]
+    assessment_id_set = set(ids)
+    revisions = [
+        row for row in db.query(PgtRevision).filter_by(organization_id=organization_id).all()
+        if row.assessment_id in assessment_id_set
+    ]
+    latest = {}
+    for revision in revisions:
+        prior = latest.get(revision.assessment_id)
+        if prior is None or revision.revision_no > prior.revision_no:
+            latest[revision.assessment_id] = revision
+    rows = [
+        row for row in db.query(PgtIndicativeClassification).filter_by(
+            organization_id=organization_id, reportable=False, official=False
+        ).all()
+        if row.assessment_id in assessment_id_set
+    ]
+    current = {}
+    for row in rows:
+        if latest.get(row.assessment_id) is None or latest[row.assessment_id].id != row.revision_id:
+            continue
+        key = (row.assessment_id, row.assessment_activity_id)
+        prior = current.get(key)
+        if prior is None or (row.created_at, str(row.id)) > (prior.created_at, str(prior.id)):
+            current[key] = row
+    return current
+
+
 def _bucket_for_proposal(proposal: Optional[PgtClassificationProposal]) -> str:
     if proposal is None:
         return "unclassified"
+    if proposal.status == "evidence_verification_pending":
+        return {
+            "green_aligned": "indicative_green",
+            "amber_aligned": "indicative_amber",
+            "not_aligned": "indicative_not_aligned",
+            "not_eligible": "indicative_not_eligible",
+            "unsupported_activity": "indicative_unsupported",
+            "methodology_blocked": "indicative_methodology_blocked",
+        }.get(proposal.proposed_outcome, "indicative_undetermined")
     if proposal.status == "superseded_stale":
         return "stale_current"
     if proposal.status != "approved_local_pilot":
@@ -401,12 +444,15 @@ def portfolio_overview(
     exclude_synthetic_walkthrough: bool = True,
     exclude_extreme_amounts: bool = True,
     exclude_synthetic_test_fixtures: Optional[bool] = None,
+    classification_view: str = "verified",
 ) -> Dict[str, Any]:
     """Aggregate portfolio financing with explicit reconciliation (PGT.6.1)."""
     currency = (currency or "").strip().upper()
     if len(currency) != 3:
         raise HTTPException(status_code=422, detail="Currency must be a three-letter code")
     amount_field = _amount_field(amount_basis)
+    if classification_view not in {"verified", "indicative"}:
+        raise HTTPException(status_code=422, detail="classification_view must be verified or indicative")
     classification_on_outstanding = amount_basis == "outstanding_financing"
     # PGT.4A.5: amount-based exclusion replaced by explicit synthetic/test provenance.
     # exclude_extreme_amounts remains as a deprecated alias for the provenance filter.
@@ -481,6 +527,20 @@ def portfolio_overview(
     if exclude_synthetic_walkthrough:
         assessments = [a for a in assessments if not _is_walkthrough(a)]
 
+    if exclude_test_fixtures:
+        synthetic_facilities = [
+            facility for facility in db.query(FinancingFacility).filter(
+                FinancingFacility.organization_id == organization_id
+            ).all() if _is_synthetic_test_facility(facility)
+        ] if _register_table_exists(db) else []
+        excluded_ids = {facility.id for facility in synthetic_facilities}
+        excluded_instances = {facility.instance_key for facility in synthetic_facilities if facility.instance_key}
+        assessments = [
+            assessment for assessment in assessments
+            if assessment.financing_facility_id not in excluded_ids
+            and assessment.financing_instance_id not in excluded_instances
+        ]
+
     assessment_ids = [a.id for a in assessments]
     activities = (
         db.query(PgtAssessmentActivity)
@@ -510,10 +570,14 @@ def portfolio_overview(
     for row in objectives:
         objectives_by_activity[row.assessment_activity_id].append(row.objective_code)
 
-    proposals = _current_proposals_by_activity(db, organization_id, assessment_ids)
+    proposals = (
+        _current_indicative_by_activity(db, organization_id, assessments)
+        if classification_view == "indicative"
+        else _current_proposals_by_activity(db, organization_id, assessment_ids)
+    )
     evidence_cache = (
         _preload_evidence_support(db, organization_id, proposals)
-        if classification_on_outstanding
+        if classification_on_outstanding and classification_view == "verified"
         else None
     )
     instance_to_facility = {meta["financing_instance_id"]: fid for fid, meta in facility_meta.items()}
@@ -532,6 +596,13 @@ def portfolio_overview(
         "package_reassessment_required": ZERO,
         "evidence_blocked": ZERO,
         "allocation_conflict": ZERO,
+        "indicative_green": ZERO,
+        "indicative_amber": ZERO,
+        "indicative_not_aligned": ZERO,
+        "indicative_not_eligible": ZERO,
+        "indicative_undetermined": ZERO,
+        "indicative_unsupported": ZERO,
+        "indicative_methodology_blocked": ZERO,
         "eligible": ZERO,
     }
     sector_breakdown: Dict[str, Decimal] = defaultdict(lambda: ZERO)
@@ -542,6 +613,7 @@ def portfolio_overview(
     synthetic_ids: List[str] = []
     demo_ids: List[str] = []
     conflicts: List[Dict[str, Any]] = []
+    selected_assessment_ids = set()
 
     # Per-facility aggregation state (one facility may have multiple assessments).
     facility_state: Dict[uuid.UUID, Dict[str, Any]] = {
@@ -584,13 +656,18 @@ def portfolio_overview(
             contrib, contrib_status = _activity_contribution(facility_amount, activity)
             proposal = proposals.get((assessment.id, activity.id))
             bucket = _bucket_for_proposal(proposal) if classification_on_outstanding else "basis_not_outstanding"
+            if proposal is not None and (
+                classification_view == "indicative"
+                or proposal.status == "approved_local_pilot"
+            ):
+                selected_assessment_ids.add(assessment.id)
             code = (activity.activity_code or "transversal").upper()
             card = activity_by_code(code) if activity.activity_code else None
             sector = (card or {}).get("sector") or "Unspecified"
 
             evidence_blocked, evidence_reasons = (
                 _evidence_blocks_positive(db, organization_id, proposal, cache=evidence_cache)
-                if classification_on_outstanding
+                if classification_on_outstanding and classification_view == "verified"
                 else (False, [])
             )
             if evidence_blocked and bucket in {"approved_green", "approved_amber"}:
@@ -728,7 +805,9 @@ def portfolio_overview(
                     "package_reassessment_required",
                 }:
                     class_buckets["eligible"] += contrib
-                if bucket not in {"allocation_conflict"}:
+                if bucket not in {"allocation_conflict"} and (
+                    classification_view != "indicative" or bucket.startswith("indicative_")
+                ):
                     sector_breakdown[sector] += contrib
                     activity_breakdown[code] += contrib
                 if facility_id is not None:
@@ -736,6 +815,13 @@ def portfolio_overview(
                     if bucket in {
                         "approved_green",
                         "approved_amber",
+                        "indicative_green",
+                        "indicative_amber",
+                        "indicative_not_aligned",
+                        "indicative_not_eligible",
+                        "indicative_undetermined",
+                        "indicative_unsupported",
+                        "indicative_methodology_blocked",
                         "not_aligned",
                         "undetermined",
                         "unsupported",
@@ -810,16 +896,16 @@ def portfolio_overview(
 
     exclusive_sum = sum(exclusive.values(), ZERO)
     reconciliation_ok = exclusive_sum == total
+    classification_bucket_keys = (
+        ("indicative_green", "indicative_amber", "indicative_not_aligned", "indicative_not_eligible", "indicative_undetermined", "indicative_unsupported", "indicative_methodology_blocked")
+        if classification_view == "indicative"
+        else ("approved_green", "approved_amber", "not_aligned", "undetermined", "unsupported", "methodology_blocked")
+    )
     class_attr_sum = sum(
         (
             class_buckets[key]
             for key in (
-                "approved_green",
-                "approved_amber",
-                "not_aligned",
-                "undetermined",
-                "unsupported",
-                "methodology_blocked",
+                *classification_bucket_keys,
                 "pending_review",
                 "unclassified",
                 "stale_current",
@@ -843,6 +929,7 @@ def portfolio_overview(
         "integrity_ref": "docs/pgt/PGT_6_1_PORTFOLIO_INTEGRITY.md",
         "filters": {
             "reporting_year": reporting_year,
+            "classification_view": classification_view,
             "currency": currency,
             "amount_basis": amount_basis,
             "period_start": period_start.isoformat() if period_start else None,
@@ -851,7 +938,7 @@ def portfolio_overview(
             "exclude_extreme_amounts": exclude_test_fixtures,
             "exclude_synthetic_test_fixtures": exclude_test_fixtures,
             "extreme_exclusion_uses_amount_threshold": False,
-            "synthetic_test_provenance": "facility purpose tag [synthetic-test-fixture] or reference prefix SYNTHETIC-TEST-/TEST-EXTREME-/SMOKE-PRECISION-",
+            "synthetic_test_provenance": "facility purpose tag [synthetic-test-fixture] or reference prefix SYNTHETIC-TEST-/TEST-EXTREME-/SMOKE-PRECISION-/RC-DEMO-20261220-",
         },
         "classification_derived_on_outstanding_only": True,
         "classification_buckets_available": classification_on_outstanding,
@@ -894,12 +981,20 @@ def portfolio_overview(
         },
         "classification_local_pilot": {
             "label": "Pakistan Green Taxonomy",
-            "approved_green": _money(class_buckets["approved_green"]) if classification_on_outstanding else None,
-            "approved_amber": _money(class_buckets["approved_amber"]) if classification_on_outstanding else None,
-            "not_aligned": _money(class_buckets["not_aligned"]) if classification_on_outstanding else None,
-            "undetermined": _money(class_buckets["undetermined"]) if classification_on_outstanding else None,
-            "unsupported": _money(class_buckets["unsupported"]) if classification_on_outstanding else None,
-            "methodology_blocked": _money(class_buckets["methodology_blocked"]) if classification_on_outstanding else None,
+            "view": classification_view,
+            "assessment_count": len(selected_assessment_ids),
+            "indicative_green": _money(class_buckets["indicative_green"]) if classification_on_outstanding and classification_view == "indicative" else None,
+            "indicative_amber": _money(class_buckets["indicative_amber"]) if classification_on_outstanding and classification_view == "indicative" else None,
+            "indicative_not_aligned": _money(class_buckets["indicative_not_aligned"] + class_buckets["indicative_not_eligible"]) if classification_on_outstanding and classification_view == "indicative" else None,
+            "indicative_undetermined": _money(class_buckets["indicative_undetermined"]) if classification_on_outstanding and classification_view == "indicative" else None,
+            "indicative_unsupported": _money(class_buckets["indicative_unsupported"]) if classification_on_outstanding and classification_view == "indicative" else None,
+            "indicative_methodology_blocked": _money(class_buckets["indicative_methodology_blocked"]) if classification_on_outstanding and classification_view == "indicative" else None,
+            "approved_green": _money(class_buckets["approved_green"]) if classification_on_outstanding and classification_view == "verified" else None,
+            "approved_amber": _money(class_buckets["approved_amber"]) if classification_on_outstanding and classification_view == "verified" else None,
+            "not_aligned": _money(class_buckets["indicative_not_aligned"] + class_buckets["indicative_not_eligible"]) if classification_on_outstanding and classification_view == "indicative" else (_money(class_buckets["not_aligned"]) if classification_on_outstanding else None),
+            "undetermined": _money(class_buckets["indicative_undetermined"]) if classification_on_outstanding and classification_view == "indicative" else (_money(class_buckets["undetermined"]) if classification_on_outstanding else None),
+            "unsupported": _money(class_buckets["indicative_unsupported"]) if classification_on_outstanding and classification_view == "indicative" else (_money(class_buckets["unsupported"]) if classification_on_outstanding else None),
+            "methodology_blocked": _money(class_buckets["indicative_methodology_blocked"]) if classification_on_outstanding and classification_view == "indicative" else (_money(class_buckets["methodology_blocked"]) if classification_on_outstanding else None),
             "pending_review": _money(class_buckets["pending_review"]) if classification_on_outstanding else None,
             "unclassified": _money(class_buckets["unclassified"]) if classification_on_outstanding else None,
             "stale_current": _money(class_buckets["stale_current"]) if classification_on_outstanding else None,
@@ -943,6 +1038,7 @@ def portfolio_overview(
         },
         "feature_flags": {
             "pgt_classification_enabled": classification_enabled(),
+            "pgt_indicative_classification_enabled": os.environ.get("PGT_INDICATIVE_CLASSIFICATION_ENABLED") == "1",
             "financing_register_enabled": os.environ.get("FINANCING_REGISTER_ENABLED") == "1",
         },
     }
